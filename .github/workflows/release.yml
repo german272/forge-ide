@@ -1,13 +1,14 @@
 # Release of Forge IDE (stage 7): a tag `v<version>` builds the macOS packages (arm64 + x64: .dmg, .zip,
 # latest-mac.yml for the updater) with scripts/package-mac.mjs and publishes them to a GitHub Release with
-# electron-builder. Not active until the repository exists on GitHub (docs/stage7-design.md).
+# electron-builder.
 #
 # Signing: ad-hoc unless the Developer ID secrets below are set (then electron-builder signs and notarizes).
 name: Release
 
+# Manual only (Actions → Release → Run workflow, pick the tag `v<version>` as the ref): a pushed tag does not
+# start a hosted runner by itself.
 on:
-  push:
-    tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: write # create the release and upload its assets

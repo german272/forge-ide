@@ -18,7 +18,7 @@
 | Инсталляторы | `electron-builder` 26.18.0 — devDependency `applications/electron` (~91 МБ в node_modules, в приложение не попадает) |
 | Автообновление | Своё, без зависимостей: фид, загрузка zip, sha512, `codesign --verify`, замена `.app` при перезапуске |
 | Источник обновлений | Жёстко GitHub Releases. Репозиторий `owner/name` — в `applications/electron/package.json` → `forge.updates.github` (пока пусто: обновления выключены, пока репозиторий не создан). Ничего не публикуем |
-| CI | Репозитория и remote нет: локальный `yarn ci` + готовые `.github/workflows/ci.yml` и `release.yml` на будущее |
+| CI | Основной — локальный `yarn ci`. Приватный репозиторий `german272/forge-ide` (2026-12-08); `ci.yml` и `release.yml` запускаются только вручную (раннеры macOS долго в очереди) |
 | Подпись | Ad-hoc, без нотаризации. Конфиг Developer ID + нотаризации готов и включается переменными окружения (`CSC_NAME`, `APPLE_API_KEY`…) |
 | Smoke 20 плагинов | Ровно список из ТЗ (ниже) |
 
@@ -146,8 +146,8 @@ Open VSX в кэш `~/.cache/forge-ide/smoke-plugins` (повторно — бе
 Зелёный = у всех 20 в `forge.plugins.profilerSnapshot` состояние `activated` без ошибки и нет крэша plugin host.
 
 `yarn ci` (`scripts/ci.sh`): build → test → e2e → smoke → `perf:quick` + `perf:compare` с
-`docs/perf-baseline.json`. `.github/workflows/ci.yml` (macos-14, то же) и `release.yml` (тег `v*` →
-`package:mac` → GitHub Release) готовы, но не используются, пока нет репозитория.
+`docs/perf-baseline.json`. `.github/workflows/ci.yml` (macos-latest, то же) и `release.yml` (`package:mac` → GitHub Release) запускаются
+только вручную: Actions → Run workflow; для релиза ref — тег `v<версия>`.
 
 ## Производительность
 

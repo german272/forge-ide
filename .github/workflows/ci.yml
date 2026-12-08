@@ -1,11 +1,10 @@
 # CI of Forge IDE (stage 7): the same steps as `yarn ci` (scripts/ci.sh) on an Apple Silicon runner.
-# Forge IDE is macOS-only. Not active until the repository exists on GitHub (docs/stage7-design.md).
+# Forge IDE is macOS-only.
 name: CI
 
+# Manual only (Actions → CI → Run workflow): the hosted macOS runners queue for long and a private repository
+# spends its minutes 10× faster. Day to day the same steps run locally: `yarn ci`.
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 concurrency:
