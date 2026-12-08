@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   ci:
-    runs-on: macos-14 # arm64
+    runs-on: macos-latest # arm64
     timeout-minutes: 120
     env:
       FORGE_BENCH_WORKSPACE: ${{ github.workspace }}/../bench-vscode
