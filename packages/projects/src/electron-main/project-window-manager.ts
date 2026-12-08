@@ -6,6 +6,7 @@ import { Emitter, Event } from '@theia/core/lib/common/event';
 import { FrontendApplicationState, StopReason } from '@theia/core/lib/common/frontend-application-state';
 import { TheiaRendererAPI } from '@theia/core/lib/electron-main/electron-api-main';
 import * as fs from 'fs';
+import { isSameDocumentUrl } from '../common/frontend-url.js';
 import * as path from 'path';
 
 /** How long main waits for a view's frontend to flush its state / acknowledge "about to close". */
@@ -178,10 +179,34 @@ export class ProjectWindowManager {
     /** Navigates an existing view to a new frontend URL (a welcome tab that got a folder). */
     navigateView(projectId: string, url: string): void {
         const view = this.getView(projectId);
-        if (view) {
-            view.appState = 'init';
-            view.webContents.loadURL(url).catch(error => console.error(`Forge: cannot load the view of project ${projectId}`, error));
+        if (!view) {
+            return;
         }
+        view.appState = 'init';
+        const { webContents } = view;
+        if (isSameDocumentUrl(webContents.getURL(), url)) {
+            // `…#!empty` → `…#/path` differs only by the fragment: Chromium just changes the hash and keeps the
+            // page, so Theia would stay without a workspace. Reload once the hash is in place.
+            const onInPage = (_event: Electron.Event, _url: string, isMainFrame: boolean): void => {
+                if (isMainFrame) {
+                    stop();
+                    webContents.reload();
+                }
+            };
+            const stop = (): void => {
+                webContents.removeListener('did-navigate-in-page', onInPage);
+                webContents.removeListener('did-start-navigation', onFullNavigation);
+            };
+            // Chromium did a full navigation after all: nothing to add.
+            const onFullNavigation = (details: Electron.Event<Electron.WebContentsDidStartNavigationEventParams>): void => {
+                if (details.isMainFrame && !details.isSameDocument) {
+                    stop();
+                }
+            };
+            webContents.on('did-navigate-in-page', onInPage);
+            webContents.on('did-start-navigation', onFullNavigation);
+        }
+        webContents.loadURL(url).catch(error => console.error(`Forge: cannot load the view of project ${projectId}`, error));
     }
 
     showView(projectId: string): void {
