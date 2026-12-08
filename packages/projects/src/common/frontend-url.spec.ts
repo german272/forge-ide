@@ -12,6 +12,12 @@ describe('isSameDocumentUrl', () => {
         expect(isSameDocumentUrl(`${base}#!empty`, `${base.replace('port=1', 'port=2')}#/Users/me/app`)).to.equal(false);
     });
 
+    it('a space and its %20 are the same document (packaged app path)', () => {
+        const raw = 'file:///Applications/Forge IDE.app/Contents/Resources/app/lib/frontend/index.html?port=1&forgeProject=p1';
+        expect(isSameDocumentUrl(`${base}#!empty`, `${raw}#/Users/me/SAT-Front`)).to.equal(true);
+        expect(isSameDocumentUrl(`${base}`, `${raw}#/Users/me/SAT-Front`)).to.equal(true);
+    });
+
     it('an empty URL (a view that has not loaded yet) is never the same document', () => {
         expect(isSameDocumentUrl('', `${base}#/Users/me/app`)).to.equal(false);
     });
