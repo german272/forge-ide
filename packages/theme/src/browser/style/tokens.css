@@ -1,0 +1,71 @@
+/*
+ * Forge design tokens. The single source of the values is src/common/tokens.ts and src/common/palettes.ts;
+ * a unit test keeps this file in sync with them.
+ *
+ * Colour tokens follow the active theme: Theia emits the registered colour `forge.<name>` as
+ * `--theia-forge-<name>`; the fallback after the comma is the Forge Dark value.
+ */
+:root {
+    /* colours */
+    --forge-bg: var(--theia-forge-bg, #141518);
+    --forge-bg-panel: var(--theia-forge-bg-panel, #1C1D20);
+    --forge-bg-popup: var(--theia-forge-bg-popup, #202125);
+    --forge-bg-input: var(--theia-forge-bg-input, #141518);
+    --forge-bg-hover: var(--theia-forge-bg-hover, #2C2E33);
+    --forge-bg-row-hover: var(--theia-forge-bg-row-hover, #232529);
+    --forge-bg-active: var(--theia-forge-bg-active, #36383D);
+    --forge-bg-selected: var(--theia-forge-bg-selected, #2E436E);
+    --forge-bg-selected-inactive: var(--theia-forge-bg-selected-inactive, #2A2C31);
+    --forge-border: var(--theia-forge-border, #2C2E33);
+    --forge-text: var(--theia-forge-text, #DFE1E5);
+    --forge-text-muted: var(--theia-forge-text-muted, #9DA0A8);
+    --forge-text-selected: var(--theia-forge-text-selected, #FFFFFF);
+    --forge-icon: var(--theia-forge-icon, #C9CCD1);
+    --forge-accent: var(--theia-forge-accent, #3574F0);
+    --forge-accent-hover: var(--theia-forge-accent-hover, #4682FA);
+    --forge-accent-muted: var(--theia-forge-accent-muted, #3574F04D);
+    --forge-accent-foreground: var(--theia-forge-accent-foreground, #FFFFFF);
+    --forge-link: var(--theia-forge-link, #6F9EF5);
+    --forge-success: var(--theia-forge-success, #5FAD65);
+    --forge-warning: var(--theia-forge-warning, #E0B252);
+    --forge-error: var(--theia-forge-error, #E06C75);
+    --forge-info: var(--theia-forge-info, #6F9EF5);
+    --forge-shadow: var(--theia-forge-shadow, #00000059);
+    --forge-project-1: var(--theia-forge-project-1, #3574F0);
+    --forge-project-2: var(--theia-forge-project-2, #3F8F5A);
+    --forge-project-3: var(--theia-forge-project-3, #A87F28);
+    --forge-project-4: var(--theia-forge-project-4, #7A5CC9);
+    --forge-project-5: var(--theia-forge-project-5, #B4545E);
+    --forge-project-6: var(--theia-forge-project-6, #2F8A8F);
+
+    /* sizes, typography, motion */
+    --forge-header-height: 40px;
+    --forge-statusbar-height: 24px;
+    --forge-stripe-width: 40px;
+    --forge-row-height: 24px;
+    --forge-row-height-compact: 20px;
+    --forge-radius: 6px;
+    --forge-radius-popup: 8px;
+    --forge-space: 4px;
+    --forge-icon-size: 16px;
+    --forge-font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --forge-font-code: 'JetBrains Mono', Menlo, Consolas, monospace;
+    --forge-font-size: 13px;
+    --forge-font-size-small: 12px;
+    --forge-anim-panel: 120ms;
+    --forge-anim-hover: 80ms;
+    --forge-focus-ring: 2px solid var(--forge-accent);
+}
+
+/* System "reduce motion" or the forge.reduceMotion preference: no panel or hover animations. */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --forge-anim-panel: 0ms;
+        --forge-anim-hover: 0ms;
+    }
+}
+
+body.forge-reduced-motion {
+    --forge-anim-panel: 0ms;
+    --forge-anim-hover: 0ms;
+}

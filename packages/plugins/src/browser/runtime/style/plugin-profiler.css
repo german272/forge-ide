@@ -1,0 +1,131 @@
+/* Plugin Profiler view (stage 7). Theme tokens only. */
+
+.forge-plugin-profiler {
+    display: flex;
+    flex-direction: column;
+    background: var(--forge-bg);
+    color: var(--forge-text);
+    font-family: var(--forge-font-ui);
+    font-size: var(--forge-font-size);
+    outline: none;
+}
+
+.forge-plugin-profiler-toolbar {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--forge-space) * 2);
+    flex: none;
+    padding: var(--forge-space) calc(var(--forge-space) * 2);
+    border-bottom: 1px solid var(--forge-border);
+    background: var(--forge-bg-panel);
+}
+
+.forge-plugin-profiler-toolbar .theia-button {
+    margin: 0;
+}
+
+.forge-plugin-profiler-host {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--forge-text-muted);
+    font-size: var(--forge-font-size-small);
+}
+
+.forge-plugin-profiler-profile {
+    flex: none;
+    padding: var(--forge-space) calc(var(--forge-space) * 2);
+    border-bottom: 1px solid var(--forge-border);
+    background: color-mix(in srgb, var(--forge-info) 12%, transparent);
+    font-size: var(--forge-font-size-small);
+}
+
+.forge-plugin-profiler-grid {
+    display: grid;
+    grid-template-columns: minmax(calc(var(--forge-space) * 45), 3fr) minmax(calc(var(--forge-space) * 22), 1.2fr) repeat(5, minmax(calc(var(--forge-space) * 18), 1fr)) minmax(calc(var(--forge-space) * 30), 3fr) minmax(calc(var(--forge-space) * 42), auto);
+    align-items: center;
+    column-gap: calc(var(--forge-space) * 2);
+    padding: 0 calc(var(--forge-space) * 2);
+}
+
+.forge-plugin-profiler-header {
+    flex: none;
+    height: var(--forge-row-height);
+    border-bottom: 1px solid var(--forge-border);
+    background: var(--forge-bg-panel);
+    color: var(--forge-text-muted);
+    font-size: var(--forge-font-size-small);
+    user-select: none;
+}
+
+.forge-plugin-profiler-header .forge-plugin-profiler-cell[data-column] {
+    cursor: pointer;
+}
+
+.forge-plugin-profiler-header .forge-plugin-profiler-cell.sorted {
+    color: var(--forge-text);
+}
+
+.forge-plugin-profiler-header .forge-plugin-profiler-cell.sorted::after {
+    content: ' ▲';
+}
+
+.forge-plugin-profiler-header .forge-plugin-profiler-cell.sorted.descending::after {
+    content: ' ▼';
+}
+
+.forge-plugin-profiler-rows {
+    flex: 1;
+    min-height: 0;
+}
+
+.forge-plugin-profiler-row:hover {
+    background: var(--forge-bg-row-hover);
+}
+
+.forge-plugin-profiler-cell {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.forge-plugin-profiler-cell.numeric {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.forge-plugin-profiler-row[data-state='failed'] .forge-plugin-profiler-cell[data-column='state'],
+.forge-plugin-profiler-row .forge-plugin-profiler-cell[data-column='error'] {
+    color: var(--forge-error);
+}
+
+.forge-plugin-profiler-row[data-state='disabled'],
+.forge-plugin-profiler-row[data-state='loaded'] {
+    color: var(--forge-text-muted);
+}
+
+.forge-plugin-profiler-row[data-state='activating'] .forge-plugin-profiler-cell[data-column='state'] {
+    color: var(--forge-warning);
+}
+
+.forge-plugin-profiler-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.forge-plugin-profiler-actions .theia-button {
+    margin: 0;
+    min-width: 0;
+    padding: 0 calc(var(--forge-space) * 2);
+    height: calc(var(--forge-row-height) - var(--forge-space));
+    line-height: calc(var(--forge-row-height) - var(--forge-space));
+    font-size: var(--forge-font-size-small);
+}
+
+.forge-plugin-profiler-empty {
+    padding: calc(var(--forge-space) * 4);
+    color: var(--forge-text-muted);
+}

@@ -1,0 +1,30 @@
+{
+  "private": true,
+  "name": "@forge/startup",
+  "version": "0.0.0",
+  "description": "Startup speed and memory: cached login-shell PATH, V8 compile cache, process switches (stage 7)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "src"
+  ],
+  "theiaExtensions": [
+    {
+      "electronMain": "lib/electron-main/startup-electron-main-module",
+      "backend": "lib/node/startup-backend-module"
+    }
+  ],
+  "dependencies": {
+    "@forge/core": "0.0.0",
+    "@forge/projects": "0.0.0",
+    "@theia/core": "1.77.1",
+    "@theia/filesystem": "1.77.1"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./lib/*": "./lib/*.js"
+  }
+}

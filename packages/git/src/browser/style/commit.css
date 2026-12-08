@@ -1,0 +1,469 @@
+/*
+ * Commit tool window (packages/git, stage 5; mockup docs/design/Commit.dc.html). Colours and sizes come from
+ * the theme tokens only (packages/theme/README.md); git colours are aliases of status tokens, like the tree's.
+ */
+
+.forge-commit-view {
+  --forge-commit-git-modified: var(--forge-link);
+  --forge-commit-git-added: var(--forge-success);
+  --forge-commit-git-untracked: var(--forge-warning);
+  --forge-commit-git-deleted: var(--forge-text-muted);
+  --forge-commit-git-conflict: var(--forge-error);
+  --forge-commit-indent: calc(var(--forge-space) * 4);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background: var(--forge-bg-panel);
+  color: var(--forge-text);
+  font-family: var(--forge-font-ui);
+  font-size: var(--forge-font-size);
+  outline: none;
+}
+
+/* ------------------------------------------------------------------ toolbar */
+
+.forge-commit-operation-banner {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--forge-space);
+  padding: var(--forge-space) calc(var(--forge-space) * 2);
+  background: color-mix(in srgb, var(--forge-warning) 16%, transparent);
+  border-bottom: 1px solid var(--forge-border);
+  color: var(--forge-text);
+}
+
+.forge-commit-operation-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.forge-commit-operation-action {
+  flex: none;
+  border: none;
+  background: none;
+  padding: 0 var(--forge-space);
+  color: var(--forge-link);
+  font: inherit;
+  cursor: pointer;
+}
+
+.forge-commit-operation-action:hover {
+  text-decoration: underline;
+}
+
+.forge-commit-toolbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--forge-space) / 2);
+  padding: var(--forge-space) calc(var(--forge-space) * 2);
+  border-bottom: 1px solid var(--forge-border);
+}
+
+.forge-commit-tool {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: calc(var(--forge-icon-size) + var(--forge-space) * 2.5);
+  height: calc(var(--forge-icon-size) + var(--forge-space) * 2.5);
+  padding: 0;
+  border: none;
+  border-radius: var(--forge-radius);
+  background: transparent;
+  color: var(--forge-icon);
+  cursor: pointer;
+  transition: background var(--forge-anim-hover);
+}
+
+.forge-commit-tool:hover:not(:disabled) {
+  background: var(--forge-bg-hover);
+}
+
+.forge-commit-tool:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.forge-commit-tool.forge-commit-tool-pressed {
+  background: var(--forge-bg-active);
+}
+
+.forge-commit-tool:focus-visible {
+  outline: var(--forge-focus-ring);
+  outline-offset: -2px;
+}
+
+/* ------------------------------------------------------------------ tree */
+
+.forge-commit-tree {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.forge-commit-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+  outline: none;
+  contain: layout paint;
+  padding: calc(var(--forge-space) / 2) 0;
+}
+
+.forge-commit-spacer {
+  position: relative;
+  width: 100%;
+}
+
+.forge-commit-virtual-row {
+  position: absolute;
+  top: 0;
+  left: calc(var(--forge-space) * 1.5);
+  right: calc(var(--forge-space) * 1.5);
+}
+
+.forge-commit-row {
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--forge-space) * 1.5);
+  padding-left: calc(var(--forge-space) + var(--forge-commit-depth, 0) * var(--forge-commit-indent));
+  padding-right: calc(var(--forge-space) * 2);
+  border-radius: var(--forge-radius);
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+  color: var(--forge-text);
+}
+
+.forge-commit-row:hover {
+  background: var(--forge-bg-row-hover);
+}
+
+.forge-commit-row.forge-commit-selected {
+  background: var(--forge-bg-selected-inactive);
+}
+
+.forge-commit-list:focus .forge-commit-row.forge-commit-selected {
+  background: var(--forge-bg-selected);
+}
+
+.forge-commit-list:focus .forge-commit-row.forge-commit-focused:not(.forge-commit-selected) {
+  outline: var(--forge-focus-ring);
+  outline-offset: -2px;
+}
+
+.forge-commit-row.forge-commit-drop-target {
+  background: var(--forge-accent-muted);
+}
+
+.forge-commit-twistie {
+  flex: none;
+  width: var(--forge-icon-size);
+  color: var(--forge-text-muted);
+  text-align: center;
+}
+
+.forge-commit-twistie.forge-commit-twistie-none {
+  visibility: hidden;
+}
+
+/* Tri-state checkbox: an empty box, a tick (aria-checked=true) or a dash (mixed). */
+.forge-commit-checkbox {
+  flex: none;
+  position: relative;
+  width: calc(var(--forge-space) * 3.5);
+  height: calc(var(--forge-space) * 3.5);
+  box-sizing: border-box;
+  border-radius: calc(var(--forge-radius) / 2);
+  box-shadow: inset 0 0 0 1px var(--forge-text-muted);
+  cursor: pointer;
+}
+
+.forge-commit-checkbox[aria-checked='true'],
+.forge-commit-checkbox[aria-checked='mixed'] {
+  background: var(--forge-accent);
+  box-shadow: inset 0 0 0 1px var(--forge-accent);
+}
+
+.forge-commit-checkbox[aria-checked='true']::after {
+  content: '';
+  position: absolute;
+  left: 32%;
+  top: 14%;
+  width: 26%;
+  height: 50%;
+  border: solid var(--forge-accent-foreground);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.forge-commit-checkbox[aria-checked='mixed']::after {
+  content: '';
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: calc(50% - 1px);
+  height: 2px;
+  background: var(--forge-accent-foreground);
+}
+
+.forge-commit-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--forge-icon-size);
+  height: var(--forge-icon-size);
+  line-height: var(--forge-icon-size);
+  color: var(--forge-icon);
+}
+
+.forge-commit-label {
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.forge-commit-description {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--forge-text-muted);
+}
+
+.forge-commit-row-changelist > .forge-commit-label,
+.forge-commit-row-unversioned > .forge-commit-label {
+  font-weight: 600;
+}
+
+.forge-commit-active-list > .forge-commit-label {
+  color: var(--forge-text);
+}
+
+.forge-commit-kind-modified > .forge-commit-label,
+.forge-commit-kind-renamed > .forge-commit-label,
+.forge-commit-kind-typechange > .forge-commit-label { color: var(--forge-commit-git-modified); }
+.forge-commit-kind-added > .forge-commit-label,
+.forge-commit-kind-copied > .forge-commit-label { color: var(--forge-commit-git-added); }
+.forge-commit-kind-untracked > .forge-commit-label { color: var(--forge-commit-git-untracked); }
+.forge-commit-kind-deleted > .forge-commit-label { color: var(--forge-commit-git-deleted); }
+.forge-commit-kind-conflict > .forge-commit-label { color: var(--forge-commit-git-conflict); }
+
+.forge-commit-list:focus .forge-commit-selected > .forge-commit-label {
+  color: var(--forge-text-selected);
+}
+
+.forge-commit-empty {
+  flex: 1 1 auto;
+  padding: calc(var(--forge-space) * 4);
+  color: var(--forge-text-muted);
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ message panel */
+
+.forge-commit-panel {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--forge-space) * 2.5);
+  padding: calc(var(--forge-space) * 2.5) calc(var(--forge-space) * 3) calc(var(--forge-space) * 3);
+  border-top: 1px solid var(--forge-border);
+  position: relative;
+}
+
+.forge-commit-panel-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--forge-space) * 3.5);
+  font-size: var(--forge-font-size-small);
+}
+
+.forge-commit-amend,
+.forge-commit-option {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--forge-space) * 1.5);
+  cursor: pointer;
+}
+
+.forge-commit-amend input,
+.forge-commit-option input {
+  margin: 0;
+  accent-color: var(--forge-accent);
+}
+
+.forge-commit-changelist-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--forge-text-muted);
+}
+
+.forge-commit-changelist-name b {
+  font-weight: 500;
+  color: var(--forge-text);
+}
+
+.forge-commit-history-button {
+  margin-left: auto;
+}
+
+.forge-commit-message {
+  height: calc(var(--forge-row-height) * 4);
+  min-height: calc(var(--forge-row-height) * 2);
+  resize: vertical;
+  box-sizing: border-box;
+  padding: calc(var(--forge-space) * 2) calc(var(--forge-space) * 2.5);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius);
+  background: var(--forge-bg-input);
+  color: var(--forge-text);
+  font-family: var(--forge-font-ui);
+  font-size: var(--forge-font-size);
+  line-height: 1.5;
+  outline: none;
+}
+
+.forge-commit-message:focus {
+  border-color: var(--forge-accent);
+}
+
+.forge-commit-message::placeholder {
+  color: var(--forge-text-muted);
+}
+
+.forge-commit-actions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--forge-space) * 2);
+  position: relative;
+}
+
+.forge-commit-button,
+.forge-commit-push-button {
+  height: calc(var(--forge-row-height) + var(--forge-space) * 1.5);
+  padding: 0 calc(var(--forge-space) * 3.5);
+  border-radius: var(--forge-radius);
+  font-family: var(--forge-font-ui);
+  font-size: var(--forge-font-size);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.forge-commit-button {
+  border: none;
+  background: var(--forge-accent);
+  color: var(--forge-accent-foreground);
+}
+
+.forge-commit-button:hover:not(:disabled) {
+  background: var(--forge-accent-hover);
+}
+
+.forge-commit-push-button {
+  border: none;
+  background: transparent;
+  color: var(--forge-text);
+  box-shadow: inset 0 0 0 1px var(--forge-border);
+}
+
+.forge-commit-push-button:hover:not(:disabled) {
+  background: var(--forge-bg-hover);
+}
+
+.forge-commit-button:disabled,
+.forge-commit-push-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.forge-commit-button:focus-visible,
+.forge-commit-push-button:focus-visible {
+  outline: var(--forge-focus-ring);
+  outline-offset: 1px;
+}
+
+.forge-commit-options-button {
+  margin-left: auto;
+}
+
+/* The commit options popover opens above the gear. */
+.forge-commit-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--forge-space));
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--forge-space) * 2);
+  min-width: calc(var(--forge-space) * 50);
+  padding: calc(var(--forge-space) * 3);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius-popup);
+  background: var(--forge-bg-popup);
+  box-shadow: 0 calc(var(--forge-space) * 2) calc(var(--forge-space) * 6) var(--forge-shadow);
+}
+
+.forge-commit-options-title {
+  font-size: var(--forge-font-size-small);
+  color: var(--forge-text-muted);
+}
+
+.forge-commit-summary {
+  font-size: var(--forge-font-size-small);
+  color: var(--forge-text-muted);
+}
+
+/* ------------------------------------------------------------------ dialogs */
+
+.forge-git-output-dialog .dialogContent {
+  max-width: calc(var(--forge-space) * 180);
+}
+
+.forge-git-output {
+  max-height: calc(var(--forge-row-height) * 14);
+  overflow: auto;
+  margin: calc(var(--forge-space) * 2) 0 0;
+  padding: calc(var(--forge-space) * 2);
+  border-radius: var(--forge-radius);
+  background: var(--forge-bg);
+  color: var(--forge-text);
+  font-family: var(--forge-font-code);
+  font-size: var(--forge-font-size-small);
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+.forge-git-dialog-files {
+  max-height: calc(var(--forge-row-height) * 10);
+  overflow: auto;
+  margin: calc(var(--forge-space) * 2) 0;
+  padding-left: calc(var(--forge-space) * 5);
+  font-family: var(--forge-font-code);
+  font-size: var(--forge-font-size-small);
+  user-select: text;
+}
+
+.forge-git-dialog-more {
+  list-style: none;
+  color: var(--forge-text-muted);
+}
+
+.forge-git-dialog-option {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--forge-space) * 1.5);
+}

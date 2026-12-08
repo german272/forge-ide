@@ -1,0 +1,35 @@
+{
+  "private": true,
+  "name": "@forge/search",
+  "version": "0.0.0",
+  "description": "Find / Replace in Files popup and the Find tool window (stage 2)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "lib/browser/search-frontend-module.js",
+  "files": [
+    "lib",
+    "src"
+  ],
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/search-frontend-module",
+      "backend": "lib/node/search-backend-module"
+    }
+  ],
+  "dependencies": {
+    "@forge/core": "0.0.0",
+    "@forge/layout": "0.0.0",
+    "@theia/core": "1.77.1",
+    "@theia/editor": "1.77.1",
+    "@theia/filesystem": "1.77.1",
+    "@theia/monaco": "1.77.1",
+    "@theia/monaco-editor-core": "1.108.201",
+    "@theia/search-in-workspace": "1.77.1",
+    "@theia/workspace": "1.77.1"
+  },
+  "exports": {
+    ".": "./lib/browser/search-frontend-module.js",
+    "./package.json": "./package.json",
+    "./lib/*": "./lib/*.js"
+  }
+}

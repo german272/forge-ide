@@ -1,0 +1,29 @@
+{
+  "private": true,
+  "name": "@forge/first-run",
+  "version": "0.0.0",
+  "description": "First launch: keymap (WebStorm / VS Code) and theme choice (stage 7)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "src"
+  ],
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/first-run-frontend-module",
+      "backend": "lib/node/first-run-backend-module"
+    }
+  ],
+  "dependencies": {
+    "@forge/core": "0.0.0",
+    "@forge/keymap": "0.0.0",
+    "@theia/core": "1.77.1"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./lib/*": "./lib/*.js"
+  }
+}

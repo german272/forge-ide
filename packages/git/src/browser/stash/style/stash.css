@@ -1,0 +1,226 @@
+/*
+ * Stash and Shelf tabs of the Git tool window and their dialogs (packages/git, stage 6).
+ * Colours and sizes only through the @forge/theme tokens; git colours are aliases of status tokens.
+ */
+
+.forge-stash-view,
+.forge-stash-dialog,
+.forge-unstash-dialog,
+.forge-shelve-dialog,
+.forge-unshelve-dialog {
+  --forge-stash-git-modified: var(--forge-link);
+  --forge-stash-git-added: var(--forge-success);
+  --forge-stash-git-untracked: var(--forge-warning);
+  --forge-stash-git-deleted: var(--forge-text-muted);
+  --forge-stash-git-conflict: var(--forge-error);
+}
+
+.forge-stash-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--forge-bg-panel);
+  color: var(--forge-text);
+  font-family: var(--forge-font-ui);
+  font-size: var(--forge-font-size);
+}
+
+.forge-stash-view:focus {
+  outline: none;
+}
+
+.forge-stash-toolbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--forge-space) / 2);
+  height: calc(var(--forge-space) * 7);
+  padding: 0 var(--forge-space);
+  border-bottom: 1px solid var(--forge-border);
+}
+
+.forge-stash-repo {
+  max-width: calc(var(--forge-space) * 40);
+  margin-right: var(--forge-space);
+}
+
+.forge-stash-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--forge-space) * 6);
+  height: calc(var(--forge-space) * 6);
+  padding: 0;
+  border: none;
+  border-radius: var(--forge-radius);
+  background: none;
+  color: var(--forge-icon);
+  cursor: pointer;
+}
+
+.forge-stash-tool:hover {
+  background: var(--forge-bg-hover);
+}
+
+.forge-stash-panes {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.forge-stash-pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.forge-stash-pane-entries {
+  flex: 0 0 45%;
+  border-right: 1px solid var(--forge-border);
+}
+
+.forge-stash-pane-files {
+  flex: 1;
+}
+
+.forge-stash-list {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Same as .forge-git-vlist (git-tool-window.css), which is not loaded yet when a dialog opens first. */
+.forge-stash-list,
+.forge-stash-checklist {
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.forge-stash-list > .forge-git-vlist-spacer,
+.forge-stash-checklist > .forge-git-vlist-spacer {
+  position: relative;
+}
+
+.forge-stash-list:focus {
+  outline: none;
+}
+
+.forge-stash-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--forge-space) * 1.5);
+  box-sizing: border-box;
+  padding: 0 calc(var(--forge-space) * 2);
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: default;
+}
+
+.forge-stash-row:hover {
+  background: var(--forge-bg-row-hover);
+}
+
+.forge-stash-row-selected,
+.forge-stash-row-selected:hover {
+  background: var(--forge-bg-selected-inactive);
+}
+
+.forge-stash-list:focus-within .forge-stash-row-selected {
+  background: var(--forge-bg-selected);
+  color: var(--forge-text-selected);
+}
+
+.forge-stash-message {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.forge-stash-ref {
+  flex: none;
+  color: var(--forge-text-muted);
+  font-family: var(--forge-font-code);
+  font-size: var(--forge-font-size-small);
+}
+
+.forge-stash-muted {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--forge-text-muted);
+  font-size: var(--forge-font-size-small);
+}
+
+.forge-stash-date {
+  flex: none;
+  color: var(--forge-text-muted);
+  font-size: var(--forge-font-size-small);
+}
+
+.forge-stash-empty {
+  position: absolute;
+  top: calc(var(--forge-space) * 4);
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--forge-text-muted);
+  pointer-events: none;
+}
+
+.forge-stash-file-name { flex: none; }
+.forge-stash-kind-modified,
+.forge-stash-kind-renamed,
+.forge-stash-kind-typechange { color: var(--forge-stash-git-modified); }
+.forge-stash-kind-added,
+.forge-stash-kind-copied { color: var(--forge-stash-git-added); }
+.forge-stash-kind-untracked { color: var(--forge-stash-git-untracked); }
+.forge-stash-kind-deleted { color: var(--forge-stash-git-deleted); text-decoration: line-through; }
+.forge-stash-kind-conflict { color: var(--forge-stash-git-conflict); }
+
+.forge-stash-row-selected .forge-stash-file-name { color: inherit; }
+
+/* Dialogs */
+
+.forge-stash-dialog .dialogContent,
+.forge-unstash-dialog .dialogContent,
+.forge-shelve-dialog .dialogContent,
+.forge-unshelve-dialog .dialogContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--forge-space);
+  min-width: calc(var(--forge-space) * 100);
+}
+
+.forge-stash-dialog-input,
+.forge-stash-dialog-repo {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.forge-stash-dialog-check {
+  display: flex;
+  align-items: center;
+  gap: var(--forge-space);
+}
+
+.forge-unstash-list,
+.forge-shelve-files,
+.forge-unshelve-files {
+  height: calc(var(--forge-row-height) * 8);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius);
+  background: var(--forge-bg-input);
+}
+
+.forge-stash-checklist {
+  flex: none;
+}
+
+.forge-stash-check-row {
+  cursor: pointer;
+}

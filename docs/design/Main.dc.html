@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Forge IDE — главное окно, вариант A</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141518}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hv:hover{background:#2C2E33}
+.row:hover{background:#232529}
+.pulse{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+a{color:#6F9EF5}a:hover{color:#9DBCF8}
+</style>
+</helmet>
+<div style="width:100%;overflow-x:auto;background:#141518">
+<div style="min-width:1180px;height:900px;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;font-size:13px;color:#DFE1E5;background:#141518;overflow:hidden">
+
+<header style="height:40px;flex:none;display:flex;align-items:center;gap:6px;padding:0 8px 0 14px;background:#1C1D20;border-bottom:1px solid #2C2E33">
+  <div style="display:flex;gap:8px;margin-right:8px" aria-hidden="true">
+    <span style="width:12px;height:12px;border-radius:50%;background:#FF5F57"></span>
+    <span style="width:12px;height:12px;border-radius:50%;background:#FEBC2E"></span>
+    <span style="width:12px;height:12px;border-radius:50%;background:#28C840"></span>
+  </div>
+  <button class="hv" aria-label="Главное меню" style="width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#C9CCD1"><svg class="ic" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"></path></svg></button>
+  <nav aria-label="Открытые проекты" style="display:flex;align-items:center;gap:2px;margin-left:4px">
+    <sc-for list="{{projects}}" as="p" hint-placeholder-count="3">
+      <button class="hv" onClick="{{p.pick}}" title="{{p.hint}}" style="height:30px;padding:0 10px;border-radius:6px;display:flex;align-items:center;gap:8px;background:{{p.bg}};box-shadow:{{p.ring}}">
+        <span style="width:8px;height:8px;border-radius:50%;background:{{p.color}};opacity:{{p.dotOpacity}}"></span>
+        <span style="font-weight:500;color:{{p.nameColor}}">{{p.name}}</span>
+        <sc-if value="{{p.dirty}}" hint-placeholder-val="{{ true }}"><span title="Есть незакоммиченные изменения" style="width:6px;height:6px;border-radius:50%;background:#6F9EF5"></span></sc-if>
+        <sc-if value="{{p.failed}}" hint-placeholder-val="{{ false }}"><span title="В фоне упала команда" style="width:6px;height:6px;border-radius:50%;background:#E06C75"></span></sc-if>
+      </button>
+    </sc-for>
+    <button class="hv" aria-label="Открыть проект (Recent Projects)" style="width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></button>
+  </nav>
+  <span style="width:1px;height:18px;background:#2C2E33;margin:0 6px"></span>
+  <button class="hv" title="Ветки (Ctrl+Shift+`)" style="height:28px;padding:0 8px;border-radius:6px;display:flex;align-items:center;gap:6px;color:#DFE1E5;"><svg class="ic" viewBox="0 0 16 16" style="width:14px;height:14px"><path d="M5 2v8.5M5 13.5a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7c0 2.5-6 1.5-6 3.5"></path></svg>{{cur.branch}}<span style="color:#9DA0A8">{{cur.ahead}}</span><svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#9DA0A8"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"></path></svg></button>
+  <div style="flex:1"></div>
+  <button class="hv" style="height:28px;padding:0 8px;border-radius:6px;display:flex;align-items:center;gap:6px;color:#DFE1E5"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#E06C75;font-weight:500">npm</span>dev<svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#9DA0A8"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"></path></svg></button>
+  <button class="hv" aria-label="Run (Shift+F10)" style="width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#5FAD65"><svg class="ic" viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z" fill="currentColor"></path></svg></button>
+  <button class="hv" aria-label="Debug (Shift+F9)" style="width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#C9CCD1"><svg class="ic" viewBox="0 0 16 16"><path d="M8 5a3 3 0 0 1 3 3v2a3 3 0 0 1-6 0V8a3 3 0 0 1 3-3zM6 5.5a2 2 0 0 1 4 0M2.5 9H5M11 9h2.5M3 5.5 5 7M13 5.5 11 7M3 13l2-1.5M13 13l-2-1.5"></path></svg></button>
+  <button class="hv" aria-label="Stop (Ctrl+F2)" style="width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#E06C75"><svg class="ic" viewBox="0 0 16 16"><path d="M5 4h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="currentColor" stroke="none"></path></svg></button>
+  <span style="width:1px;height:18px;background:#2C2E33;margin:0 4px"></span>
+  <button class="hv" aria-label="Поиск везде (Shift Shift)" style="width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#C9CCD1"><svg class="ic" viewBox="0 0 16 16"><path d="M7 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8M10 10l3.5 3.5"></path></svg></button>
+  <button class="hv" aria-label="Настройки (Ctrl+Alt+S)" style="width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#C9CCD1"><svg class="ic" viewBox="0 0 16 16"><path d="M8 10a2 2 0 1 0 0-4a2 2 0 1 0 0 4M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6 5 5M11 11l1.4 1.4M3.6 12.4 5 11M11 5l1.4-1.4"></path></svg></button>
+</header>
+
+<div style="flex:1;display:flex;min-height:0">
+  <aside aria-label="Окна инструментов слева" style="width:40px;flex:none;background:#1C1D20;border-right:1px solid #2C2E33;display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:4px">
+    <sc-for list="{{leftTop}}" as="b" hint-placeholder-count="3">
+      <button class="hv" aria-label="{{b.label}}" title="{{b.label}}" style="width:30px;height:30px;border-radius:6px;display:grid;place-items:center;color:{{b.color}};background:{{b.bg}}"><svg class="ic" viewBox="0 0 16 16"><path d="{{b.d}}"></path></svg></button>
+    </sc-for>
+    <div style="flex:1"></div>
+    <sc-for list="{{leftBottom}}" as="b" hint-placeholder-count="4">
+      <button class="hv" aria-label="{{b.label}}" title="{{b.label}}" style="width:30px;height:30px;border-radius:6px;display:grid;place-items:center;color:{{b.color}};background:{{b.bg}}"><svg class="ic" viewBox="0 0 16 16"><path d="{{b.d}}"></path></svg></button>
+    </sc-for>
+  </aside>
+
+  <div style="flex:1;display:flex;min-width:0;position:relative">
+    <section aria-label="Project" style="width:272px;flex:none;background:#1C1D20;border-right:1px solid #2C2E33;display:flex;flex-direction:column">
+      <div style="height:36px;flex:none;display:flex;align-items:center;gap:4px;padding:0 6px 0 12px">
+        <span style="font-weight:600">{{cur.name}}</span>
+        <svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#9DA0A8"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"></path></svg>
+        <div style="flex:1"></div>
+        <button class="hv" aria-label="Autoscroll from source" title="Autoscroll from source" style="width:24px;height:24px;border-radius:5px;display:grid;place-items:center;color:#6F9EF5"><svg class="ic" viewBox="0 0 16 16"><path d="M8 12.5a4.5 4.5 0 1 0 0-9a4.5 4.5 0 1 0 0 9M8 9a1 1 0 1 0 0-2a1 1 0 1 0 0 2"></path></svg></button>
+        <button class="hv" aria-label="Свернуть всё" title="Свернуть всё" style="width:24px;height:24px;border-radius:5px;display:grid;place-items:center;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16"><path d="m5 10 3-3 3 3"></path></svg></button>
+        <button class="hv" aria-label="Скрыть (Alt+1)" title="Скрыть (Alt+1)" style="width:24px;height:24px;border-radius:5px;display:grid;place-items:center;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16"><path d="M3.5 8h9"></path></svg></button>
+      </div>
+      <div role="tree" style="flex:1;overflow:hidden;padding-bottom:8px">
+        <sc-for list="{{tree}}" as="r" hint-placeholder-count="14">
+          <div class="row" role="treeitem" style="height:24px;display:flex;align-items:center;gap:5px;padding-left:{{r.pad}};margin:0 6px;border-radius:5px;background:{{r.bg}}">
+            <svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#9DA0A8;opacity:{{r.chevOpacity}}"><path d="{{r.chev}}"></path></svg>
+            <svg class="ic" viewBox="0 0 16 16" style="color:{{r.iconColor}}"><path d="{{r.icon}}"></path></svg>
+            <span style="color:{{r.color}};white-space:nowrap">{{r.name}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <main style="flex:1;display:flex;flex-direction:column;min-width:0">
+      <div role="tablist" style="height:36px;flex:none;display:flex;align-items:stretch;border-bottom:1px solid #2C2E33;padding-left:4px">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+          <div role="tab" style="display:flex;align-items:center;gap:6px;padding:0 10px;box-shadow:{{t.line}}">
+            <svg class="ic" viewBox="0 0 16 16" style="color:{{t.iconColor}}"><path d="M4 2h5l3 3v9H4zM9 2v3h3"></path></svg>
+            <span style="color:{{t.color}}">{{t.name}}</span>
+            <svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#9DA0A8;opacity:{{t.closeOpacity}}"><path d="m4.5 4.5 7 7M11.5 4.5l-7 7"></path></svg>
+          </div>
+        </sc-for>
+      </div>
+      <div style="flex:1;overflow:hidden;padding-top:8px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px">
+        <sc-for list="{{code}}" as="l" hint-placeholder-count="22">
+          <div style="display:flex;height:22px;align-items:center;background:{{l.bg}}">
+            <span style="width:46px;flex:none;text-align:right;padding-right:10px;color:{{l.numColor}}">{{l.n}}</span>
+            <span style="width:3px;height:22px;flex:none;margin-right:16px;background:{{l.mark}}"></span>
+            <span style="white-space:pre"><sc-for list="{{l.toks}}" as="k" hint-placeholder-count="4"><span style="color:{{k.c}};font-style:{{k.fs}}">{{k.t}}</span></sc-for><sc-if value="{{l.caret}}" hint-placeholder-val="{{ false }}"><span style="display:inline-block;width:2px;height:16px;background:#DFE1E5;vertical-align:-3px"></span></sc-if></span>
+          </div>
+        </sc-for>
+      </div>
+    </main>
+
+    <sc-if value="{{panelOpen}}" hint-placeholder-val="{{ false }}">
+      <section aria-label="Terminal" style="position:absolute;left:0;right:0;bottom:0;height:300px;background:#141518;border-top:1px solid #2C2E33;box-shadow:0 -8px 24px rgba(0,0,0,.35);display:flex;flex-direction:column">
+        <div style="height:36px;flex:none;display:flex;align-items:center;gap:4px;padding:0 6px 0 10px;background:#1C1D20;border-bottom:1px solid #2C2E33">
+          <span style="font-weight:600;margin-right:8px">Terminal</span>
+          <sc-for list="{{terms}}" as="t" hint-placeholder-count="3">
+            <button onClick="{{t.pick}}" class="hv" style="height:26px;padding:0 10px;border-radius:6px;display:flex;align-items:center;gap:7px;background:{{t.panelBg}}">
+              <sc-if value="{{t.isFree}}" hint-placeholder-val="{{ true }}"><span style="width:7px;height:7px;border-radius:50%;background:#9DA0A8"></span></sc-if>
+              <sc-if value="{{t.isRun}}" hint-placeholder-val="{{ false }}"><span class="pulse" style="width:8px;height:8px;border-radius:50%;background:#3574F0;box-shadow:0 0 0 2px rgba(53,116,240,.35)"></span></sc-if>
+              <sc-if value="{{t.isErr}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#E06C75;stroke-width:2"><path d="m4.5 4.5 7 7M11.5 4.5l-7 7"></path></svg></sc-if>
+              {{t.n}}
+            </button>
+          </sc-for>
+          <button class="hv" aria-label="Новый терминал" style="width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></button>
+          <span style="width:1px;height:18px;background:#2C2E33;margin:0 8px"></span>
+          <sc-for list="{{scripts}}" as="s" hint-placeholder-count="4">
+            <button class="hv" style="height:26px;padding:0 8px;border-radius:6px;display:flex;align-items:center;gap:5px;color:#DFE1E5"><svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#5FAD65"><path d="M5 3.5v9l7-4.5z" fill="currentColor"></path></svg>{{s}}</button>
+          </sc-for>
+          <div style="flex:1"></div>
+          <button class="hv" aria-label="Разделить" style="width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16"><path d="M4 3h8a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 12 13H4a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 4 3zM8 3v10"></path></svg></button>
+          <button class="hv" aria-label="Развернуть" style="width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16"><path d="M3 6V3h3M13 6V3h-3M3 10v3h3M13 10v3h-3"></path></svg></button>
+          <button class="hv" onClick="{{closePanel}}" aria-label="Скрыть панель (Esc)" style="width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16"><path d="M3.5 8h9"></path></svg></button>
+        </div>
+        <div style="flex:1;overflow:hidden;padding:10px 16px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;line-height:21px">
+          <sc-for list="{{panelLines}}" as="l" hint-placeholder-count="6">
+            <div style="white-space:pre;min-height:21px"><sc-for list="{{l}}" as="k" hint-placeholder-count="2"><span style="color:{{k.c}};text-decoration:{{k.u}}">{{k.t}}</span></sc-for></div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+  </div>
+
+  <aside aria-label="Окна инструментов справа" style="width:40px;flex:none;background:#1C1D20;border-left:1px solid #2C2E33"></aside>
+</div>
+
+<footer style="height:24px;flex:none;display:flex;align-items:center;background:#1C1D20;border-top:1px solid #2C2E33;font-size:12px;color:#B4B8BF">
+  <div role="toolbar" aria-label="Терминалы проекта" style="display:flex;align-items:center;gap:2px;padding:0 4px 0 6px;height:24px">
+    <svg class="ic" viewBox="0 0 16 16" style="width:14px;height:14px;color:#9DA0A8;margin-right:4px"><path d="M4 3h8a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 12 13H4a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 4 3zM5 6.5l2 2-2 2M8.5 10.5H11"></path></svg>
+    <sc-for list="{{terms}}" as="t" hint-placeholder-count="3">
+      <button onClick="{{t.pick}}" class="hv" title="{{t.hint}}" style="height:20px;padding:0 8px;border-radius:4px;display:flex;align-items:center;gap:6px;position:relative;background:{{t.stripBg}};color:{{t.stripColor}}">
+        <sc-if value="{{t.isFree}}" hint-placeholder-val="{{ true }}"><span style="width:6px;height:6px;border-radius:50%;background:#9DA0A8"></span></sc-if>
+        <sc-if value="{{t.isRun}}" hint-placeholder-val="{{ false }}"><span class="pulse" style="width:7px;height:7px;border-radius:50%;background:#3574F0;box-shadow:0 0 0 2px rgba(53,116,240,.35)"></span></sc-if>
+        <sc-if value="{{t.isErr}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 16 16" style="width:11px;height:11px;color:#E06C75;stroke-width:2.2"><path d="m4.5 4.5 7 7M11.5 4.5l-7 7"></path></svg></sc-if>
+        {{t.n}}
+        <sc-if value="{{t.badge}}" hint-placeholder-val="{{ false }}"><span title="Команда завершилась, пока панель была скрыта" style="position:absolute;top:1px;right:2px;width:6px;height:6px;border-radius:50%;background:#E06C75;border:1px solid #1C1D20"></span></sc-if>
+      </button>
+    </sc-for>
+    <button class="hv" aria-label="Новый терминал" style="width:20px;height:20px;border-radius:4px;display:grid;place-items:center;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16" style="width:13px;height:13px"><path d="M8 3v10M3 8h10"></path></svg></button>
+  </div>
+  <span style="width:1px;height:14px;background:#3A3D42;margin:0 8px"></span>
+  <nav aria-label="Путь к файлу" style="display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden">
+    <sc-for list="{{crumbs}}" as="c" hint-placeholder-count="4">
+      <span style="display:flex;align-items:center;gap:4px">{{c.t}}<sc-if value="{{c.sep}}" hint-placeholder-val="{{ true }}"><svg class="ic" viewBox="0 0 16 16" style="width:10px;height:10px;color:#7E828A"><path d="m6.5 4.5 3.5 3.5-3.5 3.5"></path></svg></sc-if></span>
+    </sc-for>
+  </nav>
+  <div style="flex:1"></div>
+  <div style="display:flex;align-items:center;gap:14px;padding:0 12px;white-space:nowrap">
+    <span style="display:flex;align-items:center;gap:6px"><span class="pulse" style="width:6px;height:6px;border-radius:50%;background:#9DA0A8"></span>git fetch</span>
+    <span>{{cur.pos}}</span><span>UTF-8</span><span>LF</span><span>{{cur.lang}}</span>
+    <span style="display:flex;align-items:center;gap:4px"><svg class="ic" viewBox="0 0 16 16" style="width:13px;height:13px"><path d="M5 2v8.5M5 13.5a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7c0 2.5-6 1.5-6 3.5"></path></svg>{{cur.branch}}<span style="color:#9DA0A8">{{cur.ahead}}</span></span>
+    <svg class="ic" viewBox="0 0 16 16" aria-label="Уведомления" role="img" style="width:14px;height:14px"><path d="M4 11V7a4 4 0 0 1 8 0v4l1 1.5H3zM6.5 14h3"></path></svg>
+  </div>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { project: 'shop', term: null }; }
+  tok(line) {
+    var KW = { 'import':1,'from':1,'export':1,'class':1,'constructor':1,'private':1,'readonly':1,'async':1,'await':1,'return':1,'const':1,'if':1,'throw':1,'new':1,'type':1,'function':1,'let':1,'module':1,'terraform':1,'var':1 };
+    var C = { kw:'#E3A15F', str:'#8CC57F', fn:'#6CB6FF', type:'#4FC1C9', num:'#C4A5F5', ann:'#D7BA7D', cm:'#858990', p:'#DFE1E5' };
+    var re = /(\/\/.*$|#.*$)|('[^']*'|`[^`]*`|"[^"]*")|(@\w+)|(\b\d+\b)|([A-Za-z_$][\w$]*)|(\s+)|(.)/g, m, out = [];
+    while ((m = re.exec(line))) {
+      var c = C.p, fs = 'normal';
+      if (m[1]) { c = C.cm; fs = 'italic'; } else if (m[2]) c = C.str; else if (m[3]) c = C.ann; else if (m[4]) c = C.num;
+      else if (m[5]) { var w = m[5]; if (KW[w]) c = C.kw; else if (/^[A-Z]/.test(w)) c = C.type; else if (line.charAt(re.lastIndex) === '(') c = C.fn; }
+      out.push({ t: m[0], c: c, fs: fs });
+    }
+    return out;
+  }
+  data() {
+    var G = { mod:'#6F9EF5', add:'#5FAD65', ign:'#858990', '':'#DFE1E5' };
+    var T = function (s, c, u) { return { t: s, c: c || '#DFE1E5', u: u ? 'underline' : 'none' }; };
+    var prompt = function (dir, br) { return [T(dir + ' ', '#6F9EF5'), T(br + ' ', '#5FAD65'), T('❯ ', '#DFE1E5')]; };
+    return {
+      shop: { name:'shop-api', color:'#3574F0', branch:'main', ahead:' ↑1', dirty:true, failed:false, hint:'shop-api — активный проект',
+        tree:[['src',0,'f',1,'mod'],['modules/user',1,'f',1,'mod'],['user.controller.ts',2,'ts',0,'mod'],['user.repository.ts',2,'ts',0,''],['user.service.ts',2,'ts',0,'mod',1],['user.types.ts',2,'ts',0,'add'],['common',1,'f',0,''],['index.ts',1,'ts',0,''],['test',0,'f',0,''],['node_modules',0,'f',0,'ign'],['.env',0,'env',0,'ign'],['package.json',0,'json',0,'mod'],['tsconfig.json',0,'json',0,''],['README.md',0,'md',0,'']],
+        tabs:[['index.ts','ts',''],['user.service.ts','ts','mod',1],['user.types.ts','ts','add'],['README.md','md','']],
+        start:28, cur:42, marks:{ 41:'mod', 42:'mod', 43:'mod', 44:'add' },
+        code:["import { Injectable } from '@forge/di';","import { ConflictError } from '../common/errors';","import { UserRepository } from './user.repository';","import type { User, CreateUserDto } from './user.types';","","@Injectable()","export class UserService {","  constructor(private readonly repo: UserRepository) {}","","  async findById(id: string): Promise<User | null> {","    return this.repo.findOne({ where: { id } });","  }","","  async create(dto: CreateUserDto): Promise<User> {","    const exists = await this.repo.exists({ email: dto.email });","    if (exists) {","      throw new ConflictError(`User ${dto.email} already exists`);","    }","    return this.repo.save({ ...dto, createdAt: new Date() });","  }","}"],
+        crumbs:['shop-api','src','modules','user','user.service.ts'], pos:'42:18', lang:'TypeScript', scripts:['dev','build','test','lint'],
+        terms:[
+          { n:'zsh', s:'free', lines:[[T('Last login: Mon Dec 7 09:12 on ttys004','#9DA0A8')], prompt('~/dev/shop-api','main*')] },
+          { n:'dev', s:'run', lines:[[T('$ npm run dev','#9DA0A8')],[T('> tsx watch src/index.ts','#9DA0A8')],[T('[12:41:07] ','#858990'),T('Server listening on '),T('http://localhost:3000','#6F9EF5',1)],[T('[12:41:07] ','#858990'),T('Connected to postgres://localhost:5432/shop')],[T('[12:44:52] ','#858990'),T('GET /api/users/42 '),T('200','#5FAD65'),T(' 18 ms')],[T('[12:45:10] ','#858990'),T('Reloading: '),T('src/modules/user/user.service.ts','#6F9EF5',1),T(' changed')]] },
+          { n:'test', s:'err', badge:true, lines:[[T('$ npm test','#9DA0A8')],[T(' FAIL ','#E06C75'),T(' test/user.service.spec.ts')],[T('  ● UserService › create › throws on duplicate email','#E06C75')],[T('    Expected: '),T('ConflictError','#5FAD65')],[T('    Received: '),T('undefined','#E06C75')],[T('      at '),T('test/user.service.spec.ts:48:7','#6F9EF5',1)],[T('Tests: '),T('1 failed','#E06C75'),T(', 23 passed, 24 total')]] }
+        ] },
+      admin: { name:'admin-web', color:'#5FAD65', branch:'feat/x', ahead:' ↑3 ↓1', dirty:false, failed:true, hint:'admin-web — warm, в фоне упал test',
+        tree:[['src',0,'f',1,''],['components',1,'f',1,''],['UserTable.vue',2,'vue',0,'',1],['UserForm.vue',2,'vue',0,''],['pages',1,'f',0,''],['stores',1,'f',0,''],['main.ts',1,'ts',0,''],['public',0,'f',0,''],['node_modules',0,'f',0,'ign'],['package.json',0,'json',0,''],['vite.config.ts',0,'ts',0,''],['README.md',0,'md',0,'']],
+        tabs:[['UserTable.vue','vue','',1],['users.ts','ts',''],['main.ts','ts','']],
+        start:1, cur:9, marks:{},
+        code:['<script setup lang="ts">',"import { computed, ref } from 'vue';","import { useUsersStore } from '@/stores/users';","","const store = useUsersStore();","const query = ref('');","","const rows = computed(() =>","  store.users.filter((u) => u.email.includes(query.value))",");","","async function remove(id: string) {","  await store.remove(id);","}","<\/script>"],
+        crumbs:['admin-web','src','components','UserTable.vue'], pos:'9:41', lang:'Vue', scripts:['dev','build','test:unit','preview'],
+        terms:[
+          { n:'zsh', s:'free', lines:[prompt('~/dev/admin-web','feat/x')] },
+          { n:'dev', s:'run', lines:[[T('$ npm run dev','#9DA0A8')],[T('  VITE v6.0.3  ready in 412 ms','#5FAD65')],[T('  ➜  Local:   '),T('http://localhost:5173/','#6F9EF5',1)]] },
+          { n:'test', s:'err', lines:[[T('$ npm run test:unit','#9DA0A8')],[T(' FAIL  src/components/UserTable.spec.ts','#E06C75')],[T('  AssertionError: expected 3 rows, got 0')],[T('    at '),T('src/components/UserTable.spec.ts:21:5','#6F9EF5',1)]] }
+        ] },
+      infra: { name:'infra', color:'#E0B252', branch:'main', ahead:'', dirty:false, failed:false, hibernated:true, hint:'infra — спит (hibernated), откроется за ≤1,5 с',
+        tree:[['modules',0,'f',1,''],['service',1,'f',0,''],['network',1,'f',0,''],['envs',0,'f',0,''],['main.tf',0,'tf',0,'',1],['variables.tf',0,'tf',0,''],['outputs.tf',0,'tf',0,''],['.terraform',0,'f',0,'ign'],['README.md',0,'md',0,'']],
+        tabs:[['main.tf','tf','',1],['variables.tf','tf','']],
+        start:1, cur:9, marks:{},
+        code:['terraform {','  required_version = ">= 1.6"','}','','module "api" {','  source   = "./modules/service"','  name     = "shop-api"','  image    = var.api_image','  replicas = 3','  cpu      = 512','  memory   = 1024','}'],
+        crumbs:['infra','main.tf'], pos:'9:15', lang:'Terraform', scripts:['plan','apply','fmt'],
+        terms:[ { n:'zsh', s:'free', lines:[prompt('~/dev/infra','main')] } ] }
+    };
+  }
+  renderVals() {
+    var self = this, D = this.data(), st = this.state, cur = D[st.project];
+    var G = { mod:'#6F9EF5', add:'#5FAD65', ign:'#858990', '':'#DFE1E5' };
+    var FT = { ts:'#4C8DF6', vue:'#4FB37E', json:'#E0B252', md:'#9DA0A8', tf:'#A68BF5', env:'#858990' };
+    var FOLDER = 'M2 4.5A1.5 1.5 0 0 1 3.5 3h2.6l1.4 1.5h5A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z';
+    var FILE = 'M4 2h5l3 3v9H4zM9 2v3h3';
+    var projects = ['shop','admin','infra'].map(function (k) {
+      var p = D[k], on = k === st.project;
+      return { name:p.name, branch:p.branch, color:p.color, dirty:p.dirty, failed:p.failed && !on, hint:p.hint,
+        dotOpacity: p.hibernated && !on ? '0.4' : '1', nameColor: on ? '#FFFFFF' : '#C9CCD1',
+        bg: on ? '#141518' : 'transparent', ring: on ? 'inset 0 0 0 1px #36383D' : 'none',
+        pick: function () { self.setState({ project:k, term:null }); } };
+    });
+    var tree = cur.tree.map(function (r) {
+      var isF = r[2] === 'f';
+      return { name:r[0], pad:(6 + r[1] * 16) + 'px', chev: r[3] ? 'm4.5 6.5 3.5 3.5 3.5-3.5' : 'm6.5 4.5 3.5 3.5-3.5 3.5', chevOpacity: isF ? '1' : '0',
+        icon: isF ? FOLDER : FILE, iconColor: isF ? '#9DA0A8' : FT[r[2]], color: G[r[4]], bg: r[5] ? '#2E436E' : 'transparent' };
+    });
+    var tabs = cur.tabs.map(function (t) {
+      return { name:t[0], iconColor:FT[t[1]], color: t[2] ? G[t[2]] : (t[3] ? '#FFFFFF' : '#B4B8BF'), line: t[3] ? 'inset 0 -2px 0 #3574F0' : 'none', closeOpacity: t[3] ? '1' : '0' };
+    });
+    var code = cur.code.map(function (s, i) {
+      var n = cur.start + i, mk = cur.marks[n], here = n === cur.cur;
+      return { n:n, toks:self.tok(s), bg: here ? '#1D1F24' : 'transparent', numColor: here ? '#C9CCD1' : '#858990', mark: mk ? G[mk] : 'transparent', caret: here };
+    });
+    var terms = cur.terms.map(function (t) {
+      var on = st.term === t.n;
+      return { n:t.n, isFree:t.s === 'free', isRun:t.s === 'run', isErr:t.s === 'err', badge: !!t.badge && !on,
+        hint: { free:'Оболочка свободна', run:'Идёт команда', err:'Команда завершилась с ошибкой' }[t.s] + ' — клик открывает панель',
+        stripBg: on ? '#3574F0' : 'transparent', stripColor: on ? '#FFFFFF' : '#C9CCD1', panelBg: on ? '#2C2E33' : 'transparent',
+        pick: function () { self.setState({ term: self.state.term === t.n ? null : t.n }); } };
+    });
+    var open = cur.terms.filter(function (t) { return t.n === st.term; })[0];
+    var I = function (d, label, on) { return { d:d, label:label, color: on ? '#FFFFFF' : '#B4B8BF', bg: on ? '#36383D' : 'transparent' }; };
+    return {
+      projects: projects, cur: cur, tree: tree, tabs: tabs, code: code, terms: terms, scripts: cur.scripts,
+      panelOpen: !!open, panelLines: open ? open.lines : [],
+      closePanel: function () { self.setState({ term:null }); },
+      crumbs: cur.crumbs.map(function (c, i) { return { t:c, sep: i < cur.crumbs.length - 1 }; }),
+      leftTop: [I(FOLDER, 'Project (Alt+1)', true), I('M8 10.5a2.5 2.5 0 1 0 0-5a2.5 2.5 0 1 0 0 5M1.5 8h4M10.5 8h4', 'Commit (Alt+0)'), I('M3 3h4v4H3zM9 9h4v4H9zM5 7v4h4', 'Structure (Alt+7)')],
+      leftBottom: [I('M4 3h8a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 12 13H4a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 4 3zM5 6.5l2 2-2 2M8.5 10.5H11', 'Terminal (Alt+F12)', !!open), I('M5 2v8.5M5 13.5a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7c0 2.5-6 1.5-6 3.5', 'Git (Alt+9)'), I('M8 2.5 14 13H2zM8 6.5v3M8 11.2v.1', 'Problems (Alt+6)')]
+    };
+  }
+}
+</script>
+</body>
+</html>

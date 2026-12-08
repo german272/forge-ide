@@ -1,0 +1,12 @@
+{
+  "name": "star",
+  "displayName": "Forge Test: Star Activation",
+  "publisher": "forge-test",
+  "version": "1.0.0",
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./extension.js",
+  "activationEvents": ["*"],
+  "contributes": {
+    "commands": [{ "command": "forgeTest.star.info", "title": "Forge Test: Star Activation Info" }]
+  }
+}

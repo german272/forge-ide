@@ -1,0 +1,13 @@
+@baseUrl = http://localhost:8080
+
+### Health check
+GET {{baseUrl}}/health
+Accept: application/json
+
+### Create a user
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+    "name": "Forge"
+}

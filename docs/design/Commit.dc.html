@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Forge IDE — Commit и diff</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141518}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hv:hover{background:#2C2E33}
+a{color:#6F9EF5}a:hover{color:#9DBCF8}
+</style>
+</helmet>
+<div style="width:100%;overflow-x:auto;background:#141518">
+<div style="min-width:1180px;height:900px;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;font-size:13px;color:#DFE1E5;background:#141518;overflow:hidden">
+
+<header style="height:40px;flex:none;display:flex;align-items:center;gap:6px;padding:0 8px 0 14px;background:#1C1D20;border-bottom:1px solid #2C2E33">
+  <div style="display:flex;gap:8px;margin-right:12px" aria-hidden="true"><span style="width:12px;height:12px;border-radius:50%;background:#FF5F57"></span><span style="width:12px;height:12px;border-radius:50%;background:#FEBC2E"></span><span style="width:12px;height:12px;border-radius:50%;background:#28C840"></span></div>
+  <span style="height:30px;padding:0 10px;border-radius:6px;display:flex;align-items:center;gap:8px;background:#141518;box-shadow:inset 0 0 0 1px #36383D"><span style="width:8px;height:8px;border-radius:50%;background:#3574F0"></span><b style="font-weight:500;color:#fff">shop-api</b><span style="width:6px;height:6px;border-radius:50%;background:#6F9EF5"></span></span>
+  <span style="height:30px;padding:0 10px;display:flex;align-items:center;gap:8px;color:#C9CCD1"><span style="width:8px;height:8px;border-radius:50%;background:#5FAD65"></span>admin-web</span>
+  <span style="width:1px;height:18px;background:#2C2E33;margin:0 6px"></span>
+  <button class="hv" title="Ветки (Ctrl+Shift+`)" style="height:28px;padding:0 8px;border-radius:6px;display:flex;align-items:center;gap:6px;color:#DFE1E5;"><svg class="ic" viewBox="0 0 16 16" style="width:14px;height:14px"><path d="M5 2v8.5M5 13.5a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7c0 2.5-6 1.5-6 3.5"></path></svg>main<span style="color:#9DA0A8"> ↑1</span><svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#9DA0A8"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"></path></svg></button>
+</header>
+
+<div style="flex:1;display:flex;min-height:0">
+  <aside style="width:40px;flex:none;background:#1C1D20;border-right:1px solid #2C2E33;display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:4px">
+    <span style="width:30px;height:30px;border-radius:6px;display:grid;place-items:center;color:#B4B8BF"><svg class="ic" viewBox="0 0 16 16"><path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h2.6l1.4 1.5h5A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z"></path></svg></span>
+    <span title="Commit (Alt+0)" style="width:30px;height:30px;border-radius:6px;display:grid;place-items:center;color:#fff;background:#36383D;position:relative"><svg class="ic" viewBox="0 0 16 16"><path d="M8 10.5a2.5 2.5 0 1 0 0-5a2.5 2.5 0 1 0 0 5M1.5 8h4M10.5 8h4"></path></svg><span style="position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:#6F9EF5"></span></span>
+  </aside>
+
+  <section aria-label="Commit" style="width:380px;flex:none;background:#1C1D20;border-right:1px solid #2C2E33;display:flex;flex-direction:column">
+    <div style="height:36px;flex:none;display:flex;align-items:center;gap:2px;padding:0 6px 0 12px">
+      <span style="font-weight:600;margin-right:auto">Commit</span>
+      <sc-for list="{{tools}}" as="b" hint-placeholder-count="5">
+        <button class="hv" aria-label="{{b.l}}" title="{{b.l}}" style="width:26px;height:26px;border-radius:5px;display:grid;place-items:center;color:#B4B8BF"><svg class="ic" viewBox="0 0 16 16"><path d="{{b.d}}"></path></svg></button>
+      </sc-for>
+    </div>
+    <div style="flex:1;overflow:hidden;padding:2px 6px">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+        <div style="height:26px;display:flex;align-items:center;gap:6px;padding-left:{{r.pad}};padding-right:8px;border-radius:5px;background:{{r.bg}}">
+          <svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#9DA0A8;opacity:{{r.chevOp}}"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"></path></svg>
+          <span role="checkbox" aria-checked="{{r.ariaChecked}}" aria-label="{{r.name}}" style="width:14px;height:14px;flex:none;border-radius:3px;display:grid;place-items:center;background:{{r.boxBg}};box-shadow:inset 0 0 0 1px {{r.boxLine}}"><svg class="ic" viewBox="0 0 16 16" style="width:11px;height:11px;color:#fff;stroke-width:2.2;opacity:{{r.tickOp}}"><path d="{{r.tick}}"></path></svg></span>
+          <sc-if value="{{r.file}}" hint-placeholder-val="{{ true }}"><svg class="ic" viewBox="0 0 16 16" style="color:{{r.icon}}"><path d="M4 2h5l3 3v9H4zM9 2v3h3"></path></svg></sc-if>
+          <span style="color:{{r.color}};font-weight:{{r.weight}};white-space:nowrap">{{r.name}}</span>
+          <span style="color:#9DA0A8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.meta}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="flex:none;border-top:1px solid #2C2E33;padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;gap:14px;font-size:12px;color:#C9CCD1">
+        <label style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:3px;box-shadow:inset 0 0 0 1px #6F737A"></span>Amend</label>
+        <span style="display:flex;align-items:center;gap:6px;color:#9DA0A8">Changelist: <b style="font-weight:500;color:#DFE1E5">Changes</b></span>
+        <button class="hv" aria-label="История сообщений (Ctrl+M)" title="История сообщений (Ctrl+M)" style="margin-left:auto;width:24px;height:24px;border-radius:5px;display:grid;place-items:center;color:#B4B8BF"><svg class="ic" viewBox="0 0 16 16"><path d="M8 13.5a5.5 5.5 0 1 0 0-11a5.5 5.5 0 1 0 0 11M8 5v3l2 1.5"></path></svg></button>
+      </div>
+      <label for="msg" style="position:absolute;left:-9999px">Сообщение коммита</label>
+      <textarea id="msg" style="height:96px;resize:none;box-sizing:border-box;background:#141518;border:1px solid #3574F0;outline:none;border-radius:6px;padding:8px 10px;font:13px/20px Inter,sans-serif;color:#DFE1E5">feat(user): reject duplicate emails on create
+
+Throws ConflictError instead of silently overwriting.</textarea>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button style="height:30px;padding:0 14px;border-radius:6px;background:#3574F0;color:#fff;font-weight:500">Commit</button>
+        <button class="hv" style="height:30px;padding:0 14px;border-radius:6px;box-shadow:inset 0 0 0 1px #43464C;font-weight:500">Commit and Push…</button>
+        <button class="hv" aria-label="Опции коммита" title="reformat, optimize imports, TODO, git hooks" style="width:30px;height:30px;border-radius:6px;display:grid;place-items:center;color:#B4B8BF;margin-left:auto"><svg class="ic" viewBox="0 0 16 16"><path d="M8 10a2 2 0 1 0 0-4a2 2 0 1 0 0 4M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6 5 5M11 11l1.4 1.4M3.6 12.4 5 11M11 5l1.4-1.4"></path></svg></button>
+      </div>
+      <div style="font-size:12px;color:#9DA0A8">3 из 4 файлов · 7 из 9 хунков · Ctrl+K / Ctrl+Alt+K</div>
+    </div>
+  </section>
+
+  <main style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <div style="height:36px;flex:none;display:flex;align-items:stretch;border-bottom:1px solid #2C2E33;padding-left:4px">
+      <div style="display:flex;align-items:center;gap:6px;padding:0 10px;color:#B4B8BF"><svg class="ic" viewBox="0 0 16 16" style="color:#4C8DF6"><path d="M4 2h5l3 3v9H4zM9 2v3h3"></path></svg>index.ts</div>
+      <div style="display:flex;align-items:center;gap:6px;padding:0 10px;box-shadow:inset 0 -2px 0 #3574F0;color:#6F9EF5"><svg class="ic" viewBox="0 0 16 16"><path d="M4 4h3v8H4zM9 4h3v8H9z"></path></svg>user.service.ts — Diff</div>
+    </div>
+    <div style="height:40px;flex:none;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid #2C2E33;background:#18191C">
+      <div role="radiogroup" aria-label="Вид diff" style="display:flex;padding:2px;border-radius:6px;background:#141518;box-shadow:inset 0 0 0 1px #2C2E33">
+        <button style="height:24px;padding:0 10px;border-radius:5px;background:#2C2E33;color:#fff">Side-by-side</button>
+        <button style="height:24px;padding:0 10px;border-radius:5px;color:#B4B8BF">Unified</button>
+      </div>
+      <button class="hv" style="height:28px;padding:0 8px;border-radius:6px;color:#C9CCD1;display:flex;align-items:center;gap:6px">Пробелы: учитывать<svg class="ic" viewBox="0 0 16 16" style="width:11px;height:11px"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"></path></svg></button>
+      <button class="hv" style="height:28px;padding:0 8px;border-radius:6px;color:#C9CCD1">Свернуть неизменённое</button>
+      <div style="flex:1"></div>
+      <span style="color:#9DA0A8;font-size:12px">изменение 2 из 3</span>
+      <button class="hv" aria-label="Предыдущее изменение (Shift+F7)" style="width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#C9CCD1"><svg class="ic" viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"></path></svg></button>
+      <button class="hv" aria-label="Следующее изменение (F7)" style="width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#C9CCD1"><svg class="ic" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></button>
+    </div>
+    <div style="height:28px;flex:none;display:flex;font-size:12px;color:#9DA0A8;border-bottom:1px solid #2C2E33">
+      <div style="flex:1;display:flex;align-items:center;padding-left:60px">HEAD · a41f9c2 · только чтение</div>
+      <div style="width:44px"></div>
+      <div style="flex:1;display:flex;align-items:center;padding-left:60px;color:#C9CCD1">Рабочая копия · редактируется</div>
+    </div>
+    <div style="flex:1;display:flex;overflow:hidden;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px">
+      <div style="flex:1;min-width:0;padding-top:6px">
+        <sc-for list="{{diff}}" as="d" hint-placeholder-count="22">
+          <div style="height:22px;display:flex;align-items:center;background:{{d.lbg}}">
+            <span style="width:44px;flex:none;text-align:right;padding-right:14px;color:#858990">{{d.ln}}</span>
+            <span style="white-space:pre;color:{{d.lc}}">{{d.l}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="width:44px;flex:none;padding-top:6px;background:#18191C;border-left:1px solid #2C2E33;border-right:1px solid #2C2E33">
+        <sc-for list="{{diff}}" as="d" hint-placeholder-count="22">
+          <div style="height:22px;display:flex;align-items:center;justify-content:center;gap:2px">
+            <sc-if value="{{d.hunk}}" hint-placeholder-val="{{ false }}">
+              <span role="checkbox" aria-checked="{{d.hunkOn}}" aria-label="Включить хунк в коммит" style="width:14px;height:14px;border-radius:3px;display:grid;place-items:center;background:{{d.hbg}};box-shadow:inset 0 0 0 1px {{d.hline}}"><svg class="ic" viewBox="0 0 16 16" style="width:11px;height:11px;color:#fff;stroke-width:2.2;opacity:{{d.hop}}"><path d="m3.5 8.5 3 3 6-7"></path></svg></span>
+              <svg class="ic" viewBox="0 0 16 16" aria-label="Откатить хунк" role="img" style="width:13px;height:13px;color:#9DA0A8"><path d="M6 4 3 7l3 3M3 7h7a3 3 0 0 1 0 6H8"></path></svg>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="flex:1;min-width:0;padding-top:6px">
+        <sc-for list="{{diff}}" as="d" hint-placeholder-count="22">
+          <div style="height:22px;display:flex;align-items:center;background:{{d.rbg}}">
+            <span style="width:44px;flex:none;text-align:right;padding-right:14px;color:#858990">{{d.rn}}</span>
+            <span style="white-space:pre;color:{{d.rc}}">{{d.r1}}<span style="background:{{d.wbg}};border-radius:2px">{{d.rw}}</span>{{d.r2}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer style="height:24px;flex:none;display:flex;align-items:center;gap:2px;padding-left:6px;background:#1C1D20;border-top:1px solid #2C2E33;font-size:12px;color:#C9CCD1">
+  <span style="padding:0 8px;display:flex;align-items:center;gap:6px"><span style="width:6px;height:6px;border-radius:50%;background:#9DA0A8"></span>zsh</span>
+  <span style="padding:0 8px;display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#3574F0"></span>dev</span>
+  <div style="flex:1"></div><span style="padding-right:12px;color:#B4B8BF">main ↑1</span>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var TICK = 'm3.5 8.5 3 3 6-7', DASH = 'M4.5 8h7';
+    var R = function (name, meta, o) {
+      o = o || {}; var chk = o.chk || 'on';
+      return { name:name, meta:meta, file: !o.list, pad: o.list ? '0px' : '22px', chevOp: o.list ? '1' : '0',
+        color: o.color || '#DFE1E5', weight: o.list ? '600' : '400', icon: o.icon || '#4C8DF6', bg: o.sel ? '#2E436E' : 'transparent',
+        ariaChecked: chk === 'on' ? 'true' : (chk === 'part' ? 'mixed' : 'false'),
+        boxBg: chk === 'off' ? 'transparent' : '#3574F0', boxLine: chk === 'off' ? '#6F737A' : '#3574F0',
+        tick: chk === 'part' ? DASH : TICK, tickOp: chk === 'off' ? '0' : '1' };
+    };
+    var B = '#6F9EF5', N = '#5FAD65';
+    var rows = [
+      R('Changes', '4 файла · активный', { list:1, chk:'part' }),
+      R('user.service.ts', 'src/modules/user', { color:B, sel:1, chk:'part' }),
+      R('user.controller.ts', 'src/modules/user', { color:B }),
+      R('user.types.ts', 'src/modules/user', { color:N }),
+      R('package.json', '', { color:B, icon:'#E0B252', chk:'off' }),
+      R('Refactor logging', '2 файла', { list:1, chk:'off' }),
+      R('logger.ts', 'src/common', { color:B, chk:'off' }),
+      R('index.ts', 'src', { color:B, chk:'off' }),
+      R('Unversioned Files', '2 файла', { list:1, chk:'off', color:'#C9CCD1' }),
+      R('user.e2e.spec.ts', 'test', { color:'#D9826A', chk:'off' }),
+      R('notes.md', '', { color:'#D9826A', icon:'#9DA0A8', chk:'off' })
+    ];
+    var MOD = 'rgba(53,116,240,.16)', MODW = 'rgba(53,116,240,.42)', ADD = 'rgba(95,173,101,.16)', DEL = 'rgba(224,108,117,.14)', GAP = 'repeating-linear-gradient(135deg,#18191C 0 4px,#141518 4px 8px)';
+    var D = function (ln, l, rn, r, kind, o) {
+      o = o || {}; var bgL = 'transparent', bgR = 'transparent';
+      if (kind === 'mod') { bgL = MOD; bgR = MOD; } else if (kind === 'add') { bgL = GAP; bgR = ADD; } else if (kind === 'del') { bgL = DEL; bgR = GAP; }
+      return { ln:ln, l:l, rn:rn, r1: o.w ? r.slice(0, o.w[0]) : r, rw: o.w ? r.slice(o.w[0], o.w[1]) : '', r2: o.w ? r.slice(o.w[1]) : '', wbg: MODW,
+        lbg:bgL, rbg:bgR, lc: '#C9CCD1', rc: '#DFE1E5', hunk: !!o.h, hunkOn: o.h === 'on' ? 'true' : 'false',
+        hbg: o.h === 'on' ? '#3574F0' : 'transparent', hline: o.h === 'on' ? '#3574F0' : '#6F737A', hop: o.h === 'on' ? '1' : '0' };
+    };
+    var diff = [
+      D(28, "import { Injectable } from '@forge/di';", 28, "import { Injectable } from '@forge/di';"),
+      D('', '', 29, "import { ConflictError } from '../common/errors';", 'add', { h:'on' }),
+      D(29, "import { UserRepository } from './user.repository';", 30, "import { UserRepository } from './user.repository';"),
+      D(30, "import type { User } from './user.types';", 31, "import type { User, CreateUserDto } from './user.types';", 'mod', { h:'on', w:[18, 33] }),
+      D(31, '', 32, ''),
+      D(32, '@Injectable()', 33, '@Injectable()'),
+      D(33, 'export class UserService {', 34, 'export class UserService {'),
+      D(34, '  constructor(private readonly repo: UserRepository) {}', 35, '  constructor(private readonly repo: UserRepository) {}'),
+      D(35, '', 36, ''),
+      D(36, '  async findById(id: string): Promise<User | null> {', 37, '  async findById(id: string): Promise<User | null> {'),
+      D(37, '    return this.repo.findOne({ where: { id } });', 38, '    return this.repo.findOne({ where: { id } });'),
+      D(38, '  }', 39, '  }'),
+      D(39, '', 40, ''),
+      D(40, '  async create(dto: any): Promise<User> {', 41, '  async create(dto: CreateUserDto): Promise<User> {', 'mod', { h:'on', w:[20, 33] }),
+      D('', '', 42, '    const exists = await this.repo.exists({ email: dto.email });', 'add', { h:'on' }),
+      D('', '', 43, '    if (exists) {', 'add'),
+      D('', '', 44, '      throw new ConflictError(`User ${dto.email} already exists`);', 'add'),
+      D('', '', 45, '    }', 'add'),
+      D(41, '    return this.repo.save(dto);', 46, '    return this.repo.save({ ...dto, createdAt: new Date() });', 'mod', { h:'off', w:[26, 59] }),
+      D(42, '  }', 47, '  }'),
+      D(43, '}', 48, '}'),
+      D(44, "// TODO: soft delete", '', '', 'del', { h:'off' })
+    ];
+    var tools = [
+      { l:'Обновить', d:'M13 8a5 5 0 1 1-1.5-3.5M13 3v3h-3' },
+      { l:'Откатить (Ctrl+Alt+Z)', d:'M6 4 3 7l3 3M3 7h7a3 3 0 0 1 0 6H8' },
+      { l:'Показать diff (Ctrl+D)', d:'M4 4h3v8H4zM9 4h3v8H9z' },
+      { l:'Новый changelist', d:'M3 4h7M3 8h7M3 12h4M12 10v4M10 12h4' },
+      { l:'Shelve', d:'M2.5 6h11v6.5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1zM2.5 6l1.5-3h8l1.5 3M6.5 9h3' }
+    ];
+    return { rows: rows, diff: diff, tools: tools };
+  }
+}
+</script>
+</body>
+</html>

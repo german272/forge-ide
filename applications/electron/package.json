@@ -1,0 +1,104 @@
+{
+  "private": true,
+  "name": "@forge/electron-app",
+  "productName": "Forge IDE",
+  "version": "0.0.0",
+  "main": "lib/backend/electron-main.js",
+  "license": "UNLICENSED",
+  "theia": {
+    "target": "electron",
+    "frontend": {
+      "config": {
+        "applicationName": "Forge IDE",
+        "reloadOnReconnect": true,
+        "preferences": {
+          "workbench.colorTheme": "forge-dark",
+          "editor.fontFamily": "'JetBrains Mono', Menlo, Consolas, monospace",
+          "editor.fontSize": 13,
+          "terminal.integrated.fontFamily": "'JetBrains Mono', Menlo, Consolas, monospace",
+          "terminal.integrated.fontSize": 13,
+          "terminal.integrated.scrollback": 10000,
+          "breadcrumbs.enabled": false,
+          "gitlens.advanced.skipOnboarding": true
+        },
+        "defaultTheme": "forge-dark"
+      }
+    },
+    "backend": {
+      "config": {
+        "frontendConnectionTimeout": -1
+      }
+    }
+  },
+  "theiaPluginsDir": "../../plugins",
+  "theiaPlugins": {
+    "vscode.typescript": "https://open-vsx.org/api/vscode/typescript/1.95.3/file/vscode.typescript-1.95.3.vsix",
+    "vscode.typescript-language-features": "https://open-vsx.org/api/vscode/typescript-language-features/1.95.3/file/vscode.typescript-language-features-1.95.3.vsix",
+    "vscode.javascript": "https://open-vsx.org/api/vscode/javascript/1.95.3/file/vscode.javascript-1.95.3.vsix",
+    "vscode.json": "https://open-vsx.org/api/vscode/json/1.95.3/file/vscode.json-1.95.3.vsix",
+    "vscode.json-language-features": "https://open-vsx.org/api/vscode/json-language-features/1.95.3/file/vscode.json-language-features-1.95.3.vsix",
+    "vscode.css": "https://open-vsx.org/api/vscode/css/1.95.3/file/vscode.css-1.95.3.vsix",
+    "vscode.html": "https://open-vsx.org/api/vscode/html/1.95.3/file/vscode.html-1.95.3.vsix",
+    "vscode.markdown": "https://open-vsx.org/api/vscode/markdown/1.95.3/file/vscode.markdown-1.95.3.vsix",
+    "vscode.yaml": "https://open-vsx.org/api/vscode/yaml/1.95.3/file/vscode.yaml-1.95.3.vsix",
+    "vscode.npm": "https://open-vsx.org/api/vscode/npm/1.95.3/file/vscode.npm-1.95.3.vsix",
+    "vscode.theme-defaults": "https://open-vsx.org/api/vscode/theme-defaults/1.95.3/file/vscode.theme-defaults-1.95.3.vsix",
+    "eamodio.gitlens": "https://open-vsx.org/api/eamodio/gitlens/2026.12.50408/file/eamodio.gitlens-2026.12.50408.vsix"
+  },
+  "dependencies": {
+    "@forge/first-run": "0.0.0",
+    "@forge/git": "0.0.0",
+    "@forge/installer": "0.0.0",
+    "@forge/keymap": "0.0.0",
+    "@forge/layout": "0.0.0",
+    "@forge/local-history": "0.0.0",
+    "@forge/perf": "0.0.0",
+    "@forge/plugins": "0.0.0",
+    "@forge/projects": "0.0.0",
+    "@forge/search": "0.0.0",
+    "@forge/startup": "0.0.0",
+    "@forge/terminal": "0.0.0",
+    "@forge/theme": "0.0.0",
+    "@forge/tree": "0.0.0",
+    "@forge/updater": "0.0.0",
+    "@theia/core": "1.77.1",
+    "@theia/editor": "1.77.1",
+    "@theia/electron": "1.77.1",
+    "@theia/file-search": "1.77.1",
+    "@theia/filesystem": "1.77.1",
+    "@theia/keymaps": "1.77.1",
+    "@theia/markers": "1.77.1",
+    "@theia/messages": "1.77.1",
+    "@theia/monaco": "1.77.1",
+    "@theia/navigator": "1.77.1",
+    "@theia/output": "1.77.1",
+    "@theia/plugin-ext": "1.77.1",
+    "@theia/plugin-ext-vscode": "1.77.1",
+    "@theia/preferences": "1.77.1",
+    "@theia/process": "1.77.1",
+    "@theia/search-in-workspace": "1.77.1",
+    "@theia/terminal": "1.77.1",
+    "@theia/vsx-registry": "1.77.1",
+    "@theia/workspace": "1.77.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@theia/cli": "1.77.1",
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0"
+  },
+  "scripts": {
+    "download:plugins": "theia download:plugins --rate-limit=15 --parallel=false",
+    "rebuild": "theia rebuild:electron --cacheRoot ../..",
+    "build": "yarn rebuild && theia build --mode production && node ../../scripts/ensure-natives.mjs",
+    "build:dev": "yarn rebuild && theia build --mode development && node ../../scripts/ensure-natives.mjs",
+    "start": "theia start --plugins=local-dir:../../plugins",
+    "watch": "theia build --watch --mode development"
+  },
+  "forge": {
+    "updates": {
+      "github": ""
+    }
+  }
+}

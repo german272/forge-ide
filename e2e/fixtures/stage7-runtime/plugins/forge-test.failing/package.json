@@ -1,0 +1,12 @@
+{
+  "name": "failing",
+  "displayName": "Forge Test: Failing Activation",
+  "publisher": "forge-test",
+  "version": "1.0.0",
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onCommand:forgeTest.fail"],
+  "contributes": {
+    "commands": [{ "command": "forgeTest.fail", "title": "Forge Test: Fail" }]
+  }
+}

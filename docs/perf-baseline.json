@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "date": "2026-12-07T00:38:08.422Z",
+    "workspace": "/Users/german/petProjects/bench-vscode",
+    "trackedFiles": 22339,
+    "runs": 5,
+    "theia": "1.77.1",
+    "electron": "45.4.1",
+    "platform": "darwin 27.0.0 arm64",
+    "cpu": "Apple M3 Pro",
+    "totalMemGb": 18
+  },
+  "scenarios": {
+    "bare": {
+      "runs": [
+        {
+          "coldStartMs": 1788.5,
+          "rendererBootMs": 221.599853515625,
+          "memoryTreeRssMb": 1058.203125,
+          "memoryElectronMb": 736.375,
+          "memoryFootprintMb": 456,
+          "inputLatencyP50Ms": 3.8499999940395355,
+          "inputLatencyP95Ms": 9.004999999701976
+        },
+        {
+          "coldStartMs": 1806.39990234375,
+          "rendererBootMs": 217.39990234375,
+          "memoryTreeRssMb": 1049.359375,
+          "memoryElectronMb": 727.578125,
+          "memoryFootprintMb": 450,
+          "inputLatencyP50Ms": 4.299999982118607,
+          "inputLatencyP95Ms": 9.70500001758337
+        },
+        {
+          "coldStartMs": 1852.5,
+          "rendererBootMs": 214.10009765625,
+          "memoryTreeRssMb": 1048.421875,
+          "memoryElectronMb": 726.328125,
+          "memoryFootprintMb": 448,
+          "inputLatencyP50Ms": 4.200000017881393,
+          "inputLatencyP95Ms": 9.604999993741512
+        },
+        {
+          "coldStartMs": 1807.199951171875,
+          "rendererBootMs": 219.800048828125,
+          "memoryTreeRssMb": 1050.890625,
+          "memoryElectronMb": 727.4375,
+          "memoryFootprintMb": 449,
+          "inputLatencyP50Ms": 3.800000011920929,
+          "inputLatencyP95Ms": 9.105000022053718
+        },
+        {
+          "coldStartMs": 1816.10009765625,
+          "rendererBootMs": 215.699951171875,
+          "memoryTreeRssMb": 1049.125,
+          "memoryElectronMb": 727.265625,
+          "memoryFootprintMb": 449,
+          "inputLatencyP50Ms": 4.25,
+          "inputLatencyP95Ms": 9.529999999701975
+        }
+      ],
+      "median": {
+        "coldStartMs": 1807.199951171875,
+        "rendererBootMs": 217.39990234375,
+        "memoryTreeRssMb": 1049.359375,
+        "memoryElectronMb": 727.4375,
+        "memoryFootprintMb": 449,
+        "inputLatencyP50Ms": 4.200000017881393,
+        "inputLatencyP95Ms": 9.529999999701975
+      }
+    },
+    "plugins": {
+      "runs": [
+        {
+          "coldStartMs": 1877.5,
+          "rendererBootMs": 303.60009765625,
+          "memoryTreeRssMb": 1370.34375,
+          "memoryElectronMb": 788.453125,
+          "memoryFootprintMb": 616,
+          "inputLatencyP50Ms": 3.75,
+          "inputLatencyP95Ms": 7.9050000056624405
+        },
+        {
+          "coldStartMs": 1955.10009765625,
+          "rendererBootMs": 303.5,
+          "memoryTreeRssMb": 1369.984375,
+          "memoryElectronMb": 788.921875,
+          "memoryFootprintMb": 615,
+          "inputLatencyP50Ms": 3.8500000089406967,
+          "inputLatencyP95Ms": 9.104999993741512
+        },
+        {
+          "coldStartMs": 1944.300048828125,
+          "rendererBootMs": 299.39990234375,
+          "memoryTreeRssMb": 1369.609375,
+          "memoryElectronMb": 788.65625,
+          "memoryFootprintMb": 610,
+          "inputLatencyP50Ms": 3.5,
+          "inputLatencyP95Ms": 8.400000005960464
+        },
+        {
+          "coldStartMs": 1890.5,
+          "rendererBootMs": 298.800048828125,
+          "memoryTreeRssMb": 1370.640625,
+          "memoryElectronMb": 789.453125,
+          "memoryFootprintMb": 616,
+          "inputLatencyP50Ms": 3.1499999910593033,
+          "inputLatencyP95Ms": 7.9050000056624405
+        },
+        {
+          "coldStartMs": 1903.5,
+          "rendererBootMs": 297.900146484375,
+          "memoryTreeRssMb": 1370.578125,
+          "memoryElectronMb": 789.015625,
+          "memoryFootprintMb": 616,
+          "inputLatencyP50Ms": 3.5,
+          "inputLatencyP95Ms": 8.799999983608723
+        }
+      ],
+      "median": {
+        "coldStartMs": 1903.5,
+        "rendererBootMs": 299.39990234375,
+        "memoryTreeRssMb": 1370.34375,
+        "memoryElectronMb": 788.921875,
+        "memoryFootprintMb": 616,
+        "inputLatencyP50Ms": 3.5,
+        "inputLatencyP95Ms": 8.400000005960464
+      }
+    }
+  }
+}

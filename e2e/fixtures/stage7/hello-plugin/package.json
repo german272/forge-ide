@@ -1,0 +1,21 @@
+{
+  "name": "hello-fixture",
+  "publisher": "forge-fixture",
+  "displayName": "Forge Hello Fixture",
+  "description": "Tiny local VS Code extension for Forge IDE e2e tests (no network).",
+  "version": "1.0.0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "forgeFixture.hello",
+        "title": "Forge Fixture: Say Hello"
+      }
+    ]
+  }
+}

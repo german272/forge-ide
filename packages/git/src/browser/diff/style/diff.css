@@ -1,0 +1,217 @@
+/*
+ * Forge diff editor (git, stage 5; mockup docs/design/Commit.dc.html, right part). Colours and sizes only
+ * through packages/theme tokens; Monaco's diff colours come from the theme (diffEditor.*).
+ */
+
+.forge-diff-editor {
+    --forge-diff-toolbar-height: calc(var(--forge-space) * 10);
+    --forge-diff-sides-height: calc(var(--forge-space) * 7);
+    /* Two 1px borders below the rows. */
+    --forge-diff-header-height: calc(var(--forge-diff-toolbar-height) + var(--forge-diff-sides-height) + 2px);
+}
+
+/* Monaco gives its root height 100%; the header takes its share (the editors are laid out to the rest). */
+.forge-diff-editor > .monaco-diff-editor {
+    height: calc(100% - var(--forge-diff-header-height)) !important;
+}
+
+.forge-diff-header {
+    box-sizing: border-box;
+    height: var(--forge-diff-header-height);
+    display: flex;
+    flex-direction: column;
+    background: var(--forge-bg-panel);
+    color: var(--forge-text);
+    font-family: var(--forge-font-ui);
+    font-size: var(--forge-font-size);
+    user-select: none;
+}
+
+.forge-diff-toolbar {
+    box-sizing: border-box;
+    flex: none;
+    height: calc(var(--forge-diff-toolbar-height) + 1px);
+    display: flex;
+    align-items: center;
+    gap: calc(var(--forge-space) * 1.5);
+    padding: 0 calc(var(--forge-space) * 3);
+    border-bottom: 1px solid var(--forge-border);
+}
+
+.forge-diff-toolbar button {
+    border: none;
+    background: transparent;
+    color: var(--forge-icon);
+    font: inherit;
+    cursor: pointer;
+}
+
+.forge-diff-toolbar button:focus-visible {
+    outline: var(--forge-focus-ring);
+    outline-offset: -2px;
+}
+
+.forge-diff-toolbar button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.forge-diff-mode {
+    display: flex;
+    padding: 2px;
+    border-radius: var(--forge-radius);
+    background: var(--forge-bg);
+    box-shadow: inset 0 0 0 1px var(--forge-border);
+}
+
+.forge-diff-toolbar .forge-diff-mode-button {
+    height: calc(var(--forge-space) * 6);
+    padding: 0 calc(var(--forge-space) * 2.5);
+    border-radius: calc(var(--forge-radius) - 1px);
+    color: var(--forge-text-muted);
+}
+
+.forge-diff-toolbar .forge-diff-mode-button.forge-diff-on {
+    background: var(--forge-bg-active);
+    color: var(--forge-text);
+}
+
+.forge-diff-toolbar .forge-diff-toggle,
+.forge-diff-toolbar .forge-diff-icon-button {
+    height: calc(var(--forge-space) * 7);
+    padding: 0 calc(var(--forge-space) * 2);
+    border-radius: var(--forge-radius);
+}
+
+.forge-diff-toolbar .forge-diff-icon-button {
+    width: calc(var(--forge-space) * 7);
+    padding: 0;
+    display: grid;
+    place-items: center;
+}
+
+.forge-diff-toolbar .forge-diff-toggle.forge-diff-on {
+    background: var(--forge-accent-muted);
+    color: var(--forge-text);
+}
+
+.forge-diff-toolbar .forge-diff-toggle:hover:not(:disabled),
+.forge-diff-toolbar .forge-diff-icon-button:hover:not(:disabled),
+.forge-diff-toolbar .forge-diff-mode-button:hover:not(.forge-diff-on) {
+    background: var(--forge-bg-hover);
+    color: var(--forge-text);
+}
+
+.forge-diff-spacer {
+    flex: 1;
+}
+
+.forge-diff-counter {
+    color: var(--forge-text-muted);
+    font-size: var(--forge-font-size-small);
+    white-space: nowrap;
+}
+
+.forge-diff-sides {
+    box-sizing: border-box;
+    flex: none;
+    height: calc(var(--forge-diff-sides-height) + 1px);
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--forge-border);
+    color: var(--forge-text-muted);
+    font-size: var(--forge-font-size-small);
+}
+
+.forge-diff-side {
+    flex: 1;
+    min-width: 0;
+    padding-left: calc(var(--forge-space) * 15);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.forge-diff-side-right {
+    color: var(--forge-icon);
+}
+
+/* Unified: one column, both revisions on one line. */
+.forge-diff-unified .forge-diff-side {
+    flex: none;
+}
+
+.forge-diff-unified .forge-diff-side-right::before {
+    content: '↔';
+    padding: 0 calc(var(--forge-space) * 2);
+    color: var(--forge-text-muted);
+}
+
+.forge-diff-unified .forge-diff-side-right {
+    padding-left: 0;
+}
+
+/* ------------------------------------------------------------------ hunk checkbox (glyph margin) */
+
+.monaco-editor .forge-diff-hunk-checkbox {
+    box-sizing: border-box;
+    width: calc(var(--forge-space) * 3.5);
+    height: calc(var(--forge-space) * 3.5);
+    display: grid;
+    place-items: center;
+    border-radius: calc(var(--forge-radius) / 2);
+    box-shadow: inset 0 0 0 1px var(--forge-text-muted);
+    background: var(--forge-bg);
+    color: var(--forge-accent-foreground);
+    cursor: pointer;
+}
+
+.monaco-editor .forge-diff-hunk-checkbox .codicon {
+    font-size: calc(var(--forge-space) * 2.75);
+    visibility: hidden;
+}
+
+.monaco-editor .forge-diff-hunk-checkbox.forge-diff-hunk-included {
+    background: var(--forge-accent);
+    box-shadow: inset 0 0 0 1px var(--forge-accent);
+}
+
+.monaco-editor .forge-diff-hunk-checkbox.forge-diff-hunk-included .codicon {
+    visibility: visible;
+}
+
+.monaco-editor .forge-diff-hunk-checkbox:focus-visible {
+    outline: var(--forge-focus-ring);
+    outline-offset: 1px;
+}
+
+/* ------------------------------------------------------------------ large file: diff in progress */
+
+.forge-diff-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--forge-bg) 70%, transparent);
+    color: var(--forge-text-muted);
+    font-family: var(--forge-font-ui);
+    font-size: var(--forge-font-size);
+}
+
+.forge-diff-progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 30%;
+    height: 2px;
+    background: var(--forge-accent);
+    animation: forge-diff-progress 1.2s ease-in-out infinite;
+}
+
+@keyframes forge-diff-progress {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(333%); }
+}

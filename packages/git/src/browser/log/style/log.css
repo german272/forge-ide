@@ -1,0 +1,376 @@
+/*
+ * Git Log tab (packages/git, stage 6): filter bar, commit list with the graph, details panel.
+ * Colours and sizes only through the @forge/theme tokens.
+ */
+
+.forge-git-log {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  color: var(--forge-text);
+  font-family: var(--forge-font-ui);
+  font-size: var(--forge-font-size);
+}
+
+.forge-git-log:focus {
+  outline: none;
+}
+
+/* Filter bar */
+
+.forge-git-log-filters {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--forge-space);
+  padding: var(--forge-space) calc(var(--forge-space) * 2);
+  border-bottom: 1px solid var(--forge-border);
+  overflow: hidden;
+}
+
+.forge-git-log-filters select,
+.forge-git-log-filters input {
+  height: calc(var(--forge-row-height) + 2px);
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius);
+  background: var(--forge-bg-input);
+  color: var(--forge-text);
+  font: inherit;
+  font-size: var(--forge-font-size-small);
+}
+
+.forge-git-log-filters select[hidden] {
+  display: none;
+}
+
+.forge-git-log-search {
+  flex: 0 1 calc(var(--forge-space) * 60);
+  padding: 0 var(--forge-space);
+}
+
+.forge-git-log-author-filter,
+.forge-git-log-path-filter {
+  flex: 0 1 calc(var(--forge-space) * 34);
+  padding: 0 var(--forge-space);
+}
+
+.forge-git-log-repo,
+.forge-git-log-branch-filter,
+.forge-git-log-date-filter {
+  flex: 0 1 auto;
+  max-width: calc(var(--forge-space) * 50);
+}
+
+.forge-git-log-filters input:focus,
+.forge-git-log-filters select:focus {
+  outline: var(--forge-focus-ring);
+  outline-offset: -1px;
+}
+
+.forge-git-log-filters input:not(:placeholder-shown) {
+  border-color: var(--forge-accent-muted);
+}
+
+/* Main area: list + details */
+
+.forge-git-log-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.forge-git-log-list-pane {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.forge-git-log-list {
+  flex: 1;
+  min-height: 0;
+}
+
+.forge-git-log-list:focus {
+  outline: none;
+}
+
+.forge-git-log-status {
+  position: absolute;
+  top: calc(var(--forge-space) * 4);
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--forge-text-muted);
+  pointer-events: none;
+}
+
+.forge-git-log-status[hidden] {
+  display: none;
+}
+
+.forge-git-log-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--forge-space) * 2);
+  padding-right: calc(var(--forge-space) * 2);
+  box-sizing: border-box;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.forge-git-log-row:hover {
+  background: var(--forge-bg-row-hover);
+}
+
+.forge-git-log-row-selected,
+.forge-git-log-row-selected:hover {
+  background: var(--forge-bg-selected-inactive);
+}
+
+.forge-git-log-list:focus .forge-git-log-row-selected {
+  background: var(--forge-bg-selected);
+  color: var(--forge-text-selected);
+}
+
+.forge-git-log-graph {
+  flex: none;
+}
+
+.forge-git-log-subject-cell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--forge-space);
+}
+
+.forge-git-log-subject {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.forge-git-log-row-head .forge-git-log-subject {
+  font-weight: 600;
+}
+
+.forge-git-log-refs {
+  flex: none;
+  display: flex;
+  gap: calc(var(--forge-space) / 2);
+  margin-left: auto;
+  max-width: 50%;
+  overflow: hidden;
+}
+
+.forge-git-log-ref {
+  flex: none;
+  max-width: calc(var(--forge-space) * 40);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 var(--forge-space);
+  border-radius: var(--forge-radius);
+  font-size: var(--forge-font-size-small);
+  line-height: calc(var(--forge-row-height) - 6px);
+  border: 1px solid transparent;
+}
+
+.forge-git-log-ref-local {
+  background: color-mix(in srgb, var(--forge-success) 18%, transparent);
+  border-color: color-mix(in srgb, var(--forge-success) 45%, transparent);
+}
+
+.forge-git-log-ref-remote {
+  background: color-mix(in srgb, var(--forge-project-5) 18%, transparent);
+  border-color: color-mix(in srgb, var(--forge-project-5) 45%, transparent);
+}
+
+.forge-git-log-ref-tag {
+  background: color-mix(in srgb, var(--forge-warning) 18%, transparent);
+  border-color: color-mix(in srgb, var(--forge-warning) 45%, transparent);
+}
+
+.forge-git-log-ref-head {
+  font-weight: 600;
+  border-color: var(--forge-success);
+}
+
+.forge-git-log-ref-more {
+  color: var(--forge-text-muted);
+}
+
+.forge-git-log-author {
+  flex: none;
+  width: calc(var(--forge-space) * 34);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.forge-git-log-date {
+  flex: none;
+  width: calc(var(--forge-space) * 32);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--forge-text-muted);
+}
+
+.forge-git-log-hash {
+  flex: none;
+  width: calc(var(--forge-space) * 18);
+  font-family: var(--forge-font-code);
+  font-size: var(--forge-font-size-small);
+  color: var(--forge-text-muted);
+}
+
+.forge-git-log-row-selected .forge-git-log-date,
+.forge-git-log-row-selected .forge-git-log-hash {
+  color: inherit;
+}
+
+/* Details panel */
+
+.forge-git-log-details {
+  flex: none;
+  width: 32%;
+  min-width: calc(var(--forge-space) * 60);
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--forge-border);
+  min-height: 0;
+}
+
+.forge-git-log-details-header {
+  flex: none;
+  padding: var(--forge-space) calc(var(--forge-space) * 2);
+  color: var(--forge-text-muted);
+  font-size: var(--forge-font-size-small);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.forge-git-log-details-loading .forge-git-log-files,
+.forge-git-log-details-loading .forge-git-log-details-info {
+  opacity: 0.5;
+}
+
+.forge-git-log-files {
+  flex: 1 1 50%;
+  min-height: calc(var(--forge-row-height) * 3);
+}
+
+.forge-git-log-files:focus {
+  outline: none;
+}
+
+.forge-git-log-details-empty .forge-git-log-files {
+  flex: 0 0 0;
+  min-height: 0;
+}
+
+.forge-git-log-file {
+  display: flex;
+  align-items: center;
+  gap: var(--forge-space);
+  padding: 0 calc(var(--forge-space) * 2);
+  white-space: nowrap;
+  cursor: default;
+}
+
+.forge-git-log-file:hover {
+  background: var(--forge-bg-row-hover);
+}
+
+.forge-git-log-file-selected,
+.forge-git-log-file-selected:hover {
+  background: var(--forge-bg-selected-inactive);
+}
+
+.forge-git-log-files:focus .forge-git-log-file-selected {
+  background: var(--forge-bg-selected);
+  color: var(--forge-text-selected);
+}
+
+.forge-git-log-file-kind {
+  flex: none;
+  width: calc(var(--forge-space) * 3);
+  font-family: var(--forge-font-code);
+  font-size: var(--forge-font-size-small);
+  color: var(--forge-text-muted);
+}
+
+.forge-git-log-file-name {
+  flex: none;
+}
+
+.forge-git-log-file-modified .forge-git-log-file-name,
+.forge-git-log-file-typechange .forge-git-log-file-name {
+  color: var(--forge-info);
+}
+
+.forge-git-log-file-added .forge-git-log-file-name,
+.forge-git-log-file-copied .forge-git-log-file-name {
+  color: var(--forge-success);
+}
+
+.forge-git-log-file-renamed .forge-git-log-file-name {
+  color: var(--forge-link);
+}
+
+.forge-git-log-file-deleted .forge-git-log-file-name {
+  color: var(--forge-text-muted);
+  text-decoration: line-through;
+}
+
+.forge-git-log-file-dir {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--forge-text-muted);
+  font-size: var(--forge-font-size-small);
+}
+
+.forge-git-log-details-info {
+  flex: 0 1 auto;
+  max-height: 50%;
+  overflow: auto;
+  padding: calc(var(--forge-space) * 2);
+  border-top: 1px solid var(--forge-border);
+  user-select: text;
+}
+
+.forge-git-log-details-info:empty {
+  display: none;
+}
+
+.forge-git-log-details-message {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: calc(var(--forge-space) * 2);
+}
+
+.forge-git-log-details-meta,
+.forge-git-log-details-refs {
+  color: var(--forge-text-muted);
+  font-size: var(--forge-font-size-small);
+}
+
+.forge-git-log-details-hash {
+  font-family: var(--forge-font-code);
+  color: var(--forge-text);
+}
+
+.forge-git-log-details-refs {
+  margin-top: var(--forge-space);
+}
+
+.forge-git-log-details-refs-loading {
+  font-style: italic;
+}

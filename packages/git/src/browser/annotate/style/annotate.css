@@ -1,0 +1,74 @@
+/*
+ * Annotate (git blame) in the line number gutter (packages/git, stage 6). The line number cells are rendered
+ * by AnnotateController: <span.forge-annotate-text>author date</span><span.forge-annotate-number>N</span>.
+ * Colours and sizes only through the @forge/theme tokens.
+ */
+
+.forge-annotate-on .monaco-editor .margin-view-overlays .line-numbers {
+  display: flex;
+  align-items: stretch;
+  text-align: left;
+}
+
+.forge-annotate-on .forge-annotate-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--forge-space);
+  margin-right: var(--forge-space);
+  padding: 0 var(--forge-space);
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--forge-font-ui);
+  font-size: var(--forge-font-size-small);
+  color: var(--forge-text-muted);
+  cursor: pointer;
+}
+
+.forge-annotate-on .forge-annotate-uncommitted .forge-annotate-text,
+.forge-annotate-on .line-numbers:not(.forge-annotate-line) .forge-annotate-text {
+  cursor: default;
+}
+
+.forge-annotate-on .forge-annotate-text:hover .forge-annotate-author {
+  color: var(--forge-link);
+  text-decoration: underline;
+}
+
+.forge-annotate-author {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.forge-annotate-date {
+  flex: none;
+}
+
+.forge-annotate-number {
+  flex: none;
+  text-align: right;
+}
+
+/* Age tint: newer commits stronger. */
+.forge-annotate-age-0 .forge-annotate-text {
+  background: color-mix(in srgb, var(--forge-accent) 5%, transparent);
+}
+
+.forge-annotate-age-1 .forge-annotate-text {
+  background: color-mix(in srgb, var(--forge-accent) 10%, transparent);
+}
+
+.forge-annotate-age-2 .forge-annotate-text {
+  background: color-mix(in srgb, var(--forge-accent) 16%, transparent);
+}
+
+.forge-annotate-age-3 .forge-annotate-text {
+  background: color-mix(in srgb, var(--forge-accent) 23%, transparent);
+}
+
+.forge-annotate-age-4 .forge-annotate-text {
+  background: color-mix(in srgb, var(--forge-accent) 30%, transparent);
+}

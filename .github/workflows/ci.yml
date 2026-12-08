@@ -1,0 +1,114 @@
+# CI of Forge IDE (stage 7): the same steps as `yarn ci` (scripts/ci.sh) on an Apple Silicon runner.
+# Forge IDE is macOS-only. Not active until the repository exists on GitHub (docs/stage7-design.md).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  ci:
+    runs-on: macos-14 # arm64
+    timeout-minutes: 120
+    env:
+      FORGE_BENCH_WORKSPACE: ${{ github.workspace }}/../bench-vscode
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+
+      - name: Yarn 1 (preinstalled on the macOS images)
+        run: yarn --version | grep -q '^1\.' || npm install -g yarn@1.22.22
+
+      - name: Cache of the smoke-test plugins (~/.cache/forge-ide/smoke-plugins)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/forge-ide/smoke-plugins
+          key: smoke-plugins-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('e2e/smoke/smoke-plugins.ts') }}
+          restore-keys: smoke-plugins-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Electron and electron-builder caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/Library/Caches/electron
+            ~/Library/Caches/electron-builder
+          key: electron-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('yarn.lock') }}
+          restore-keys: electron-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Reference workspace for perf (VS Code repository, shallow)
+        run: git clone --depth 1 https://github.com/microsoft/vscode.git "$FORGE_BENCH_WORKSPACE"
+
+      - name: Install (also downloads the built-in VS Code plugins into plugins/)
+        run: yarn install --frozen-lockfile --network-timeout 600000
+
+      - name: Build
+        run: yarn build
+
+      - name: Unit tests
+        run: yarn test
+
+      - name: e2e
+        run: yarn e2e
+
+      # golang.Go's activate() rejects without a `go` binary: CI installs Go and runs the smoke test strictly
+      # (locally a missing toolchain only marks that plugin "degraded").
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Smoke test of the 20 plugins
+        env:
+          FORGE_SMOKE_STRICT: '1'
+        run: yarn smoke:plugins
+
+      - name: Quick benchmark
+        run: yarn perf:quick --workspace "$FORGE_BENCH_WORKSPACE"
+
+      - name: Compare with main (more than 10% worse blocks the PR)
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN_ID=$(gh run list --branch main --workflow ci.yml --status success --limit 1 --json databaseId -q '.[0].databaseId')
+          if [ -z "$RUN_ID" ]; then
+            echo "No successful main run yet: nothing to compare with"
+            exit 0
+          fi
+          gh run download "$RUN_ID" -n perf-main -D "$RUNNER_TEMP/perf-main"
+          yarn perf:compare "$RUNNER_TEMP/perf-main/latest.json" perf-results/quick/latest.json 0.1
+
+      # The committed baseline was measured on the reference machine, not on this runner: informational only.
+      - name: Compare with docs/perf-baseline.json (informational)
+        continue-on-error: true
+        run: yarn perf:compare docs/perf-baseline.json perf-results/quick/latest.json
+
+      - name: Upload perf results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-${{ github.ref_name == 'main' && github.event_name == 'push' && 'main' || github.run_id }}
+          path: perf-results/quick/latest.json
+          if-no-files-found: ignore
+
+      - name: Upload test results (Playwright output, plugins-smoke.json)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ github.run_id }}
+          path: test-results/
+          if-no-files-found: ignore

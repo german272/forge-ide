@@ -1,0 +1,124 @@
+/*
+ * JetBrains New UI polish for stock Theia/Monaco widgets: flat, few borders, rounded controls.
+ * Colours come from the theme (src/common/theme-json.ts); this file only uses tokens.
+ */
+
+/* ---------- typography ---------- */
+
+/* Theia's os.css redefines the UI font on body.mac/.windows/.linux (incl. :lang variants),
+   so the override has to sit on body with higher specificity. */
+:root:root,
+:root body:is(.mac, .windows, .linux) {
+    --theia-ui-font-family: var(--forge-font-ui);
+    --theia-code-font-family: var(--forge-font-code);
+}
+
+/* ---------- focus: always visible, 2px accent ---------- */
+
+:root :is(button, a, summary, select, input, textarea,
+    [role="button"], [role="tab"], [role="checkbox"], [role="switch"], [role="menuitem"],
+    .theia-button, .theia-input, .theia-select, .action-label):focus-visible:not(.inputarea):not(.xterm-helper-textarea) {
+    outline: var(--forge-focus-ring);
+    outline-offset: -2px;
+}
+
+/* Monaco input boxes (quick input, find widget) draw the ring on the box, not on the inner input. */
+:root .monaco-inputbox input:focus-visible,
+:root .monaco-inputbox textarea:focus-visible {
+    outline: none;
+}
+
+:root .monaco-inputbox.synthetic-focus {
+    outline: var(--forge-focus-ring);
+    outline-offset: -2px;
+}
+
+/* ---------- controls: 6px radius ---------- */
+
+.theia-button {
+    border-radius: var(--forge-radius);
+    min-height: 28px;
+    padding: 4px 14px;
+}
+
+.theia-button.secondary {
+    box-shadow: inset 0 0 0 1px var(--forge-border);
+}
+
+.theia-input,
+.theia-select,
+.theia-select-component,
+.monaco-inputbox,
+.monaco-select-box {
+    border-radius: var(--forge-radius);
+}
+
+.monaco-inputbox > .ibwrapper > .input {
+    border-radius: var(--forge-radius);
+}
+
+/* ---------- popups: 8px radius, soft shadow, hairline border ---------- */
+
+.quick-input-widget,
+.lm-Menu,
+.monaco-menu-container .monaco-scrollable-element,
+.monaco-hover,
+.monaco-editor .suggest-widget,
+.theia-select-component-dropdown,
+.lm-Widget.dialogOverlay .dialogBlock {
+    border-radius: var(--forge-radius-popup);
+}
+
+.quick-input-widget,
+.lm-Menu,
+.lm-Widget.dialogOverlay .dialogBlock {
+    border: 1px solid var(--forge-border);
+    box-shadow: 0 8px 24px var(--forge-shadow);
+}
+
+.quick-input-widget {
+    overflow: hidden;
+}
+
+.lm-Menu {
+    padding: var(--forge-space);
+}
+
+.quick-input-list .monaco-list-row {
+    border-radius: var(--forge-radius);
+}
+
+/* ---------- scrollbars: thin rounded thumbs, no track ---------- */
+
+.monaco-scrollable-element > .scrollbar > .slider,
+.ps__thumb-x,
+.ps__thumb-y,
+::-webkit-scrollbar-thumb {
+    border-radius: var(--forge-radius);
+}
+
+.monaco-scrollable-element > .shadow {
+    box-shadow: none;
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0s !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+body.forge-reduced-motion *,
+body.forge-reduced-motion *::before,
+body.forge-reduced-motion *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+}

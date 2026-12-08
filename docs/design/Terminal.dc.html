@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Forge IDE — панель терминала</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141518}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hv:hover{background:#2C2E33}
+.pulse{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+a{color:#6F9EF5}a:hover{color:#9DBCF8}
+</style>
+</helmet>
+<div style="width:100%;overflow-x:auto;background:#141518">
+<div style="min-width:1180px;height:900px;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;font-size:13px;color:#DFE1E5;background:#141518;overflow:hidden">
+
+<header style="height:40px;flex:none;display:flex;align-items:center;gap:6px;padding:0 8px 0 14px;background:#1C1D20;border-bottom:1px solid #2C2E33">
+  <div style="display:flex;gap:8px;margin-right:12px" aria-hidden="true"><span style="width:12px;height:12px;border-radius:50%;background:#FF5F57"></span><span style="width:12px;height:12px;border-radius:50%;background:#FEBC2E"></span><span style="width:12px;height:12px;border-radius:50%;background:#28C840"></span></div>
+  <span style="height:30px;padding:0 10px;border-radius:6px;display:flex;align-items:center;gap:8px;background:#141518;box-shadow:inset 0 0 0 1px #36383D"><span style="width:8px;height:8px;border-radius:50%;background:#3574F0"></span><b style="font-weight:500;color:#fff">shop-api</b></span>
+  <span style="height:30px;padding:0 10px;display:flex;align-items:center;gap:8px;color:#C9CCD1"><span style="width:8px;height:8px;border-radius:50%;background:#5FAD65"></span>admin-web<span style="width:6px;height:6px;border-radius:50%;background:#E06C75"></span></span>
+  <span style="height:30px;padding:0 10px;display:flex;align-items:center;gap:8px;color:#C9CCD1"><span style="width:8px;height:8px;border-radius:50%;background:#E0B252;opacity:.4"></span>infra</span>
+  <span style="width:1px;height:18px;background:#2C2E33;margin:0 6px"></span>
+  <button class="hv" title="Ветки (Ctrl+Shift+`)" style="height:28px;padding:0 8px;border-radius:6px;display:flex;align-items:center;gap:6px;color:#DFE1E5;"><svg class="ic" viewBox="0 0 16 16" style="width:14px;height:14px"><path d="M5 2v8.5M5 13.5a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7c0 2.5-6 1.5-6 3.5"></path></svg>main<span style="color:#9DA0A8"> ↑1</span><svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#9DA0A8"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"></path></svg></button>
+</header>
+
+<div style="flex:1;display:flex;min-height:0">
+  <aside style="width:40px;flex:none;background:#1C1D20;border-right:1px solid #2C2E33"></aside>
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <div style="flex:1;min-height:0;display:flex;opacity:.55" aria-hidden="true">
+      <div style="width:272px;flex:none;background:#1C1D20;border-right:1px solid #2C2E33;padding:12px;color:#9DA0A8">shop-api</div>
+      <div style="flex:1;padding:14px 20px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:22px;color:#9DA0A8;white-space:pre">  async create(dto: CreateUserDto): Promise&lt;User&gt; {
+    const exists = await this.repo.exists({ email: dto.email });
+    if (exists) {</div>
+    </div>
+
+    <section aria-label="Terminal" style="height:520px;flex:none;background:#141518;border-top:1px solid #2C2E33;box-shadow:0 -10px 28px rgba(0,0,0,.4);display:flex;flex-direction:column;position:relative">
+      <div aria-hidden="true" style="position:absolute;top:-3px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:#3A3D42"></div>
+      <div style="height:38px;flex:none;display:flex;align-items:center;gap:4px;padding:0 6px 0 10px;background:#1C1D20;border-bottom:1px solid #2C2E33">
+        <span style="font-weight:600;margin-right:8px">Terminal</span>
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+          <button class="hv" style="height:26px;padding:0 10px;border-radius:6px;display:flex;align-items:center;gap:7px;background:{{t.bg}};color:{{t.color}}">
+            <sc-if value="{{t.free}}" hint-placeholder-val="{{ true }}"><span style="width:7px;height:7px;border-radius:50%;background:#9DA0A8"></span></sc-if>
+            <sc-if value="{{t.run}}" hint-placeholder-val="{{ false }}"><span class="pulse" style="width:8px;height:8px;border-radius:50%;background:#3574F0;box-shadow:0 0 0 2px rgba(53,116,240,.35)"></span></sc-if>
+            <sc-if value="{{t.ok}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#5FAD65;stroke-width:2"><path d="m3.5 8.5 3 3 6-7"></path></svg></sc-if>
+            <sc-if value="{{t.err}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#E06C75;stroke-width:2"><path d="m4.5 4.5 7 7M11.5 4.5l-7 7"></path></svg></sc-if>
+            <sc-if value="{{t.stopped}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#9DA0A8"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 3v3h-3"></path></svg></sc-if>
+            {{t.n}}
+          </button>
+        </sc-for>
+        <div style="display:flex;align-items:center;border-radius:6px">
+          <button class="hv" aria-label="Новый терминал" style="width:26px;height:26px;border-radius:6px 0 0 6px;display:grid;place-items:center;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></button>
+          <button class="hv" aria-label="Профиль оболочки" style="width:18px;height:26px;border-radius:0 6px 6px 0;display:grid;place-items:center;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16" style="width:11px;height:11px"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"></path></svg></button>
+        </div>
+        <span style="width:1px;height:18px;background:#2C2E33;margin:0 8px"></span>
+        <span style="font-size:11px;color:#9DA0A8;margin-right:2px">package.json</span>
+        <sc-for list="{{scripts}}" as="s" hint-placeholder-count="4">
+          <button class="hv" title="{{s.hint}}" style="height:26px;padding:0 8px;border-radius:6px;display:flex;align-items:center;gap:5px;background:{{s.bg}}"><svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#5FAD65"><path d="M5 3.5v9l7-4.5z" fill="currentColor"></path></svg>{{s.n}}</button>
+        </sc-for>
+        <button class="hv" aria-label="Все скрипты" style="height:26px;padding:0 6px;border-radius:6px;color:#9DA0A8">+12</button>
+        <div style="flex:1"></div>
+        <button class="hv" aria-label="Разделить вправо (Ctrl+Shift+D)" style="width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:#DFE1E5;background:#2C2E33"><svg class="ic" viewBox="0 0 16 16"><path d="M4 3h8a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 12 13H4a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 4 3zM8 3v10"></path></svg></button>
+        <button class="hv" aria-label="Автоскрытие" style="width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16"><path d="M3 4h10M3 8h6M3 12h10M11 6.5 13 8l-2 1.5"></path></svg></button>
+        <button class="hv" aria-label="Развернуть на всё окно" style="width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16"><path d="M3 6V3h3M13 6V3h-3M3 10v3h3M13 10v3h-3"></path></svg></button>
+        <button class="hv" aria-label="Скрыть панель (Esc)" style="width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16"><path d="M3.5 8h9"></path></svg></button>
+      </div>
+
+      <div style="flex:1;display:flex;min-height:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;line-height:21px">
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;border-right:1px solid #2C2E33">
+          <div style="height:26px;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px;font-family:Inter,sans-serif;font-size:12px;color:#9DA0A8;border-bottom:1px solid #1C1D20">
+            <span class="pulse" style="width:7px;height:7px;border-radius:50%;background:#3574F0"></span><span style="color:#DFE1E5">dev</span>npm run dev · 4 мин
+          </div>
+          <div style="flex:1;overflow:hidden;padding:8px 14px">
+            <sc-for list="{{left}}" as="l" hint-placeholder-count="12">
+              <div style="white-space:pre;min-height:21px"><sc-for list="{{l}}" as="k" hint-placeholder-count="2"><span style="color:{{k.c}};text-decoration:{{k.u}};background:{{k.bg}}">{{k.t}}</span></sc-for></div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;background:#101114;box-shadow:inset 0 0 0 1px #3574F0">
+          <div style="height:26px;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px;font-family:Inter,sans-serif;font-size:12px;color:#9DA0A8;border-bottom:1px solid #1C1D20">
+            <svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#E06C75;stroke-width:2"><path d="m4.5 4.5 7 7M11.5 4.5l-7 7"></path></svg><span style="color:#DFE1E5">test</span>exit 1 · 3,4 с
+            <div style="flex:1"></div>
+            <button class="hv" style="height:20px;padding:0 8px;border-radius:4px;display:flex;align-items:center;gap:5px;color:#DFE1E5"><svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px"><path d="M5.5 5.5h7v7h-7zM3.5 10.5v-7h7"></path></svg>Скопировать вывод</button>
+            <button class="hv" title="Shift+клик по ▶ test" style="height:20px;padding:0 8px;border-radius:4px;display:flex;align-items:center;gap:5px;color:#DFE1E5"><svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 3v3h-3"></path></svg>Перезапустить</button>
+          </div>
+          <div style="flex:1;display:flex;overflow:hidden">
+            <div style="width:18px;flex:none;padding-top:8px" aria-hidden="true">
+              <sc-for list="{{right}}" as="l" hint-placeholder-count="12">
+                <div style="height:21px;display:flex;align-items:center;justify-content:center"><span style="width:6px;height:6px;border-radius:50%;background:{{l.mark}}"></span></div>
+              </sc-for>
+            </div>
+            <div style="flex:1;padding:8px 10px 8px 0;min-width:0">
+              <sc-for list="{{right}}" as="l" hint-placeholder-count="12">
+                <div style="white-space:pre;min-height:21px;background:{{l.bg}}"><sc-for list="{{l.toks}}" as="k" hint-placeholder-count="2"><span style="color:{{k.c}};text-decoration:{{k.u}};background:{{k.bg}}">{{k.t}}</span></sc-for></div>
+              </sc-for>
+            </div>
+            <div style="width:10px;flex:none;position:relative;background:#18191C" aria-hidden="true">
+              <span style="position:absolute;top:24%;left:2px;width:6px;height:3px;background:#5FAD65"></span>
+              <span style="position:absolute;top:58%;left:2px;width:6px;height:3px;background:#E06C75"></span>
+              <span style="position:absolute;top:88%;left:2px;width:6px;height:3px;background:#9DA0A8"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <aside style="width:40px;flex:none;background:#1C1D20;border-left:1px solid #2C2E33"></aside>
+</div>
+
+<footer style="height:24px;flex:none;display:flex;align-items:center;gap:2px;padding-left:6px;background:#1C1D20;border-top:1px solid #2C2E33;font-size:12px;color:#C9CCD1">
+  <svg class="ic" viewBox="0 0 16 16" style="width:14px;height:14px;color:#9DA0A8;margin-right:4px"><path d="M4 3h8a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 12 13H4a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 4 3zM5 6.5l2 2-2 2M8.5 10.5H11"></path></svg>
+  <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+    <span style="height:20px;padding:0 8px;border-radius:4px;display:flex;align-items:center;gap:6px;background:{{t.stripBg}};color:{{t.stripColor}}">
+      <sc-if value="{{t.free}}" hint-placeholder-val="{{ true }}"><span style="width:6px;height:6px;border-radius:50%;background:#9DA0A8"></span></sc-if>
+      <sc-if value="{{t.run}}" hint-placeholder-val="{{ false }}"><span class="pulse" style="width:7px;height:7px;border-radius:50%;background:#3574F0"></span></sc-if>
+      <sc-if value="{{t.ok}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 16 16" style="width:11px;height:11px;color:#5FAD65;stroke-width:2.2"><path d="m3.5 8.5 3 3 6-7"></path></svg></sc-if>
+      <sc-if value="{{t.err}}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 16 16" style="width:11px;height:11px;color:#FFFFFF;stroke-width:2.2"><path d="m4.5 4.5 7 7M11.5 4.5l-7 7"></path></svg></sc-if>
+      <sc-if value="{{t.stopped}}" hint-placeholder-val="{{ false }}"><span style="width:6px;height:6px;border-radius:50%;border:1px solid #9DA0A8"></span></sc-if>
+      {{t.n}}
+    </span>
+  </sc-for>
+  <div style="flex:1"></div>
+  <span style="padding-right:12px;color:#B4B8BF">42:18   UTF-8   LF   TypeScript   main</span>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var T = function (t, c, o) { o = o || {}; return { t:t, c:c || '#DFE1E5', u: o.u ? 'underline' : 'none', bg: o.bg || 'transparent' }; };
+    var Tab = function (n, s, on) { return { n:n, free:s === 'free', run:s === 'run', ok:s === 'ok', err:s === 'err', stopped:s === 'stopped',
+      bg: on ? '#2C2E33' : 'transparent', color: s === 'stopped' ? '#9DA0A8' : '#DFE1E5', stripBg: on ? '#3574F0' : 'transparent', stripColor: on ? '#FFFFFF' : (s === 'stopped' ? '#9DA0A8' : '#C9CCD1') }; };
+    var P = function () { return [T('~/dev/shop-api ', '#6F9EF5'), T('main* ', '#5FAD65'), T('❯ ')]; };
+    var right = [
+      { m:'#5FAD65', l:P().concat([T('npm run lint')]) },
+      { m:'', l:[T('✔ 0 problems', '#5FAD65')] },
+      { m:'#E06C75', l:P().concat([T('npm test')]) },
+      { m:'', l:[T(' FAIL ', '#141518', { bg:'#E06C75' }), T(' test/user.service.spec.ts')] },
+      { m:'', l:[T('  ● UserService › create › throws on duplicate email', '#E06C75')] },
+      { m:'', l:[T('    Expected: '), T('ConflictError', '#5FAD65')] },
+      { m:'', l:[T('    Received: '), T('undefined', '#E06C75')] },
+      { m:'', l:[T('      at '), T('test/user.service.spec.ts:48:7', '#9DBCF8', { u:1, bg:'#2E436E' }), T('  ⌘+клик — открыть', '#9DA0A8')] },
+      { m:'', l:[T(' PASS ', '#141518', { bg:'#5FAD65' }), T(' test/user.controller.spec.ts')] },
+      { m:'', l:[T('Tests: '), T('1 failed', '#E06C75'), T(', 23 passed, 24 total')] },
+      { m:'', l:[T('Time:  3.41 s', '#9DA0A8')] },
+      { m:'#9DA0A8', l:P().concat([T(' ', '#141518', { bg:'#DFE1E5' })]), bg:'transparent' }
+    ].map(function (r) { return { mark: r.m || 'transparent', toks: r.l, bg: r.bg || (r.m === '#E06C75' ? 'rgba(224,108,117,.08)' : 'transparent') }; });
+    return {
+      tabs: [Tab('zsh', 'free'), Tab('dev', 'run'), Tab('test', 'err', true), Tab('build', 'ok'), Tab('watch:css', 'stopped')],
+      scripts: [{ n:'dev', hint:'Уже запущен — откроет вкладку dev', bg:'rgba(53,116,240,.16)' }, { n:'build', hint:'npm run build', bg:'transparent' }, { n:'test', hint:'Shift+клик — перезапуск', bg:'transparent' }, { n:'lint', hint:'npm run lint', bg:'transparent' }],
+      left: [
+        [T('$ npm run dev', '#9DA0A8')],
+        [T('> shop-api@1.4.0 dev', '#9DA0A8')],
+        [T('> tsx watch src/index.ts', '#9DA0A8')],
+        [],
+        [T('[12:41:07] ', '#858990'), T('Server listening on '), T('http://localhost:3000', '#6F9EF5', { u:1 })],
+        [T('[12:41:07] ', '#858990'), T('Connected to postgres://localhost:5432/shop')],
+        [T('[12:44:52] ', '#858990'), T('GET  /api/users/42   '), T('200', '#5FAD65'), T('  18 ms', '#9DA0A8')],
+        [T('[12:44:58] ', '#858990'), T('POST /api/users      '), T('201', '#5FAD65'), T('  42 ms', '#9DA0A8')],
+        [T('[12:45:03] ', '#858990'), T('POST /api/users      '), T('409', '#E0B252'), T('  11 ms', '#9DA0A8')],
+        [T('[12:45:10] ', '#858990'), T('Reloading: '), T('src/modules/user/user.service.ts', '#6F9EF5', { u:1 })],
+        [T('[12:45:10] ', '#858990'), T('Server listening on '), T('http://localhost:3000', '#6F9EF5', { u:1 })]
+      ],
+      right: right
+    };
+  }
+}
+</script>
+</body>
+</html>

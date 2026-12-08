@@ -1,0 +1,177 @@
+/*
+ * Project tree (packages/tree). Colours and sizes come from the theme tokens only
+ * (packages/theme/README.md); git colours are aliases of status tokens.
+ */
+
+.forge-project-tree {
+  --forge-tree-git-modified: var(--forge-link);
+  --forge-tree-git-added: var(--forge-success);
+  --forge-tree-git-ignored: var(--forge-text-muted);
+  --forge-tree-git-conflict: var(--forge-error);
+  --forge-tree-indent: calc(var(--forge-space) * 4);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background: var(--forge-bg-panel);
+  color: var(--forge-text);
+  font-family: var(--forge-font-ui);
+  font-size: var(--forge-font-size);
+}
+
+.forge-tree-scroller {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+  outline: none;
+  contain: layout paint;
+}
+
+.forge-tree-scroller.forge-tree-drop-root {
+  box-shadow: inset 0 0 0 2px var(--forge-accent-muted);
+}
+
+.forge-tree-spacer {
+  position: relative;
+  width: 100%;
+  margin-bottom: calc(var(--forge-space) * 2);
+}
+
+.forge-tree-row {
+  position: absolute;
+  top: 0;
+  left: calc(var(--forge-space) * 1.5);
+  right: calc(var(--forge-space) * 1.5);
+  height: var(--forge-row-height);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--forge-space);
+  padding-left: calc(var(--forge-space) + var(--forge-tree-depth, 0) * var(--forge-tree-indent));
+  padding-right: var(--forge-space);
+  border-radius: var(--forge-radius);
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+  color: var(--forge-text);
+}
+
+.forge-tree-row:hover {
+  background: var(--forge-bg-row-hover);
+}
+
+.forge-tree-row.forge-tree-selected {
+  background: var(--forge-bg-selected-inactive);
+}
+
+.forge-tree-scroller:focus .forge-tree-row.forge-tree-selected {
+  background: var(--forge-bg-selected);
+}
+
+.forge-tree-scroller:focus .forge-tree-row.forge-tree-focused:not(.forge-tree-selected) {
+  outline: var(--forge-focus-ring);
+  outline-offset: -2px;
+}
+
+.forge-tree-row.forge-tree-drop-target {
+  background: var(--forge-accent-muted);
+}
+
+.forge-tree-twistie {
+  flex: none;
+  color: var(--forge-text-muted);
+  transition: transform var(--forge-anim-hover);
+}
+
+.forge-tree-twistie.forge-tree-twistie-expanded {
+  transform: rotate(90deg);
+}
+
+.forge-tree-twistie.forge-tree-twistie-none {
+  display: inline-block;
+  width: var(--forge-icon-size);
+  height: var(--forge-icon-size);
+  visibility: hidden;
+}
+
+.forge-tree-file-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--forge-icon-size);
+  height: var(--forge-icon-size);
+  line-height: var(--forge-icon-size);
+  color: var(--forge-icon);
+}
+
+.forge-tree-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.forge-tree-git-modified > .forge-tree-label { color: var(--forge-tree-git-modified); }
+.forge-tree-git-added > .forge-tree-label { color: var(--forge-tree-git-added); }
+.forge-tree-git-ignored > .forge-tree-label { color: var(--forge-tree-git-ignored); }
+.forge-tree-git-conflict > .forge-tree-label { color: var(--forge-tree-git-conflict); }
+
+.forge-tree-scroller:focus .forge-tree-selected > .forge-tree-label {
+  color: var(--forge-text-selected);
+}
+
+.forge-tree-match {
+  background: transparent;
+  color: var(--forge-link);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Speed search: the typed query in a small popup at the top, red when nothing matches. */
+.forge-tree-speed-search {
+  position: absolute;
+  top: var(--forge-space);
+  left: calc(var(--forge-space) * 3);
+  max-width: calc(100% - var(--forge-space) * 6);
+  padding: 0 calc(var(--forge-space) * 2);
+  height: var(--forge-row-height);
+  line-height: var(--forge-row-height);
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: pre;
+  text-overflow: ellipsis;
+  background: var(--forge-bg-popup);
+  color: var(--forge-text);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius);
+  box-shadow: 0 2px 8px var(--forge-shadow);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.forge-tree-speed-search[hidden] {
+  display: none;
+}
+
+.forge-tree-speed-search.forge-tree-speed-search-no-match {
+  color: var(--forge-error);
+}
+
+.forge-tree-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--forge-space) * 3);
+  color: var(--forge-text-muted);
+}
+
+.forge-tree-empty[hidden] {
+  display: none;
+}
+
+/* Toolbar icons that the theme set does not have yet (same style as .forge-icon). */
+.forge-tree-icon-autoscroll { --forge-icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8%2012.5a4.5%204.5%200%201%200%200-9a4.5%204.5%200%201%200%200%209M8%209a1%201%200%201%200%200-2a1%201%200%201%200%200%202M8%201.5v2M8%2012.5v2M1.5%208h2M12.5%208h2%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"); }
+.forge-tree-icon-collapse-all { --forge-icon-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22m5%207.5%203-3%203%203M5%2011.5l3-3%203%203%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"); }

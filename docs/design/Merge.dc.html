@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Forge IDE — трёхпанельный merge</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141518}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hv:hover{background:#2C2E33}
+a{color:#6F9EF5}a:hover{color:#9DBCF8}
+</style>
+</helmet>
+<div style="width:100%;overflow-x:auto;background:#141518">
+<div style="min-width:1180px;height:900px;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;font-size:13px;color:#DFE1E5;background:#141518;overflow:hidden">
+
+<header style="height:40px;flex:none;display:flex;align-items:center;gap:10px;padding:0 14px;background:#1C1D20;border-bottom:1px solid #2C2E33">
+  <div style="display:flex;gap:8px;margin-right:6px" aria-hidden="true"><span style="width:12px;height:12px;border-radius:50%;background:#FF5F57"></span><span style="width:12px;height:12px;border-radius:50%;background:#FEBC2E"></span><span style="width:12px;height:12px;border-radius:50%;background:#28C840"></span></div>
+  <span style="font-weight:600">Merge</span><span style="color:#9DA0A8">feat/x → main · shop-api</span>
+  <span style="margin-left:auto;height:22px;padding:0 8px;border-radius:4px;display:flex;align-items:center;gap:6px;background:rgba(224,108,117,.16);color:#F0A3A9;font-size:12px;font-weight:500">Конфликтов: 3 файла</span>
+</header>
+
+<div style="flex:1;display:flex;min-height:0">
+  <nav aria-label="Файлы с конфликтами" style="width:260px;flex:none;background:#1C1D20;border-right:1px solid #2C2E33;display:flex;flex-direction:column">
+    <div style="height:36px;display:flex;align-items:center;padding:0 12px;font-weight:600">Конфликты</div>
+    <div style="flex:1;padding:0 6px">
+      <sc-for list="{{files}}" as="f" hint-placeholder-count="3">
+        <div style="padding:6px 8px;border-radius:6px;background:{{f.bg}};display:flex;flex-direction:column;gap:2px">
+          <div style="display:flex;align-items:center;gap:6px"><svg class="ic" viewBox="0 0 16 16" style="color:#4C8DF6"><path d="M4 2h5l3 3v9H4zM9 2v3h3"></path></svg><span style="color:{{f.c}}">{{f.n}}</span></div>
+          <span style="padding-left:22px;font-size:12px;color:#9DA0A8">{{f.meta}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="padding:12px;border-top:1px solid #2C2E33;display:flex;flex-direction:column;gap:8px">
+      <button class="hv" style="height:30px;border-radius:6px;box-shadow:inset 0 0 0 1px #43464C">Accept Yours</button>
+      <button class="hv" style="height:30px;border-radius:6px;box-shadow:inset 0 0 0 1px #43464C">Accept Theirs</button>
+    </div>
+  </nav>
+
+  <main style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <div style="height:42px;flex:none;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid #2C2E33;background:#18191C">
+      <button class="hv" style="height:28px;padding:0 10px;border-radius:6px;display:flex;align-items:center;gap:6px;color:#DFE1E5"><svg class="ic" viewBox="0 0 16 16" style="color:#5FAD65"><path d="m3 8.5 3 3 7-7M3 4.5l2 2"></path></svg>Принять все неконфликтные</button>
+      <span style="width:1px;height:18px;background:#2C2E33;margin:0 4px"></span>
+      <button class="hv" style="height:28px;padding:0 8px;border-radius:6px;color:#C9CCD1">Пробелы: учитывать</button>
+      <div style="flex:1"></div>
+      <span style="font-size:12px;color:#9DA0A8">конфликт 1 из 2 · изменений без конфликта: 2</span>
+      <button class="hv" aria-label="Предыдущий конфликт" style="width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#C9CCD1"><svg class="ic" viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"></path></svg></button>
+      <button class="hv" aria-label="Следующий конфликт" style="width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#C9CCD1"><svg class="ic" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></button>
+    </div>
+    <div style="height:32px;flex:none;display:flex;font-size:12px;border-bottom:1px solid #2C2E33">
+      <div style="flex:1;display:flex;align-items:center;gap:6px;padding-left:16px;color:#C9CCD1"><b style="font-weight:600;color:#DFE1E5">Yours</b>main · e7c41a0</div>
+      <div style="width:36px"></div>
+      <div style="flex:1;display:flex;align-items:center;gap:6px;padding-left:16px;color:#C9CCD1;background:#18191C"><b style="font-weight:600;color:#DFE1E5">Result</b>редактируется</div>
+      <div style="width:36px"></div>
+      <div style="flex:1;display:flex;align-items:center;gap:6px;padding-left:16px;color:#C9CCD1"><b style="font-weight:600;color:#DFE1E5">Theirs</b>feat/x · 4c2e8b1</div>
+    </div>
+    <div style="flex:1;overflow:hidden;padding-top:6px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="24">
+        <div style="height:22px;display:flex;align-items:stretch">
+          <div style="flex:1;min-width:0;display:flex;align-items:center;background:{{r.lbg}};box-shadow:{{r.lline}}"><span style="width:36px;flex:none;text-align:right;padding-right:10px;color:#858990">{{r.n}}</span><span style="white-space:pre;overflow:hidden">{{r.l}}</span></div>
+          <div style="width:36px;flex:none;display:flex;align-items:center;justify-content:center;gap:2px;background:#18191C">
+            <sc-if value="{{r.arrows}}" hint-placeholder-val="{{ false }}"><button aria-label="Перенести из Yours" style="width:16px;height:16px;border-radius:3px;display:grid;place-items:center;color:{{r.ac}}"><svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;stroke-width:2"><path d="m4 3.5 4.5 4.5L4 12.5M9 3.5l4.5 4.5L9 12.5"></path></svg></button><button aria-label="Игнорировать" style="width:14px;height:16px;display:grid;place-items:center;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16" style="width:10px;height:10px;stroke-width:2"><path d="m4.5 4.5 7 7M11.5 4.5l-7 7"></path></svg></button></sc-if>
+          </div>
+          <div style="flex:1;min-width:0;display:flex;align-items:center;background:{{r.cbg}};box-shadow:{{r.cline}}"><span style="width:36px;flex:none;text-align:right;padding-right:10px;color:#858990">{{r.n}}</span><span style="white-space:pre;overflow:hidden;color:{{r.cc}}">{{r.c}}</span></div>
+          <div style="width:36px;flex:none;display:flex;align-items:center;justify-content:center;gap:2px;background:#18191C">
+            <sc-if value="{{r.arrows}}" hint-placeholder-val="{{ false }}"><button aria-label="Игнорировать" style="width:14px;height:16px;display:grid;place-items:center;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16" style="width:10px;height:10px;stroke-width:2"><path d="m4.5 4.5 7 7M11.5 4.5l-7 7"></path></svg></button><button aria-label="Перенести из Theirs" style="width:16px;height:16px;border-radius:3px;display:grid;place-items:center;color:{{r.bc}}"><svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;stroke-width:2"><path d="M12 3.5 7.5 8l4.5 4.5M7 3.5 2.5 8 7 12.5"></path></svg></button></sc-if>
+          </div>
+          <div style="flex:1;min-width:0;display:flex;align-items:center;background:{{r.rbg}};box-shadow:{{r.rline}}"><span style="width:36px;flex:none;text-align:right;padding-right:10px;color:#858990">{{r.n}}</span><span style="white-space:pre;overflow:hidden">{{r.r}}</span></div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="height:56px;flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;border-top:1px solid #2C2E33;background:#1C1D20">
+      <span style="display:flex;align-items:center;gap:14px;font-size:12px;color:#C9CCD1">
+        <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:2px;background:#C9545F"></span>конфликт</span>
+        <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:2px;background:#3574F0"></span>изменено</span>
+        <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:2px;background:#5FAD65"></span>добавлено</span>
+      </span>
+      <div style="flex:1"></div>
+      <button class="hv" style="height:30px;padding:0 14px;border-radius:6px;box-shadow:inset 0 0 0 1px #43464C">Accept Left</button>
+      <button class="hv" style="height:30px;padding:0 14px;border-radius:6px;box-shadow:inset 0 0 0 1px #43464C">Accept Right</button>
+      <button class="hv" style="height:30px;padding:0 14px;border-radius:6px;color:#C9CCD1">Отмена</button>
+      <button style="height:30px;padding:0 16px;border-radius:6px;background:#3574F0;color:#fff;font-weight:500">Применить</button>
+    </div>
+  </main>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var BG = { conf:'rgba(224,108,117,.16)', mod:'rgba(53,116,240,.16)', add:'rgba(95,173,101,.16)', '':'transparent' };
+    var LINE = { conf:'inset 3px 0 0 #E06C75', mod:'inset 3px 0 0 #3574F0', add:'inset 3px 0 0 #5FAD65', '':'none' };
+    var AC = { conf:'#E06C75', mod:'#6F9EF5', add:'#5FAD65', '':'#9DA0A8' };
+    var R = function (n, l, c, r, k, o) {
+      o = o || {}; var lk = o.lk !== undefined ? o.lk : k, rk = o.rk !== undefined ? o.rk : k, ck = o.ck !== undefined ? o.ck : (k === 'conf' ? 'conf' : '');
+      return { n:n, l:l, c:c, r:r, lbg:BG[lk], rbg:BG[rk], cbg: ck ? BG[ck] : '#18191C', lline:LINE[lk], rline:LINE[rk], cline: ck ? LINE[ck] : 'none',
+        cc: o.ph ? '#858990' : '#DFE1E5', arrows: !!o.a, ac:AC[lk], bc:AC[rk] };
+    };
+    var rows = [
+      R(36, '  async findById(id: string): Promise<User | null> {', '  async findById(id: string): Promise<User | null> {', '  async findById(id: string): Promise<User | null> {', ''),
+      R(37, '    return this.repo.findOne({ where: { id } });', '    return this.repo.findOne({ where: { id } });', '    const user = await this.cache.get(id);', '', { rk:'mod', ck:'mod', a:1 }),
+      R(38, '  }', '  }', '    return user ?? this.repo.findOne({ where: { id } });', '', { rk:'add', ck:'add' }),
+      R(39, '', '', '  }', '', { rk:'add', ck:'' }),
+      R(40, '  async create(dto: CreateUserDto): Promise<User> {', '  async create(dto: CreateUserDto): Promise<User> {', '  async create(dto: CreateUserDto): Promise<User> {', ''),
+      R(41, '    const exists = await this.repo.exists({', '', '    const user = this.repo.create(dto);', 'conf', { a:1 }),
+      R(42, '      email: dto.email,', '    ⟵ выберите сторону или', '    await this.events.emit(\'user.created\', user);', 'conf', { ph:1 }),
+      R(43, '    });', '       отредактируйте вручную', '    return this.repo.save(user);', 'conf', { ph:1 }),
+      R(44, '    if (exists) {', '', '', 'conf', { rk:'' }),
+      R(45, '      throw new ConflictError(`User ${dto.email} exists`);', '', '', 'conf', { rk:'' }),
+      R(46, '    }', '', '', 'conf', { rk:'' }),
+      R(47, '    return this.repo.save({ ...dto, createdAt: new Date() });', '', '', 'conf', { rk:'' }),
+      R(48, '  }', '  }', '  }', ''),
+      R(49, '', '', '', ''),
+      R(50, '  async remove(id: string): Promise<void> {', '  async remove(id: string): Promise<void> {', '  async remove(id: string): Promise<void> {', ''),
+      R(51, '    await this.repo.delete(id);', '    await this.repo.delete(id);', '    await this.repo.softDelete(id);', 'conf', { a:1 }),
+      R(52, '  }', '  }', '    this.cache.invalidate(id);', 'conf', { lk:'' }),
+      R(53, '}', '}', '  }', ''),
+      R(54, '', '', '}', '', { rk:'' }),
+      R(55, '// Yours: duplicate check', '// Yours: duplicate check', '', '', { lk:'add', ck:'add', a:1 })
+    ];
+    return {
+      rows: rows,
+      files: [{ n:'user.service.ts', meta:'2 конфликта · Merge…', c:'#F0A3A9', bg:'#2E436E' }, { n:'user.controller.ts', meta:'1 конфликт', c:'#F0A3A9', bg:'transparent' }, { n:'package.json', meta:'1 конфликт', c:'#F0A3A9', bg:'transparent' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

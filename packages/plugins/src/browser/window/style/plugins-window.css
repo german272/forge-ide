@@ -1,0 +1,455 @@
+/* Plugins window (stage 7): WebStorm-like dense layout, theme tokens only. */
+
+.forge-plugins-window {
+    display: flex;
+    flex-direction: column;
+    background: var(--forge-bg);
+    color: var(--forge-text);
+    font-family: var(--forge-font-ui);
+    font-size: var(--forge-font-size);
+    outline: none;
+}
+
+.forge-plugins-header {
+    display: flex;
+    align-items: center;
+    gap: var(--forge-space);
+    flex: none;
+    padding: calc(var(--forge-space) / 2) var(--forge-space);
+    border-bottom: 1px solid var(--forge-border);
+    background: var(--forge-bg-panel);
+}
+
+.forge-plugins-tabs {
+    display: flex;
+    flex: none;
+}
+
+.forge-plugins-tab {
+    height: var(--forge-row-height);
+    padding: 0 calc(var(--forge-space) * 1.5);
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--forge-text-muted);
+    font: inherit;
+    cursor: pointer;
+}
+
+.forge-plugins-tab:hover {
+    color: var(--forge-text);
+    background: var(--forge-bg-hover);
+}
+
+.forge-plugins-tab.selected {
+    color: var(--forge-text);
+    border-bottom-color: var(--forge-accent);
+}
+
+.forge-plugins-search {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: calc(var(--forge-space) / 2);
+    padding: 0 calc(var(--forge-space) / 2);
+    height: var(--forge-row-height);
+    border: 1px solid var(--forge-border);
+    border-radius: var(--forge-radius);
+    background: var(--forge-bg-input);
+}
+
+.forge-plugins-search:focus-within {
+    border-color: var(--forge-accent);
+}
+
+.forge-plugins-search-icon {
+    color: var(--forge-icon);
+    flex: none;
+}
+
+.forge-plugins-search-input.theia-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    outline: none;
+    padding: 0;
+    color: var(--forge-text);
+    font: inherit;
+}
+
+.forge-plugins-header .forge-plugins-icon-button {
+    flex: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0 calc(var(--forge-space) / 2);
+    height: var(--forge-row-height);
+}
+
+.forge-plugins-reload-banner {
+    display: flex;
+    align-items: center;
+    gap: var(--forge-space);
+    flex: none;
+    padding: calc(var(--forge-space) / 2) var(--forge-space);
+    border-bottom: 1px solid var(--forge-border);
+    background: color-mix(in srgb, var(--forge-info) 15%, transparent);
+}
+
+.forge-plugins-reload-banner[hidden] {
+    display: none;
+}
+
+.forge-plugins-reload-text {
+    flex: 1;
+}
+
+.forge-plugins-reload-banner .theia-button {
+    margin: 0;
+}
+
+.forge-plugins-body {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.forge-plugins-left {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 38%;
+    min-width: 0;
+    max-width: 50%;
+    border-right: 1px solid var(--forge-border);
+    background: var(--forge-bg-panel);
+}
+
+.forge-plugins-vlist {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    outline: none;
+}
+
+.forge-plugins-vlist-spacer {
+    position: relative;
+    width: 100%;
+}
+
+.forge-plugins-empty {
+    position: absolute;
+    inset: 0;
+    padding: var(--forge-space);
+    color: var(--forge-text-muted);
+    pointer-events: none;
+}
+
+.forge-plugins-empty[hidden] {
+    display: none;
+}
+
+.forge-plugins-group {
+    display: flex;
+    align-items: flex-end;
+    gap: calc(var(--forge-space) / 2);
+    box-sizing: border-box;
+    padding: 0 var(--forge-space) calc(var(--forge-space) / 2);
+    color: var(--forge-text-muted);
+    font-size: var(--forge-font-size-small);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.forge-plugins-group-count {
+    font-weight: normal;
+}
+
+.forge-plugins-message {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 0 var(--forge-space);
+    color: var(--forge-text-muted);
+}
+
+.forge-plugins-row {
+    display: flex;
+    align-items: center;
+    gap: var(--forge-space);
+    box-sizing: border-box;
+    padding: 0 var(--forge-space);
+    cursor: default;
+}
+
+.forge-plugins-row:hover {
+    background: var(--forge-bg-row-hover);
+}
+
+.forge-plugins-row.selected {
+    background: var(--forge-bg-selected-inactive);
+}
+
+.forge-plugins-vlist:focus .forge-plugins-row.selected {
+    background: var(--forge-bg-selected);
+    color: var(--forge-text-selected);
+}
+
+.forge-plugins-row-icon {
+    flex: none;
+    width: calc(var(--forge-row-height) * 1.4);
+    height: calc(var(--forge-row-height) * 1.4);
+    object-fit: contain;
+}
+
+.forge-plugins-icon-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--forge-icon);
+    font-size: calc(var(--forge-row-height) * 1.1);
+}
+
+.forge-plugins-row-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.forge-plugins-row-title {
+    display: flex;
+    align-items: baseline;
+    gap: calc(var(--forge-space) / 2);
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.forge-plugins-row-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.forge-plugins-row-version {
+    flex: none;
+    color: var(--forge-text-muted);
+    font-size: var(--forge-font-size-small);
+}
+
+.forge-plugins-row-description {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--forge-text-muted);
+    font-size: var(--forge-font-size-small);
+}
+
+.forge-plugins-row.selected .forge-plugins-row-version,
+.forge-plugins-row.selected .forge-plugins-row-description {
+    color: inherit;
+}
+
+.forge-plugins-badge {
+    flex: none;
+    padding: 0 calc(var(--forge-space) / 2);
+    border-radius: var(--forge-radius);
+    background: var(--forge-bg-active);
+    color: var(--forge-text-muted);
+    font-size: var(--forge-font-size-small);
+    line-height: 1.5;
+}
+
+.forge-plugins-badge[data-badge='incompatible'] {
+    background: color-mix(in srgb, var(--forge-warning) 25%, transparent);
+    color: var(--forge-text);
+}
+
+.forge-plugins-badge[data-badge='not-available-in-forge'] {
+    background: color-mix(in srgb, var(--forge-error) 20%, transparent);
+    color: var(--forge-text);
+}
+
+.forge-plugins-badge[data-badge='update'] {
+    background: color-mix(in srgb, var(--forge-accent) 25%, transparent);
+    color: var(--forge-text);
+}
+
+.forge-plugins-details {
+    flex: 1;
+    min-width: 0;
+    overflow: auto;
+    padding: var(--forge-space) calc(var(--forge-space) * 2);
+}
+
+.forge-plugins-details-empty {
+    color: var(--forge-text-muted);
+}
+
+.forge-plugins-details-header {
+    display: flex;
+    gap: var(--forge-space);
+    align-items: flex-start;
+}
+
+.forge-plugins-details-icon {
+    flex: none;
+    width: calc(var(--forge-row-height) * 2.6);
+    height: calc(var(--forge-row-height) * 2.6);
+    object-fit: contain;
+}
+
+.forge-plugins-details-icon.forge-plugins-icon-fallback {
+    font-size: calc(var(--forge-row-height) * 2);
+}
+
+.forge-plugins-details-heading {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--forge-space) / 2);
+    min-width: 0;
+}
+
+.forge-plugins-details-name {
+    font-size: calc(var(--forge-font-size) * 1.4);
+    font-weight: 600;
+}
+
+.forge-plugins-details-meta {
+    color: var(--forge-text-muted);
+    font-size: var(--forge-font-size-small);
+}
+
+.forge-plugins-details-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--forge-space) / 2);
+}
+
+.forge-plugins-details-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--forge-space) / 2);
+    margin: var(--forge-space) 0;
+}
+
+.forge-plugins-details-actions .theia-button {
+    margin: 0;
+}
+
+.forge-plugins-details-actions .theia-button[hidden] {
+    display: none;
+}
+
+.forge-plugins-details-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--forge-space);
+    color: var(--forge-text-muted);
+    font-size: var(--forge-font-size-small);
+}
+
+.forge-plugins-details-status:empty {
+    display: none;
+}
+
+.forge-plugins-link {
+    color: var(--forge-link);
+    cursor: pointer;
+}
+
+.forge-plugins-compat-note {
+    display: flex;
+    gap: calc(var(--forge-space) / 2);
+    align-items: center;
+    margin: var(--forge-space) 0;
+    padding: calc(var(--forge-space) / 2) var(--forge-space);
+    border-radius: var(--forge-radius);
+    background: color-mix(in srgb, var(--forge-warning) 15%, transparent);
+}
+
+.forge-plugins-compat-note .codicon {
+    color: var(--forge-warning);
+}
+
+.forge-plugins-details-description {
+    margin: var(--forge-space) 0;
+}
+
+.forge-plugins-readme {
+    border-top: 1px solid var(--forge-border);
+    margin-top: var(--forge-space);
+    padding-top: var(--forge-space);
+}
+
+.forge-plugins-readme:empty {
+    display: none;
+}
+
+.forge-plugins-readme-loading {
+    color: var(--forge-text-muted);
+}
+
+.forge-plugins-readme-body {
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.forge-plugins-readme-body img {
+    max-width: 100%;
+}
+
+.forge-plugins-readme-body a {
+    color: var(--forge-link);
+}
+
+.forge-plugins-readme-body pre,
+.forge-plugins-readme-body code {
+    font-family: var(--forge-font-code);
+    background: var(--forge-bg-panel);
+    border-radius: var(--forge-radius);
+}
+
+.forge-plugins-readme-body pre {
+    padding: var(--forge-space);
+    overflow-x: auto;
+}
+
+.forge-plugins-alternatives-title {
+    margin: var(--forge-space) 0 calc(var(--forge-space) / 2);
+    font-weight: 600;
+}
+
+.forge-plugins-alternative {
+    display: flex;
+    align-items: center;
+    gap: var(--forge-space);
+    padding: calc(var(--forge-space) / 2) 0;
+    border-bottom: 1px solid var(--forge-border);
+}
+
+.forge-plugins-alternative-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.forge-plugins-alternative-name {
+    font-weight: 600;
+}
+
+.forge-plugins-alternative-description {
+    color: var(--forge-text-muted);
+    font-size: var(--forge-font-size-small);
+}
+
+.forge-plugins-alternative .theia-button {
+    margin: 0;
+}
+
+.forge-about-versions p {
+    margin: calc(var(--forge-space) / 4) 0;
+}

@@ -1,0 +1,19 @@
+{
+  "private": true,
+  "name": "@forge/core",
+  "version": "0.0.0",
+  "description": "Shared types, DI tokens and performance helpers for Forge IDE",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "files": [
+    "lib",
+    "src"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./lib/*": "./lib/*.js"
+  }
+}

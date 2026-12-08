@@ -1,0 +1,45 @@
+/* In-terminal features: shell-integration command marks, error lines, command flash, drop target. */
+
+/* Decorations sit above the (WebGL) canvas: never take the mouse from selection and links. */
+.xterm .xterm-decoration.forge-terminal-command-mark,
+.xterm .xterm-decoration.forge-terminal-error-line,
+.xterm .xterm-decoration.forge-terminal-command-flash {
+    pointer-events: none;
+}
+
+/* Thin mark at the left edge of each finished command's prompt, coloured by exit code. */
+.xterm .xterm-decoration.forge-terminal-command-mark {
+    width: calc(var(--forge-space) / 2) !important;
+    background-color: var(--forge-text-muted);
+    opacity: 0.8;
+}
+.xterm .xterm-decoration.forge-terminal-command-mark.forge-success {
+    background-color: var(--forge-success);
+}
+.xterm .xterm-decoration.forge-terminal-command-mark.forge-error {
+    background-color: var(--forge-error);
+}
+
+/* Error lines of compilers / test runners: faint tint plus a stripe on the left. */
+.xterm .xterm-decoration.forge-terminal-error-line {
+    width: 100% !important;
+    background-color: color-mix(in srgb, var(--forge-error) 12%, transparent);
+    box-shadow: inset calc(var(--forge-space) / 2) 0 0 var(--forge-error);
+}
+
+/* Short highlight of the command a "previous / next command" jump landed on. */
+.xterm .xterm-decoration.forge-terminal-command-flash {
+    width: 100% !important;
+    background-color: var(--forge-accent-muted);
+    animation: forge-terminal-command-flash var(--forge-anim-panel, 120ms) ease-out 3 alternate forwards;
+}
+@keyframes forge-terminal-command-flash {
+    from { opacity: 1; }
+    to { opacity: 0.2; }
+}
+
+/* A file / folder dragged over the terminal (drop inserts its path). */
+.terminal-container.forge-terminal-drop-target {
+    outline: 1px dashed var(--forge-accent);
+    outline-offset: calc(var(--forge-space) * -0.5);
+}

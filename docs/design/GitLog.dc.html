@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Forge IDE — Git Log</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141518}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hv:hover{background:#2C2E33}
+.lr:hover{background:#232529}
+a{color:#6F9EF5}a:hover{color:#9DBCF8}
+</style>
+</helmet>
+<div style="width:100%;overflow-x:auto;background:#141518">
+<div style="min-width:1180px;height:900px;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;font-size:13px;color:#DFE1E5;background:#141518;overflow:hidden">
+
+<header style="height:40px;flex:none;display:flex;align-items:center;gap:6px;padding:0 8px 0 14px;background:#1C1D20;border-bottom:1px solid #2C2E33">
+  <div style="display:flex;gap:8px;margin-right:12px" aria-hidden="true"><span style="width:12px;height:12px;border-radius:50%;background:#FF5F57"></span><span style="width:12px;height:12px;border-radius:50%;background:#FEBC2E"></span><span style="width:12px;height:12px;border-radius:50%;background:#28C840"></span></div>
+  <span style="height:30px;padding:0 10px;border-radius:6px;display:flex;align-items:center;gap:8px;background:#141518;box-shadow:inset 0 0 0 1px #36383D"><span style="width:8px;height:8px;border-radius:50%;background:#3574F0"></span><b style="font-weight:500;color:#fff">shop-api</b></span>
+  <span style="width:1px;height:18px;background:#2C2E33;margin:0 6px"></span>
+  <button class="hv" title="Ветки (Ctrl+Shift+`)" style="height:28px;padding:0 8px;border-radius:6px;display:flex;align-items:center;gap:6px;color:#DFE1E5;"><svg class="ic" viewBox="0 0 16 16" style="width:14px;height:14px"><path d="M5 2v8.5M5 13.5a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7c0 2.5-6 1.5-6 3.5"></path></svg>main<span style="color:#9DA0A8"> ↑1</span><svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#9DA0A8"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"></path></svg></button>
+</header>
+
+<div style="flex:1;display:flex;min-height:0">
+  <aside style="width:40px;flex:none;background:#1C1D20;border-right:1px solid #2C2E33;display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:4px">
+    <div style="flex:1"></div>
+    <span title="Git (Alt+9)" style="width:30px;height:30px;border-radius:6px;display:grid;place-items:center;color:#fff;background:#36383D"><svg class="ic" viewBox="0 0 16 16"><path d="M5 2v8.5M5 13.5a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7c0 2.5-6 1.5-6 3.5"></path></svg></span>
+  </aside>
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <div style="height:210px;flex:none;opacity:.5;padding:14px 20px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:22px;color:#9DA0A8;white-space:pre;overflow:hidden" aria-hidden="true">  async create(dto: CreateUserDto): Promise&lt;User&gt; {
+    const exists = await this.repo.exists({ email: dto.email });
+    if (exists) {
+      throw new ConflictError(`User ${dto.email} already exists`);
+    }</div>
+
+    <section aria-label="Git" style="flex:1;min-height:0;display:flex;flex-direction:column;background:#1C1D20;border-top:1px solid #2C2E33">
+      <div style="height:36px;flex:none;display:flex;align-items:center;gap:2px;padding:0 6px 0 12px;border-bottom:1px solid #2C2E33">
+        <span style="font-weight:600;margin-right:12px">Git</span>
+        <sc-for list="{{gtabs}}" as="t" hint-placeholder-count="4">
+          <span style="height:36px;padding:0 10px;display:flex;align-items:center;color:{{t.c}};box-shadow:{{t.line}}">{{t.n}}</span>
+        </sc-for>
+        <div style="flex:1"></div>
+        <button class="hv" aria-label="Скрыть (Alt+9)" style="width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16"><path d="M3.5 8h9"></path></svg></button>
+      </div>
+      <div style="flex:1;display:flex;min-height:0">
+        <nav aria-label="Ветки" style="width:220px;flex:none;border-right:1px solid #2C2E33;padding:8px 6px;overflow:hidden">
+          <div style="height:26px;display:flex;align-items:center;gap:6px;padding:0 8px;margin-bottom:6px;border-radius:6px;background:#141518;box-shadow:inset 0 0 0 1px #2C2E33;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16" style="width:13px;height:13px"><path d="M7 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8M10 10l3.5 3.5"></path></svg>Ветки</div>
+          <sc-for list="{{branches}}" as="b" hint-placeholder-count="9">
+            <div style="height:24px;display:flex;align-items:center;gap:6px;padding-left:{{b.pad}};border-radius:5px;color:{{b.c}};font-weight:{{b.w}};background:{{b.bg}}">
+              <sc-if value="{{b.leaf}}" hint-placeholder-val="{{ true }}"><svg class="ic" viewBox="0 0 16 16" style="width:13px;height:13px;color:{{b.ic}}"><path d="M5 2v8.5M5 13.5a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7c0 2.5-6 1.5-6 3.5"></path></svg></sc-if>
+              <span>{{b.n}}</span><span style="margin-left:auto;padding-right:6px;font-size:11px;color:#9DA0A8">{{b.ab}}</span>
+            </div>
+          </sc-for>
+        </nav>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+          <div style="height:38px;flex:none;display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid #2C2E33">
+            <label style="height:26px;width:220px;display:flex;align-items:center;gap:6px;padding:0 8px;border-radius:6px;background:#141518;box-shadow:inset 0 0 0 1px #2C2E33;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16" style="width:13px;height:13px"><path d="M7 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8M10 10l3.5 3.5"></path></svg><input aria-label="Текст или хеш" placeholder="Текст или хеш" style="all:unset;flex:1;color:#DFE1E5;font-size:12px"></label>
+            <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+              <button class="hv" style="height:26px;padding:0 8px;border-radius:6px;display:flex;align-items:center;gap:5px;color:{{f.c}};background:{{f.bg}}">{{f.n}}<svg class="ic" viewBox="0 0 16 16" style="width:11px;height:11px"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"></path></svg></button>
+            </sc-for>
+            <div style="flex:1"></div>
+            <span style="font-size:12px;color:#9DA0A8">1 284 коммита · загружено 500</span>
+          </div>
+          <div role="listbox" aria-label="Коммиты" style="flex:1;overflow:hidden">
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="14">
+              <button role="option" aria-selected="{{r.on}}" class="lr" onClick="{{r.pick}}" style="width:100%;height:28px;display:flex;align-items:center;background:{{r.bg}};color:{{r.c}}">
+                <svg width="72" height="28" viewBox="0 0 72 28" aria-hidden="true" style="flex:none"><path d="{{r.g0}}" stroke="#3574F0" stroke-width="2" fill="none"></path><path d="{{r.g1}}" stroke="#5FAD65" stroke-width="2" fill="none"></path><path d="{{r.g2}}" stroke="#E0B252" stroke-width="2" fill="none"></path><circle cx="{{r.cx}}" cy="14" r="4.5" fill="{{r.dot}}" stroke="#1C1D20" stroke-width="2"></circle></svg>
+                <span style="flex:1;min-width:0;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden">
+                  <sc-for list="{{r.refs}}" as="x" hint-placeholder-count="1"><span style="height:18px;padding:0 6px;border-radius:4px;display:flex;align-items:center;font-size:11px;font-weight:500;color:{{x.c}};background:{{x.bg}}">{{x.n}}</span></sc-for>
+                  <span style="overflow:hidden;text-overflow:ellipsis">{{r.msg}}</span>
+                </span>
+                <span style="width:150px;flex:none;color:{{r.mc}}">{{r.author}}</span>
+                <span style="width:120px;flex:none;color:{{r.mc}}">{{r.date}}</span>
+                <span style="width:80px;flex:none;font-family:'JetBrains Mono',monospace;font-size:12px;color:{{r.mc}}">{{r.hash}}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+        <aside aria-label="Детали коммита" style="width:340px;flex:none;border-left:1px solid #2C2E33;display:flex;flex-direction:column;min-height:0">
+          <div style="padding:12px 14px;border-bottom:1px solid #2C2E33;display:flex;flex-direction:column;gap:6px">
+            <div style="font-weight:600;font-size:14px;line-height:20px">{{d.msg}}</div>
+            <div style="color:#C9CCD1;line-height:19px;white-space:pre-line">{{d.body}}</div>
+            <div style="display:flex;gap:8px;align-items:center;font-size:12px;color:#9DA0A8;margin-top:4px"><span style="font-family:'JetBrains Mono',monospace;color:#DFE1E5">{{d.hash}}</span>{{d.author}} · {{d.date}}</div>
+            <div style="font-size:12px;color:#9DA0A8">Есть в: <span style="color:#C9CCD1">{{d.where}}</span></div>
+          </div>
+          <div style="padding:8px 6px;flex:1;overflow:hidden">
+            <div style="padding:0 8px 6px;font-size:12px;color:#9DA0A8">Изменено файлов: {{d.count}}</div>
+            <sc-for list="{{d.files}}" as="f" hint-placeholder-count="4">
+              <div class="lr" style="height:24px;display:flex;align-items:center;gap:6px;padding:0 8px;border-radius:5px">
+                <svg class="ic" viewBox="0 0 16 16" style="color:#4C8DF6"><path d="M4 2h5l3 3v9H4zM9 2v3h3"></path></svg>
+                <span style="color:{{f.c}}">{{f.n}}</span><span style="color:#9DA0A8;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">{{f.p}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer style="height:24px;flex:none;display:flex;align-items:center;gap:2px;padding-left:6px;background:#1C1D20;border-top:1px solid #2C2E33;font-size:12px;color:#C9CCD1">
+  <span style="padding:0 8px;display:flex;align-items:center;gap:6px"><span style="width:6px;height:6px;border-radius:50%;background:#9DA0A8"></span>zsh</span>
+  <span style="padding:0 8px;display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#3574F0"></span>dev</span>
+  <div style="flex:1"></div><span style="padding-right:12px;color:#B4B8BF">main ↑1</span>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 0 }; }
+  renderVals() {
+    var self = this, X = [12, 28, 44], LC = ['#3574F0', '#5FAD65', '#E0B252'];
+    var full = function (i) { return 'M' + X[i] + ' 0V28'; }, top = function (i) { return 'M' + X[i] + ' 0V14'; }, bot = function (i) { return 'M' + X[i] + ' 14V28'; };
+    var REF = { head:{ c:'#FFFFFF', bg:'#3574F0' }, local:{ c:'#9FE3A4', bg:'rgba(95,173,101,.18)' }, remote:{ c:'#C9CCD1', bg:'#2C2E33' }, tag:{ c:'#F0CF8A', bg:'rgba(224,178,82,.18)' } };
+    var C = [
+      { lane:0, g:[bot(0), '', ''], refs:[['HEAD → main','head'], ['origin/main','remote']], msg:'feat(user): reject duplicate emails on create', a:'Герман Б.', dt:'сегодня 12:52', h:'e7c41a0', body:'Throws ConflictError instead of silently overwriting.', inn:'main', files:[['user.service.ts','src/modules/user','#6F9EF5'], ['user.types.ts','src/modules/user','#5FAD65'], ['user.controller.ts','src/modules/user','#6F9EF5']] },
+      { lane:0, g:[full(0), '', 'M44 28C44 20 12 22 12 14'], refs:[], msg:"Merge branch 'fix/login-timeout'", a:'Анна К.', dt:'сегодня 11:20', h:'b19d3f4', body:'', inn:'main, origin/main', files:[['auth.service.ts','src/modules/auth','#6F9EF5']] },
+      { lane:1, g:[full(0), bot(1), full(2)], refs:[['feat/x','local']], msg:'wip: user table filters', a:'Герман Б.', dt:'вчера 19:04', h:'4c2e8b1', body:'', inn:'feat/x', files:[['UserTable.vue','src/components','#6F9EF5']] },
+      { lane:2, g:[full(0), full(1), full(2)], refs:[['fix/login-timeout','local']], msg:'fix(auth): extend token timeout to 30 min', a:'Анна К.', dt:'вчера 16:31', h:'91af07c', body:'Sessions expired during long forms.', inn:'fix/login-timeout, main', files:[['auth.config.ts','src/config','#6F9EF5']] },
+      { lane:0, g:[full(0), full(1), full(2)], refs:[['v1.4.0','tag']], msg:'chore: bump theia to 1.57', a:'Илья С.', dt:'5 дек 14:10', h:'0d33e9a', body:'', inn:'main, feat/x', files:[['package.json','','#6F9EF5'], ['yarn.lock','','#6F9EF5']] },
+      { lane:2, g:[full(0), full(1), top(2) + 'M44 14C44 22 12 20 12 28'], refs:[], msg:'fix(auth): retry once on 401', a:'Анна К.', dt:'5 дек 11:48', h:'7b60c2d', body:'', inn:'fix/login-timeout, main', files:[['http.client.ts','src/common','#6F9EF5']] },
+      { lane:0, g:[full(0), full(1), ''], refs:[], msg:'refactor: extract UserRepository', a:'Герман Б.', dt:'4 дек 18:22', h:'f2a5d19', body:'', inn:'main, feat/x', files:[['user.repository.ts','src/modules/user','#5FAD65'], ['user.service.ts','src/modules/user','#6F9EF5']] },
+      { lane:1, g:[full(0), top(1) + 'M28 14C28 22 12 20 12 28', ''], refs:[], msg:'feat(admin): users page skeleton', a:'Герман Б.', dt:'4 дек 15:03', h:'3e8f7a2', body:'', inn:'feat/x', files:[['Users.vue','src/pages','#5FAD65']] },
+      { lane:0, g:[full(0), '', ''], refs:[], msg:'test: user service specs', a:'Илья С.', dt:'3 дек 12:40', h:'a90c14e', body:'', inn:'main, feat/x', files:[['user.service.spec.ts','test','#5FAD65']] },
+      { lane:0, g:[full(0), '', ''], refs:[], msg:'docs: README setup section', a:'Илья С.', dt:'2 дек 10:15', h:'5d71bb0', body:'', inn:'main', files:[['README.md','','#6F9EF5']] },
+      { lane:0, g:[full(0), '', ''], refs:[], msg:'feat(db): postgres connection pool', a:'Анна К.', dt:'1 дек 17:55', h:'c03e4f8', body:'', inn:'main', files:[['db.ts','src/common','#5FAD65']] },
+      { lane:0, g:[full(0), '', ''], refs:[['v1.3.2','tag']], msg:'fix: graceful shutdown on SIGTERM', a:'Илья С.', dt:'29 ноя 09:30', h:'82b9a61', body:'', inn:'main', files:[['index.ts','src','#6F9EF5']] },
+      { lane:0, g:[full(0), '', ''], refs:[], msg:'ci: cache node_modules', a:'Илья С.', dt:'28 ноя 16:12', h:'1f4d2c7', body:'', inn:'main', files:[['ci.yml','.github/workflows','#6F9EF5']] },
+      { lane:0, g:[full(0), '', ''], refs:[], msg:'feat(user): CRUD endpoints', a:'Герман Б.', dt:'27 ноя 13:01', h:'6ab05e3', body:'', inn:'main', files:[['user.controller.ts','src/modules/user','#5FAD65']] }
+    ];
+    var sel = this.state.sel;
+    var rows = C.map(function (c, i) {
+      var on = i === sel;
+      return { on: on ? 'true' : 'false', bg: on ? '#2E436E' : 'transparent', c: on ? '#FFFFFF' : '#DFE1E5', mc: on ? '#C9CCD1' : '#9DA0A8',
+        g0:c.g[0], g1:c.g[1], g2:c.g[2], cx:X[c.lane], dot:LC[c.lane], msg:c.msg, author:c.a, date:c.dt, hash:c.h,
+        refs: c.refs.map(function (r) { return { n:r[0], c:REF[r[1]].c, bg:REF[r[1]].bg }; }),
+        pick: function () { self.setState({ sel:i }); } };
+    });
+    var s = C[sel];
+    var Bn = function (n, o) { o = o || {}; return { n:n, leaf: !o.group, pad: o.group ? '8px' : '22px', c: o.group ? '#9DA0A8' : '#DFE1E5', w: o.group ? '500' : '400', ic: o.ic || '#9DA0A8', ab: o.ab || '', bg: o.on ? '#2C2E33' : 'transparent' }; };
+    return {
+      rows: rows,
+      d: { msg:s.msg, body:s.body || 'Без описания.', hash:s.h, author:s.a, date:s.dt, where:s.inn, count:s.files.length, files: s.files.map(function (f) { return { n:f[0], p:f[1], c:f[2] }; }) },
+      gtabs: [{ n:'Log', c:'#FFFFFF', line:'inset 0 -2px 0 #3574F0' }, { n:'Console', c:'#B4B8BF', line:'none' }, { n:'Shelf', c:'#B4B8BF', line:'none' }, { n:'Stash', c:'#B4B8BF', line:'none' }],
+      filters: [{ n:'Ветка: все', c:'#DFE1E5', bg:'#2C2E33' }, { n:'Автор', c:'#C9CCD1', bg:'transparent' }, { n:'Дата', c:'#C9CCD1', bg:'transparent' }, { n:'Путь', c:'#C9CCD1', bg:'transparent' }],
+      branches: [Bn('HEAD (main)', { on:1, ic:'#3574F0' }), Bn('Local', { group:1 }), Bn('main', { ic:'#3574F0', ab:'↑1' }), Bn('feat/x', { ic:'#5FAD65', ab:'↑3 ↓1' }), Bn('fix/login-timeout', { ic:'#E0B252' }), Bn('Remote', { group:1 }), Bn('origin/main'), Bn('origin/feat/x'), Bn('origin/release/1.4')]
+    };
+  }
+}
+</script>
+</body>
+</html>

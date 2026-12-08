@@ -1,0 +1,153 @@
+/*
+ * Change gutter of normal editors (git, stage 5). Colours and sizes only through packages/theme tokens;
+ * the bar colours are the ones the Forge themes give editorGutter.added/modified/deletedBackground.
+ */
+
+/* Monaco sizes line decorations to the whole decorations area; ours stays narrow so folding keeps its chevrons. */
+.monaco-editor .margin-view-overlays .forge-gutter {
+    width: calc(var(--forge-space) * 1.5) !important;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.monaco-editor .margin-view-overlays .forge-gutter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: calc(var(--forge-space) * 0.75);
+    transition: width var(--forge-anim-hover) linear;
+}
+
+.monaco-editor .margin-view-overlays .forge-gutter:hover::before {
+    width: calc(var(--forge-space) * 1.25);
+}
+
+.monaco-editor .margin-view-overlays .forge-gutter-added::before {
+    background: var(--forge-success);
+}
+
+.monaco-editor .margin-view-overlays .forge-gutter-modified::before {
+    background: var(--forge-link);
+}
+
+/* Deleted lines: a red triangle on the border below the line they followed (above line 1 at the top). */
+.monaco-editor .margin-view-overlays .forge-gutter-deleted::before {
+    top: auto;
+    bottom: calc(var(--forge-space) * -1);
+    width: 0;
+    height: 0;
+    border-top: var(--forge-space) solid transparent;
+    border-bottom: var(--forge-space) solid transparent;
+    border-left: calc(var(--forge-space) * 1.25) solid var(--forge-error);
+    transition: none;
+}
+
+.monaco-editor .margin-view-overlays .forge-gutter-deleted:hover::before {
+    width: 0;
+    border-left-width: calc(var(--forge-space) * 1.75);
+}
+
+.monaco-editor .margin-view-overlays .forge-gutter-deleted.forge-gutter-deleted-top::before {
+    top: calc(var(--forge-space) * -1);
+    bottom: auto;
+}
+
+/* ------------------------------------------------------------------ peek */
+
+.monaco-editor .forge-gutter-peek {
+    position: absolute;
+    left: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--forge-bg-panel);
+    color: var(--forge-text);
+    border-top: 1px solid var(--forge-border);
+    border-bottom: 1px solid var(--forge-border);
+    font-family: var(--forge-font-ui);
+    font-size: var(--forge-font-size-small);
+}
+
+.forge-gutter-peek-header {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--forge-space);
+    height: calc(var(--forge-space) * 7);
+    padding: 0 var(--forge-space) 0 calc(var(--forge-space) * 3);
+    border-bottom: 1px solid var(--forge-border);
+}
+
+.forge-gutter-peek-title {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.forge-gutter-peek-position {
+    color: var(--forge-text-muted);
+    white-space: nowrap;
+}
+
+.forge-gutter-peek-spacer {
+    flex: 1;
+}
+
+.forge-gutter-peek-button {
+    display: flex;
+    align-items: center;
+    gap: var(--forge-space);
+    height: calc(var(--forge-space) * 6);
+    padding: 0 calc(var(--forge-space) * 2);
+    border: none;
+    border-radius: var(--forge-radius);
+    background: transparent;
+    color: var(--forge-icon);
+    font: inherit;
+    cursor: pointer;
+}
+
+.forge-gutter-peek-button.forge-gutter-peek-icon {
+    width: calc(var(--forge-space) * 6);
+    padding: 0;
+    justify-content: center;
+}
+
+.forge-gutter-peek-button:hover:not(:disabled) {
+    background: var(--forge-bg-hover);
+    color: var(--forge-text);
+}
+
+.forge-gutter-peek-button:focus-visible {
+    outline: var(--forge-focus-ring);
+    outline-offset: -2px;
+}
+
+.forge-gutter-peek-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.forge-gutter-peek-body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    background: var(--forge-bg);
+}
+
+/* The HEAD lines: the theme's removed-text colour, as in the diff editor. */
+.forge-gutter-peek-line {
+    white-space: pre;
+    padding-left: calc(var(--forge-space) * 3);
+    color: var(--forge-text);
+    background: var(--theia-diffEditor-removedTextBackground, color-mix(in srgb, var(--forge-error) 20%, transparent));
+}
+
+.forge-gutter-peek-empty {
+    padding: 0 calc(var(--forge-space) * 3);
+    color: var(--forge-text-muted);
+    font-family: var(--forge-font-ui);
+    font-style: italic;
+}

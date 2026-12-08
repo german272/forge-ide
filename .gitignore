@@ -1,0 +1,17 @@
+node_modules/
+lib/
+*.tsbuildinfo
+applications/electron/src-gen/
+applications/electron/gen-esbuild.*.mjs
+applications/electron/dist/
+dist/
+plugins/*
+!plugins/.gitkeep
+perf-results/
+test-results/
+playwright-report/
+.forge-bench/
+.browser_modules/
+.claude/settings.local.json
+.DS_Store
+*.log

@@ -1,0 +1,670 @@
+/*
+ * Forge shell: title bar, tool window stripes, tool window headers, status bar.
+ * Colours and sizes come only from the @forge/theme tokens (packages/theme/README.md).
+ */
+
+.forge-shell-host {
+  overflow: visible;
+}
+
+/* ------------------------------------------------------------------ title bar */
+
+#forge-title-bar-host {
+  min-height: var(--forge-header-height);
+  max-height: var(--forge-header-height);
+}
+
+.forge-title-bar {
+  height: 100%;
+  background: var(--forge-bg-panel);
+  border-bottom: 1px solid var(--forge-border);
+  color: var(--forge-text);
+  font-family: var(--forge-font-ui);
+  font-size: var(--forge-font-size);
+  user-select: none;
+  /* Empty space drags the window; every control opts out below. */
+  -webkit-app-region: drag;
+}
+
+.forge-title-bar-content {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--forge-space) * 1.5);
+  padding: 0 calc(var(--forge-space) * 2) 0 calc(var(--forge-space) * 3.5);
+  box-sizing: border-box;
+}
+
+.forge-title-bar button,
+.forge-title-bar [role='tab'] {
+  -webkit-app-region: no-drag;
+}
+
+.forge-title-button {
+  height: calc(var(--forge-space) * 7);
+  min-width: calc(var(--forge-space) * 7);
+  padding: 0;
+  border: 0;
+  border-radius: var(--forge-radius);
+  background: none;
+  color: var(--forge-icon);
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--forge-space) * 1.5);
+  cursor: pointer;
+  transition: background-color var(--forge-anim-hover);
+}
+
+.forge-title-button:hover:not(:disabled) {
+  background: var(--forge-bg-hover);
+}
+
+.forge-title-button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.forge-title-button:focus-visible,
+.forge-project-tab:focus-visible,
+.forge-stripe-button:focus-visible {
+  outline: var(--forge-focus-ring);
+  outline-offset: -2px;
+}
+
+.forge-title-drag-space {
+  flex: 1;
+  align-self: stretch;
+}
+
+.forge-title-separator {
+  width: 1px;
+  height: calc(var(--forge-space) * 4.5);
+  margin: 0 var(--forge-space);
+  background: var(--forge-border);
+}
+
+/* Project tabs */
+
+.forge-project-tabs {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--forge-space) / 2);
+  margin-left: var(--forge-space);
+  min-width: 0;
+}
+
+.forge-project-tablist {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--forge-space) / 2);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.forge-project-tab {
+  height: calc(var(--forge-space) * 7.5);
+  padding: 0 calc(var(--forge-space) * 2.5);
+  border-radius: var(--forge-radius);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--forge-space) * 2);
+  color: var(--forge-text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--forge-anim-hover);
+}
+
+.forge-project-tab:hover {
+  background: var(--forge-bg-hover);
+}
+
+.forge-project-tab.forge-active {
+  background: var(--forge-bg);
+  box-shadow: inset 0 0 0 1px var(--forge-border);
+  color: var(--forge-text);
+}
+
+.forge-project-dot {
+  width: calc(var(--forge-space) * 2);
+  height: calc(var(--forge-space) * 2);
+  border-radius: 50%;
+  flex: none;
+}
+
+.forge-project-name {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.forge-project-indicator {
+  width: calc(var(--forge-space) * 1.5);
+  height: calc(var(--forge-space) * 1.5);
+  border-radius: 50%;
+  flex: none;
+}
+
+.forge-project-dirty {
+  background: var(--forge-link);
+}
+
+.forge-project-failed {
+  background: var(--forge-error);
+}
+
+/* Stage 4: a sleeping (hibernated) project keeps its tab with a translucent dot. */
+.forge-project-tab.forge-hibernated .forge-project-dot {
+  opacity: 0.4;
+}
+
+.forge-project-tab.forge-hibernated .forge-project-name {
+  font-style: italic;
+}
+
+.forge-project-close {
+  width: calc(var(--forge-space) * 4);
+  height: calc(var(--forge-space) * 4);
+  margin-right: calc(var(--forge-space) * -1.5);
+  padding: 0;
+  border: none;
+  border-radius: calc(var(--forge-radius) / 2);
+  background: none;
+  color: var(--forge-icon);
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  cursor: pointer;
+  --forge-icon-size: calc(var(--forge-space) * 3);
+}
+
+.forge-project-tab:hover .forge-project-close,
+.forge-project-tab.forge-active .forge-project-close {
+  visibility: visible;
+}
+
+.forge-project-close:hover {
+  background: var(--forge-bg-active);
+}
+
+.forge-project-tab.forge-drop-before {
+  box-shadow: inset 2px 0 0 var(--forge-accent);
+}
+
+.forge-project-tab.forge-drop-after {
+  box-shadow: inset -2px 0 0 var(--forge-accent);
+}
+
+/* Branch button (title-bar-branch.ts, provided by packages/git): ⎇ main ↑1 ↓2 ▾ */
+
+.forge-title-branch {
+  flex: none;
+  max-width: calc(var(--forge-space) * 60);
+  padding: 0 calc(var(--forge-space) * 2);
+  gap: var(--forge-space);
+  color: var(--forge-text);
+  white-space: nowrap;
+}
+
+.forge-title-branch .forge-icon-branch {
+  color: var(--forge-icon);
+}
+
+.forge-title-branch-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.forge-title-branch-sync {
+  flex: none;
+  color: var(--forge-text-muted);
+  font-size: var(--forge-font-size-small);
+}
+
+.forge-title-branch .forge-icon-chevron-down {
+  --forge-icon-size: calc(var(--forge-space) * 3);
+}
+
+.forge-title-branch.forge-title-branch-open {
+  background: var(--forge-bg-active);
+}
+
+/* Run group */
+
+.forge-run-group {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--forge-space) * 1.5);
+}
+
+.forge-run-config {
+  padding: 0 calc(var(--forge-space) * 2);
+  color: var(--forge-text);
+}
+
+.forge-run-config {
+  gap: var(--forge-space);
+}
+
+.forge-run-config-state {
+  font-size: var(--forge-font-size-small);
+}
+
+.forge-run-config[data-state='running'] .forge-run-config-state {
+  color: var(--forge-success);
+}
+
+.forge-run-config[data-state='error'] .forge-run-config-state {
+  color: var(--forge-error);
+}
+
+.forge-run:not(:disabled) {
+  color: var(--forge-success);
+}
+
+.forge-stop:not(:disabled) {
+  color: var(--forge-error);
+}
+
+.forge-run-config.forge-run-config-open {
+  background: var(--forge-bg-active);
+}
+
+/* Run configuration dropdown (run-configuration-menu.ts), under [config ▾] */
+
+.forge-run-menu {
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  max-width: min(480px, calc(100vw - var(--forge-space) * 4));
+  max-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  padding: var(--forge-space) 0;
+  background: var(--forge-bg-popup);
+  color: var(--forge-text);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius-popup);
+  box-shadow: 0 calc(var(--forge-space) * 2) calc(var(--forge-space) * 8) var(--forge-shadow);
+  font-family: var(--forge-font-ui);
+  font-size: var(--forge-font-size);
+  user-select: none;
+}
+
+/* Beats Theia's `:focus:not(iframe)` ring: the active row shows where the keyboard is. */
+.forge-run-menu:focus,
+.forge-run-menu:focus-visible {
+  outline: none;
+}
+
+.forge-run-menu-filter {
+  flex: none;
+  margin: 0 var(--forge-space) var(--forge-space);
+  padding: 0 calc(var(--forge-space) * 2);
+  height: var(--forge-row-height);
+  line-height: var(--forge-row-height);
+  border-radius: var(--forge-radius);
+  background: var(--forge-bg-input);
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.forge-run-menu-filter[hidden] {
+  display: none;
+}
+
+.forge-run-menu-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.forge-run-menu-group {
+  padding: var(--forge-space) calc(var(--forge-space) * 3) 2px;
+  color: var(--forge-text-muted);
+  font-size: var(--forge-font-size-small);
+}
+
+.forge-run-menu-group:not(:first-child) {
+  margin-top: var(--forge-space);
+  border-top: 1px solid var(--forge-border);
+  padding-top: calc(var(--forge-space) * 2);
+}
+
+.forge-run-menu-item {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--forge-space) * 1.5);
+  height: var(--forge-row-height);
+  margin: 0 var(--forge-space);
+  padding: 0 var(--forge-space);
+  border-radius: var(--forge-radius);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.forge-run-menu-item-active {
+  background: var(--forge-bg-row-hover);
+}
+
+.forge-run-menu-check {
+  flex: none;
+  width: var(--forge-icon-size);
+  font-size: var(--forge-icon-size);
+  color: var(--forge-text-muted);
+}
+
+.forge-run-menu-icon {
+  flex: none;
+  width: var(--forge-icon-size);
+  text-align: center;
+}
+
+.forge-run-menu-item .forge-icon-run {
+  color: var(--forge-success);
+}
+
+.forge-run-menu-run.forge-run-menu-icon {
+  width: calc(var(--forge-row-height) - 4px);
+  margin: 0 -2px;
+}
+
+.forge-run-menu-failed {
+  flex: none;
+  color: var(--forge-error);
+}
+
+.forge-run-menu-state {
+  font-size: var(--forge-font-size-small);
+  line-height: var(--forge-icon-size);
+}
+
+.forge-run-menu-item[data-state='running'] .forge-run-menu-state {
+  color: var(--forge-success);
+}
+
+.forge-run-menu-item[data-state='error'] .forge-run-menu-state {
+  color: var(--forge-error);
+}
+
+.forge-run-menu-label {
+  flex: none;
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.forge-run-menu-item-selected .forge-run-menu-label {
+  font-weight: 600;
+}
+
+.forge-run-menu-detail {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--forge-text-muted);
+  font-size: var(--forge-font-size-small);
+}
+
+.forge-run-menu-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.forge-run-menu-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--forge-row-height) - 4px);
+  height: calc(var(--forge-row-height) - 4px);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--forge-radius);
+  background: transparent;
+  color: var(--forge-icon);
+  cursor: pointer;
+  transition: background-color var(--forge-anim-hover), color var(--forge-anim-hover);
+}
+
+.forge-run-menu-action:hover {
+  background: var(--forge-bg-hover);
+  color: var(--forge-text);
+}
+
+.forge-run-menu-action .codicon {
+  font-size: calc(var(--forge-icon-size) - 2px);
+}
+
+.forge-run-menu-restart {
+  color: var(--forge-success);
+}
+
+.forge-run-menu-stop {
+  color: var(--forge-error);
+}
+
+/* The pin shows on the active row only, unless pinned. */
+.forge-run-menu-pin:not(.forge-run-menu-pinned) {
+  visibility: hidden;
+}
+
+.forge-run-menu-item-active .forge-run-menu-pin {
+  visibility: visible;
+}
+
+.forge-run-menu-empty {
+  padding: 0 calc(var(--forge-space) * 3);
+  height: var(--forge-row-height);
+  line-height: var(--forge-row-height);
+  color: var(--forge-text-muted);
+}
+
+/* Windows / Linux window buttons */
+
+.forge-window-buttons {
+  display: flex;
+  align-items: center;
+  margin-left: calc(var(--forge-space) * 2);
+  gap: var(--forge-space);
+}
+
+.forge-window-close:hover:not(:disabled) {
+  background: var(--forge-error);
+  color: var(--forge-accent-foreground);
+}
+
+/* ------------------------------------------------------------------ stripes */
+
+#forge-stripe-host-left,
+#forge-stripe-host-right {
+  min-width: var(--forge-stripe-width);
+  max-width: var(--forge-stripe-width);
+}
+
+.forge-stripe {
+  height: 100%;
+  background: var(--forge-bg-panel);
+  color: var(--forge-icon);
+}
+
+.forge-stripe-left {
+  border-right: 1px solid var(--forge-border);
+}
+
+.forge-stripe-right {
+  border-left: 1px solid var(--forge-border);
+}
+
+.forge-stripe-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: calc(var(--forge-space) * 1.5) 0;
+  box-sizing: border-box;
+}
+
+.forge-stripe-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--forge-space);
+  border-radius: var(--forge-radius);
+  margin: 0 calc(var(--forge-space) / 2);
+  transition: background-color var(--forge-anim-hover);
+}
+
+/* The top group takes the free space, so a drop anywhere above the bottom group lands in it. */
+.forge-stripe-group-top {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+}
+
+.forge-stripe-group-bottom {
+  flex: none;
+  min-height: calc(var(--forge-space) * 2);
+}
+
+.forge-stripe-dragging .forge-stripe-group {
+  outline: 1px dashed var(--forge-border);
+  outline-offset: -1px;
+}
+
+.forge-stripe-dragging .forge-stripe-group-bottom {
+  min-height: calc(var(--forge-space) * 8);
+}
+
+.forge-stripe-group.forge-stripe-drop-target {
+  background: var(--forge-accent-muted);
+  outline-color: var(--forge-accent);
+}
+
+.forge-stripe-button {
+  width: calc(var(--forge-space) * 7.5);
+  height: calc(var(--forge-space) * 7.5);
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--forge-radius);
+  background: none;
+  color: var(--forge-icon);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color var(--forge-anim-hover);
+}
+
+.forge-stripe-button:hover {
+  background: var(--forge-bg-hover);
+}
+
+.forge-stripe-button.forge-active {
+  background: var(--forge-bg-active);
+  color: var(--forge-text-selected);
+}
+
+.forge-stripe-button.forge-dragged {
+  opacity: 0.4;
+}
+
+.forge-stripe-icon {
+  width: var(--forge-icon-size);
+  height: var(--forge-icon-size);
+  font-size: var(--forge-icon-size);
+  line-height: var(--forge-icon-size);
+  pointer-events: none;
+}
+
+/* Plugin view containers carry their icon as a mask (see @theia/plugin-ext). */
+.forge-stripe-icon.theia-plugin-view-container {
+  background-color: currentColor;
+  -webkit-mask-size: var(--forge-icon-size);
+  mask-size: var(--forge-icon-size);
+}
+
+/* ------------------------------------------------------------------ tool window headers */
+
+/* Left and right panels: Theia's side panel toolbar is the header (title + actions). */
+.forge-side-panel .theia-sidepanel-toolbar {
+  min-height: calc(var(--forge-row-height) + var(--forge-space) * 3);
+  background: var(--forge-bg-panel);
+}
+
+.forge-side-panel .theia-sidepanel-toolbar .theia-sidepanel-title {
+  text-transform: none;
+  font-size: var(--forge-font-size);
+  font-weight: 600;
+  color: var(--forge-text);
+  margin-left: calc(var(--forge-space) * 3);
+}
+
+/* Bottom panel: the tab bar becomes "Title: [tabs of this tool window] … actions". */
+.lm-TabBar.theia-app-bottom.forge-tool-window-header {
+  min-height: calc(var(--forge-row-height) + var(--forge-space) * 3);
+  max-height: calc(var(--forge-row-height) + var(--forge-space) * 3);
+  background: var(--forge-bg-panel);
+  border-bottom: 1px solid var(--forge-border);
+  align-items: center;
+}
+
+.lm-TabBar.theia-app-bottom.forge-tool-window-header::before {
+  content: attr(data-forge-tool-window);
+  order: -1;
+  flex: none;
+  align-self: center;
+  padding: 0 calc(var(--forge-space) * 2) 0 calc(var(--forge-space) * 2.5);
+  font-family: var(--forge-font-ui);
+  font-size: var(--forge-font-size);
+  font-weight: 600;
+  color: var(--forge-text);
+  white-space: nowrap;
+}
+
+.lm-TabBar.theia-app-bottom .lm-TabBar-tab.forge-foreign-tool-window-tab,
+.lm-TabBar.theia-app-bottom.forge-tool-window-single .lm-TabBar-tab {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ status bar */
+
+/* Status row: [terminal strip host][status bar]. The host is empty (zero width) until a package fills it. */
+#forge-status-row {
+  min-height: var(--forge-statusbar-height);
+  max-height: var(--forge-statusbar-height);
+  background: var(--forge-bg-panel);
+}
+
+#forge-status-strip-host {
+  min-height: var(--forge-statusbar-height);
+  max-height: var(--forge-statusbar-height);
+  background: var(--forge-bg-panel);
+  border-top: 1px solid var(--forge-border);
+  overflow: hidden;
+}
+
+#forge-status-strip-host:empty {
+  border-top: none;
+}
+
+#theia-statusBar {
+  --theia-statusBar-height: var(--forge-statusbar-height);
+  min-height: var(--forge-statusbar-height);
+  max-height: var(--forge-statusbar-height);
+  background: var(--forge-bg-panel);
+  border-top: 1px solid var(--forge-border);
+  color: var(--forge-text-muted);
+  font-size: var(--forge-font-size-small);
+}
+
+#theia-statusBar .area .element.forge-breadcrumbs {
+  color: var(--forge-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

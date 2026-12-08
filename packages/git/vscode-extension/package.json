@@ -1,0 +1,51 @@
+{
+  "private": true,
+  "name": "git",
+  "displayName": "Git (Forge facade)",
+  "description": "The vscode.git API v1 for plugins such as GitLens, served by Forge's own Git integration (packages/git) instead of VS Code's built-in Git extension.",
+  "publisher": "vscode",
+  "version": "1.0.0",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./dist/extension.cjs",
+  "activationEvents": [
+    "onFileSystem:git",
+    "onCommand:forge.gitFacade.showRepositories"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": false,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "forge.gitFacade.showRepositories",
+        "title": "Show Repositories",
+        "category": "Git Facade"
+      }
+    ],
+    "configuration": {
+      "title": "Git",
+      "properties": {
+        "git.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Serve the vscode.git API to plugins (Forge's own Git integration is not affected)."
+        },
+        "git.path": {
+          "type": [
+            "string",
+            "array",
+            "null"
+          ],
+          "default": null,
+          "description": "Path of the git executable reported to plugins (default: the first git on PATH)."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+/* Local History view (stage 6): revisions on the left, diff on the right. Theme tokens only. */
+
+.forge-local-history-view {
+    display: flex;
+    flex-direction: column;
+    background: var(--forge-bg);
+    color: var(--forge-text);
+    font-family: var(--forge-font-ui);
+    font-size: var(--forge-font-size);
+    outline: none;
+}
+
+.forge-local-history-toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--forge-space);
+    flex: none;
+    padding: calc(var(--forge-space) / 2) var(--forge-space);
+    border-bottom: 1px solid var(--forge-border);
+    background: var(--forge-bg-panel);
+}
+
+.forge-local-history-path {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--forge-text-muted);
+}
+
+.forge-local-history-toolbar .theia-button {
+    margin: 0;
+}
+
+.forge-local-history-body {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.forge-local-history-left {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 30%;
+    min-width: 0;
+    max-width: 50%;
+    border-right: 1px solid var(--forge-border);
+    background: var(--forge-bg-panel);
+}
+
+.forge-local-history-list {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    outline: none;
+}
+
+.forge-local-history-row {
+    display: flex;
+    align-items: center;
+    gap: var(--forge-space);
+    box-sizing: border-box;
+    padding: 0 var(--forge-space);
+    white-space: nowrap;
+    cursor: default;
+    user-select: none;
+}
+
+.forge-local-history-row:hover {
+    background: var(--forge-bg-row-hover);
+}
+
+.forge-local-history-row.selected {
+    background: var(--forge-bg-selected-inactive);
+}
+
+.forge-local-history-list:focus .forge-local-history-row.selected {
+    background: var(--forge-bg-selected);
+    color: var(--forge-text-selected);
+}
+
+.forge-local-history-time {
+    flex: none;
+}
+
+.forge-local-history-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 calc(var(--forge-space) / 2);
+    border-radius: var(--forge-radius);
+    font-size: var(--forge-font-size-small);
+    color: var(--forge-text-muted);
+}
+
+.forge-local-history-label-before-operation {
+    background: color-mix(in srgb, var(--forge-warning) 18%, transparent);
+    color: var(--forge-text);
+}
+
+.forge-local-history-label-label {
+    background: color-mix(in srgb, var(--forge-accent) 22%, transparent);
+    color: var(--forge-text);
+}
+
+.forge-local-history-empty {
+    padding: var(--forge-space);
+    color: var(--forge-text-muted);
+}
+
+.forge-local-history-right {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.forge-local-history-diff-header {
+    flex: none;
+    padding: calc(var(--forge-space) / 2) var(--forge-space);
+    border-bottom: 1px solid var(--forge-border);
+    color: var(--forge-text-muted);
+    font-size: var(--forge-font-size-small);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.forge-local-history-diff {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.forge-local-history-diff-editor {
+    position: absolute;
+    inset: 0;
+}
+
+.forge-local-history-placeholder {
+    flex: 1;
+    padding: var(--forge-space);
+    color: var(--forge-text-muted);
+}

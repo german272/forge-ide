@@ -1,0 +1,28 @@
+{
+  "private": true,
+  "name": "@forge/updater",
+  "version": "0.0.0",
+  "description": "Auto-update from GitHub Releases: check, download zip, sha512, bundle swap on restart (stage 7)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "src"
+  ],
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/updater-frontend-module",
+      "electronMain": "lib/electron-main/updater-electron-main-module"
+    }
+  ],
+  "dependencies": {
+    "@forge/core": "0.0.0",
+    "@theia/core": "1.77.1"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./lib/*": "./lib/*.js"
+  }
+}

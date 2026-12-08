@@ -1,0 +1,231 @@
+/*
+ * Git Reset and Interactive Rebase dialogs (packages/git, stage 6 «rewrite»).
+ * Colours and sizes only through the @forge/theme tokens.
+ */
+
+/* ------------------------------------------------------------------ reset */
+
+.forge-reset-modes {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--forge-space) * 2);
+}
+
+.forge-reset-mode {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--forge-space) * 2);
+  cursor: pointer;
+}
+
+.forge-reset-mode input {
+  margin-top: calc(var(--forge-space) / 2);
+}
+
+.forge-reset-mode-text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--forge-space) / 2);
+}
+
+.forge-reset-mode-label {
+  font-weight: 600;
+}
+
+.forge-reset-mode-description {
+  color: var(--forge-text-muted);
+}
+
+.forge-reset-mode[data-mode='hard'] .forge-reset-mode-description {
+  color: var(--forge-warning);
+}
+
+/* ------------------------------------------------------------------ interactive rebase */
+
+.forge-rebase-dialog .dialogContent {
+  width: calc(var(--forge-space) * 220);
+  max-width: calc(100vw - var(--forge-space) * 16);
+  font-family: var(--forge-font-ui);
+  font-size: var(--forge-font-size);
+}
+
+.forge-rebase-blocked {
+  margin-bottom: calc(var(--forge-space) * 2);
+  padding: var(--forge-space) calc(var(--forge-space) * 2);
+  border-radius: var(--forge-radius);
+  background: color-mix(in srgb, var(--forge-error) 15%, transparent);
+  color: var(--forge-text);
+}
+
+.forge-rebase-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--forge-space);
+  margin-bottom: var(--forge-space);
+}
+
+.forge-rebase-tool {
+  height: calc(var(--forge-row-height) + var(--forge-space));
+  padding: 0 calc(var(--forge-space) * 2);
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius);
+  background: var(--forge-bg-input);
+  color: var(--forge-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.forge-rebase-tool:hover:not(:disabled) {
+  background: var(--forge-bg-hover);
+}
+
+.forge-rebase-tool.active {
+  border-color: var(--forge-accent);
+  background: var(--forge-accent-muted);
+}
+
+.forge-rebase-tool:disabled {
+  color: var(--forge-text-muted);
+  cursor: default;
+}
+
+.forge-rebase-tool-separator {
+  width: 1px;
+  align-self: stretch;
+  margin: 0 var(--forge-space);
+  background: var(--forge-border);
+}
+
+.forge-rebase-table {
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius);
+  background: var(--forge-bg-panel);
+  overflow: hidden;
+}
+
+.forge-rebase-columns,
+.forge-rebase-row {
+  display: grid;
+  grid-template-columns: calc(var(--forge-space) * 5) calc(var(--forge-space) * 22) calc(var(--forge-space) * 18) minmax(0, 1fr) calc(var(--forge-space) * 32) calc(var(--forge-space) * 32);
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.forge-rebase-columns {
+  height: var(--forge-row-height);
+  border-bottom: 1px solid var(--forge-border);
+  color: var(--forge-text-muted);
+  font-size: var(--forge-font-size-small);
+}
+
+.forge-rebase-cell {
+  min-width: 0;
+  padding: 0 var(--forge-space);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.forge-rebase-list:focus,
+.forge-rebase-list:focus-visible {
+  outline: none;
+}
+
+.forge-rebase-row {
+  cursor: default;
+}
+
+.forge-rebase-row:hover {
+  background: var(--forge-bg-row-hover);
+}
+
+.forge-rebase-row.selected {
+  background: var(--forge-bg-selected-inactive);
+}
+
+.forge-rebase-list:focus .forge-rebase-row.selected {
+  background: var(--forge-bg-selected);
+  color: var(--forge-text-selected);
+}
+
+.forge-rebase-grip {
+  color: var(--forge-icon);
+  cursor: grab;
+}
+
+.forge-rebase-row-action {
+  height: calc(var(--forge-row-height) - var(--forge-space));
+  margin: 0 var(--forge-space);
+  padding: 0 var(--forge-space);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius);
+  background: var(--forge-bg-input);
+  color: var(--forge-text);
+  font: inherit;
+}
+
+.forge-rebase-hash {
+  font-family: var(--forge-font-code);
+  color: var(--forge-text-muted);
+}
+
+.forge-rebase-author,
+.forge-rebase-date {
+  color: var(--forge-text-muted);
+}
+
+/* Squash / fixup rows meld into the row above. */
+.forge-rebase-row.meld .forge-rebase-subject {
+  padding-left: calc(var(--forge-space) * 5);
+}
+
+.forge-rebase-row[data-action='drop'] .forge-rebase-subject,
+.forge-rebase-row[data-action='drop'] .forge-rebase-hash {
+  text-decoration: line-through;
+  color: var(--forge-text-muted);
+}
+
+.forge-rebase-row[data-action='edit'] .forge-rebase-row-action,
+.forge-rebase-row[data-action='reword'] .forge-rebase-row-action {
+  border-color: var(--forge-accent);
+}
+
+.forge-rebase-drop-indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--forge-accent);
+  pointer-events: none;
+  display: none;
+  z-index: 1;
+}
+
+.forge-rebase-drop-indicator.visible {
+  display: block;
+}
+
+.forge-rebase-hint {
+  margin: var(--forge-space) 0 calc(var(--forge-space) * 2);
+  color: var(--forge-text-muted);
+  font-size: var(--forge-font-size-small);
+}
+
+.forge-rebase-message-label {
+  margin-bottom: var(--forge-space);
+}
+
+.forge-rebase-message {
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+  font-family: var(--forge-font-code);
+  font-size: var(--forge-font-size);
+}
+
+.forge-rebase-message[readonly] {
+  color: var(--forge-text-muted);
+}

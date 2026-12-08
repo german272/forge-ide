@@ -1,0 +1,38 @@
+{
+  "private": true,
+  "name": "@forge/plugins",
+  "version": "0.0.0",
+  "description": "Plugins window (Open VSX Marketplace / Installed), per-project enablement, Plugin Profiler (stage 7)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "lib/browser/window/plugins-window-frontend-module.js",
+  "files": [
+    "lib",
+    "src"
+  ],
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/window/plugins-window-frontend-module",
+      "backend": "lib/node/window/plugins-window-backend-module"
+    },
+    {
+      "frontend": "lib/browser/runtime/plugins-runtime-frontend-module",
+      "backend": "lib/node/runtime/plugins-runtime-backend-module"
+    }
+  ],
+  "dependencies": {
+    "@forge/core": "0.0.0",
+    "@forge/layout": "0.0.0",
+    "@theia/core": "1.77.1",
+    "@theia/filesystem": "1.77.1",
+    "@theia/plugin-ext": "1.77.1",
+    "@theia/plugin-ext-vscode": "1.77.1",
+    "@theia/vsx-registry": "1.77.1",
+    "@theia/workspace": "1.77.1"
+  },
+  "exports": {
+    ".": "./lib/browser/window/plugins-window-frontend-module.js",
+    "./package.json": "./package.json",
+    "./lib/*": "./lib/*.js"
+  }
+}

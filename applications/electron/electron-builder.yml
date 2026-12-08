@@ -1,0 +1,88 @@
+# Forge IDE — macOS packaging (stage 7, docs/stage7-design.md «Инсталляторы»).
+# Run through `yarn package:mac` (scripts/package-mac.mjs), never directly: the script checks the production
+# build, prepares per-arch native modules, picks the signing identity and always passes `--publish never`.
+# Output: <repo>/dist (Forge-IDE-<version>-mac-<arch>.{dmg,zip}, latest-mac.yml, mac-<arch>/Forge IDE.app).
+
+appId: dev.forge.ide
+productName: Forge IDE
+copyright: Copyright © 2026 Forge IDE
+
+directories:
+  output: ../../dist
+  buildResources: build-resources
+
+# The production build is self-contained: esbuild bundles all JavaScript into lib/ and @theia/bundle-plugin
+# copies the native parts next to it (lib/backend/native: ripgrep, @parcel/watcher, keytar, drivelist,
+# native-keymap; lib/prebuilds/darwin-<arch>: node-pty; lib/backend/macos-trash), so the app ships without
+# node_modules. before-build.cjs returns false = "node_modules are handled externally": electron-builder
+# neither rebuilds nor collects them.
+npmRebuild: true
+nodeGypRebuild: false
+beforeBuild: ./build-resources/before-build.cjs
+afterPack: ./build-resources/after-pack.cjs
+
+# No asar: Theia runs executables (ripgrep, node-pty's spawn-helper, macos-trash) and passes shell-integration
+# scripts to shells by their path under lib/; those must be real files (Theia's own IDE builds with asar: false).
+asar: false
+
+files:
+  - package.json
+  - lib/**/*
+  # Source maps (left by development builds) and precompressed copies are not used at runtime.
+  - "!lib/**/*.map"
+  - "!lib/**/*.gz"
+  - "!**/node_modules/**"
+
+extraResources:
+  # Built-in VS Code extensions (theiaPlugins + the vscode.git facade). @forge/installer points
+  # THEIA_DEFAULT_PLUGINS at Contents/Resources/plugins in the packaged app.
+  - from: ../../plugins
+    to: plugins
+    filter:
+      - "**/*"
+      - "!**/*.map"
+  # `forge <path>` command line launcher (Contents/Resources/bin/forge).
+  - from: build-resources/bin
+    to: bin
+
+electronLanguages:
+  - en
+  - ru
+
+mac:
+  category: public.app-category.developer-tools
+  icon: build-resources/icon.icns
+  darkModeSupport: true
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+    - target: zip
+      arch: [arm64, x64]
+  artifactName: Forge-IDE-${version}-mac-${arch}.${ext}
+  # Ad-hoc signature by default. scripts/package-mac.mjs replaces it with the Developer ID identity when
+  # CSC_NAME (or CSC_LINK) is set and then electron-builder notarizes with APPLE_API_KEY / APPLE_API_KEY_ID /
+  # APPLE_API_ISSUER or APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD / APPLE_TEAM_ID or APPLE_KEYCHAIN_PROFILE.
+  # Ad-hoc builds are never notarized (the script passes mac.notarize=false).
+  identity: "-"
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build-resources/entitlements.mac.plist
+  entitlementsInherit: build-resources/entitlements.mac.plist
+  extendInfo:
+    NSRequiresAquaSystemAppearance: false
+
+dmg:
+  # latest-mac.yml lists only the zips: the updater downloads the zip, the dmg is for first installs.
+  writeUpdateInfo: false
+  artifactName: Forge-IDE-${version}-mac-${arch}.${ext}
+
+# GitHub Releases. owner/repo come from applications/electron/package.json → forge.updates.github ("owner/name"),
+# filled in by scripts/package-mac.mjs. While it is empty the placeholder below is used: latest-mac.yml does not
+# contain the repository, so the artifacts are the same, only Contents/Resources/app-update.yml names the
+# placeholder (Forge's own updater does not read that file). Publishing happens only in
+# .github/workflows/release.yml; local packaging always runs with --publish never.
+publish:
+  provider: github
+  owner: forge-ide
+  repo: forge-ide
+  releaseType: release

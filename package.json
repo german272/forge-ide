@@ -1,0 +1,42 @@
+{
+  "private": true,
+  "name": "forge-ide",
+  "version": "0.0.0",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22",
+    "yarn": ">=1.22 <2"
+  },
+  "workspaces": [
+    "applications/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "postinstall": "yarn --cwd applications/electron download:plugins",
+    "compile": "tsc -b packages/core packages/perf packages/theme packages/layout packages/keymap packages/tree packages/search packages/terminal packages/projects packages/git packages/local-history packages/plugins packages/updater packages/first-run packages/startup packages/installer",
+    "build": "yarn compile && yarn build:facade && yarn --cwd applications/electron build",
+    "build:dev": "yarn compile && yarn build:facade --dev && yarn --cwd applications/electron build:dev",
+    "build:facade": "node packages/git/vscode-extension/build.mjs",
+    "start": "yarn --cwd applications/electron start",
+    "test": "yarn compile && mocha \"packages/*/lib/**/*.spec.js\"",
+    "e2e": "playwright test -c e2e/playwright.config.ts",
+    "e2e:packaged": "FORGE_E2E_SUITE=packaged playwright test -c e2e/playwright.config.ts e2e/packaged",
+    "smoke:plugins": "FORGE_E2E_SUITE=smoke playwright test -c e2e/playwright.config.ts e2e/smoke",
+    "package:mac": "node scripts/package-mac.mjs",
+    "ci": "sh scripts/ci.sh",
+    "perf": "node packages/perf/lib/bench/run.js",
+    "perf:quick": "node packages/perf/lib/bench/run.js --quick",
+    "perf:compare": "node packages/perf/lib/bench/compare.js",
+    "clean": "tsc -b --clean packages/core packages/perf"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/mocha": "10.0.10",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "mocha": "12.0.3",
+    "typescript": "5.9.3"
+  }
+}

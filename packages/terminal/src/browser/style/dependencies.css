@@ -1,0 +1,33 @@
+/* Dependencies indicator in the status bar (run/dependency-status.ts). */
+
+#theia-statusBar .area .element.forge-deps-missing,
+#theia-statusBar .area .element.forge-deps-missing .codicon {
+    color: var(--forge-error);
+}
+
+#theia-statusBar .area .element.forge-deps-missing {
+    font-weight: 500;
+}
+
+#theia-statusBar .area .element.forge-deps-action {
+    color: var(--forge-error);
+    height: calc(var(--forge-statusbar-height) - var(--forge-space) * 1.5);
+    padding: 0 calc(var(--forge-space) * 1.5);
+    margin-left: calc(var(--forge-space) * -0.5);
+    border: 1px solid color-mix(in srgb, var(--forge-error) 55%, transparent);
+    border-radius: var(--forge-radius);
+    background: color-mix(in srgb, var(--forge-error) 12%, transparent);
+    font-size: var(--forge-font-size-small);
+    font-weight: 500;
+    transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+#theia-statusBar .area .element.forge-deps-action:hover {
+    background: color-mix(in srgb, var(--forge-error) 24%, transparent);
+    border-color: var(--forge-error);
+}
+
+#theia-statusBar .area .element.forge-deps-installing,
+#theia-statusBar .area .element.forge-deps-installing .codicon {
+    color: var(--forge-text-muted);
+}

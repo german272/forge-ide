@@ -1,0 +1,29 @@
+{
+  "private": true,
+  "name": "@forge/layout",
+  "version": "0.0.0",
+  "description": "WebStorm-style shell: title bar with project tabs, tool window stripes, status bar",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "lib/browser/layout-frontend-module.js",
+  "files": [
+    "lib",
+    "src"
+  ],
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/layout-frontend-module",
+      "electronMain": "lib/electron-main/layout-electron-main-module"
+    }
+  ],
+  "dependencies": {
+    "@forge/core": "0.0.0",
+    "@theia/core": "1.77.1",
+    "@theia/workspace": "1.77.1"
+  },
+  "exports": {
+    ".": "./lib/browser/layout-frontend-module.js",
+    "./package.json": "./package.json",
+    "./lib/*": "./lib/*.js"
+  }
+}

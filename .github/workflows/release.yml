@@ -1,0 +1,122 @@
+# Release of Forge IDE (stage 7): a tag `v<version>` builds the macOS packages (arm64 + x64: .dmg, .zip,
+# latest-mac.yml for the updater) with scripts/package-mac.mjs and publishes them to a GitHub Release with
+# electron-builder. Not active until the repository exists on GitHub (docs/stage7-design.md).
+#
+# Signing: ad-hoc unless the Developer ID secrets below are set (then electron-builder signs and notarizes).
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write # create the release and upload its assets
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-14 # arm64; x64 is cross-packaged by package-mac.mjs
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+
+      - name: Yarn 1 (preinstalled on the macOS images)
+        run: yarn --version | grep -q '^1\.' || npm install -g yarn@1.22.22
+
+      - name: Version from the tag
+        id: version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$'; then
+            echo "Tag $GITHUB_REF_NAME is not v<semver>" >&2
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          REPO=$(node -p "require('./applications/electron/package.json').forge?.updates?.github ?? ''")
+          if [ -z "$REPO" ]; then
+            echo "::warning::applications/electron/package.json forge.updates.github is empty: this build will not look for updates"
+          elif [ "$REPO" != "$GITHUB_REPOSITORY" ]; then
+            echo "::warning::forge.updates.github is $REPO, but the release is published to $GITHUB_REPOSITORY"
+          fi
+
+      - name: Electron and electron-builder caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/Library/Caches/electron
+            ~/Library/Caches/electron-builder
+            ~/.electron-gyp
+          key: electron-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('yarn.lock') }}
+          restore-keys: electron-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Install (also downloads the built-in VS Code plugins into plugins/)
+        run: yarn install --frozen-lockfile --network-timeout 600000
+
+      - name: Build
+        run: yarn build
+
+      # Developer ID signing and notarization, only when the secrets exist (else ad-hoc):
+      #   MAC_CERTIFICATE_P12_BASE64 + MAC_CERTIFICATE_PASSWORD  → CSC_LINK / CSC_KEY_PASSWORD
+      #   APPLE_API_KEY_P8 (key content) + APPLE_API_KEY_ID + APPLE_API_ISSUER → notarization (App Store Connect API)
+      - name: Signing credentials
+        env:
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: |
+          if [ -n "$APPLE_API_KEY_P8" ]; then
+            printf '%s' "$APPLE_API_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
+            echo "APPLE_API_KEY=$RUNNER_TEMP/AuthKey.p8" >> "$GITHUB_ENV"
+          fi
+
+      - name: Package (.dmg + .zip for arm64 and x64, latest-mac.yml)
+        env:
+          CSC_LINK: ${{ secrets.MAC_CERTIFICATE_P12_BASE64 }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERTIFICATE_PASSWORD }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: yarn package:mac --arch all --version "${{ steps.version.outputs.version }}"
+
+      - name: Publish to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          ls -la dist
+          # Publish target: this repository (the electron-builder.yml one is a placeholder until it exists).
+          cat > "$RUNNER_TEMP/publish.yml" <<EOF
+          publish:
+            provider: github
+            owner: ${GITHUB_REPOSITORY%/*}
+            repo: ${GITHUB_REPOSITORY#*/}
+            releaseType: release
+          EOF
+          set -- dist/Forge-IDE-"$VERSION"-mac-*.zip dist/Forge-IDE-"$VERSION"-mac-*.dmg dist/latest-mac.yml
+          for blockmap in dist/Forge-IDE-"$VERSION"-mac-*.blockmap; do
+            [ -e "$blockmap" ] && set -- "$@" "$blockmap"
+          done
+          for file in "$@"; do
+            [ -e "$file" ] || { echo "Missing artifact $file" >&2; exit 1; }
+          done
+          cd applications/electron
+          files=""
+          for file in "$@"; do files="$files ../../$file"; done
+          # shellcheck disable=SC2086
+          npx electron-builder publish --config "$RUNNER_TEMP/publish.yml" --version "$VERSION" --policy always --files $files
+
+      - name: Upload the packages as a workflow artifact too
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: forge-ide-${{ steps.version.outputs.version }}-mac
+          path: |
+            dist/*.dmg
+            dist/*.zip
+            dist/latest-mac.yml
+          if-no-files-found: ignore

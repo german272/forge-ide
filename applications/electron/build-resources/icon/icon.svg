@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Forge IDE app icon. Forge Dark palette: bg #141518, panel #1C1D20, border #2C2E33, accent #3574F0 / #4682FA.
+       macOS icon grid: the tile is 824 × 824 at (100, 100), corner radius 185. Rendered by make-icon.cjs. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1C1D20"/>
+      <stop offset="1" stop-color="#141518"/>
+    </linearGradient>
+    <linearGradient id="glyph" gradientUnits="userSpaceOnUse" x1="0" y1="262" x2="0" y2="762">
+      <stop offset="0" stop-color="#4682FA"/>
+      <stop offset="1" stop-color="#3574F0"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" ry="185" fill="url(#tile)" filter="url(#shadow)"/>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="183.5" ry="183.5" fill="none" stroke="#2C2E33" stroke-width="3"/>
+  <!-- "F" -->
+  <g fill="url(#glyph)">
+    <rect x="318" y="262" width="104" height="500" rx="22"/>
+    <rect x="318" y="262" width="388" height="104" rx="22"/>
+    <rect x="318" y="462" width="300" height="96" rx="22"/>
+  </g>
+  <!-- prompt cursor -->
+  <rect x="566" y="682" width="148" height="80" rx="20" fill="#3574F0" fill-opacity="0.55"/>
+</svg>

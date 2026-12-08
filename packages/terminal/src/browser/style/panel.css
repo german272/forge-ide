@@ -1,0 +1,345 @@
+/*
+ * Terminal panel (spec "Панель терминала"): header with tabs and actions above the
+ * split panes of the active tab. Colours and sizes come from the --forge-* tokens of packages/theme;
+ * the only animation uses transform / opacity.
+ */
+
+.forge-terminal-panel {
+  background: var(--forge-bg);
+  color: var(--forge-text);
+  font-family: var(--forge-font-ui);
+  font-size: var(--forge-font-size);
+  outline: none;
+  /* Restarts every time the panel becomes displayed again (an ancestor leaves display: none). */
+  animation: forge-terminal-panel-enter var(--forge-anim-panel) ease-out;
+}
+
+@keyframes forge-terminal-panel-enter {
+  from {
+    transform: translateY(calc(var(--forge-space) * 2));
+    opacity: 0.85;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forge-terminal-panel {
+    animation: none;
+  }
+}
+
+/* The bottom area's own tab bar is hidden while the panel is its current tab (see TerminalPanelWidget). */
+
+/* ---------------------------------------------------------------- header */
+
+.forge-terminal-panel-header {
+  display: flex;
+  align-items: center;
+  gap: var(--forge-space);
+  min-height: calc(var(--forge-row-height) + var(--forge-space) * 3);
+  max-height: calc(var(--forge-row-height) + var(--forge-space) * 3);
+  padding: 0 var(--forge-space) 0 calc(var(--forge-space) * 2.5);
+  box-sizing: border-box;
+  background: var(--forge-bg-panel);
+  border-bottom: 1px solid var(--forge-border);
+  white-space: nowrap;
+  user-select: none;
+  overflow: hidden;
+}
+
+.forge-terminal-panel-title {
+  flex: none;
+  font-weight: 600;
+  margin-right: var(--forge-space);
+}
+
+.forge-terminal-panel-tabs {
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.forge-terminal-panel-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.forge-terminal-panel-tab {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--forge-space);
+  height: var(--forge-row-height);
+  padding: 0 calc(var(--forge-space) * 1.5);
+  border-radius: var(--forge-radius);
+  color: var(--forge-text-muted);
+  cursor: pointer;
+  transition: background-color var(--forge-anim-hover), color var(--forge-anim-hover);
+}
+
+.forge-terminal-panel-tab:hover {
+  background: var(--forge-bg-hover);
+  color: var(--forge-text);
+}
+
+.forge-terminal-panel-tab.forge-terminal-panel-tab-active {
+  background: var(--forge-bg-active);
+  color: var(--forge-text-selected);
+}
+
+.forge-terminal-panel-tab-label {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.forge-terminal-panel-tab-close {
+  width: var(--forge-font-size);
+  height: var(--forge-font-size);
+  opacity: 0;
+  color: var(--forge-icon);
+  transition: opacity var(--forge-anim-hover);
+}
+
+.forge-terminal-panel-tab:hover .forge-terminal-panel-tab-close,
+.forge-terminal-panel-tab-active .forge-terminal-panel-tab-close {
+  opacity: 1;
+}
+
+.forge-terminal-panel-tab-close:hover {
+  color: var(--forge-text);
+}
+
+.forge-terminal-panel-tab-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--forge-accent);
+  pointer-events: none;
+}
+
+.forge-terminal-panel-tab[data-activity='error'] .forge-terminal-panel-tab-badge {
+  background: var(--forge-error);
+}
+
+/* Indicator glyph (text set by the header): same colours as the strip. */
+.forge-terminal-indicator {
+  display: inline-block;
+  width: 10px;
+  text-align: center;
+  font-size: 10px;
+  color: var(--forge-text-muted);
+}
+
+[data-activity='running'] > .forge-terminal-indicator {
+  color: var(--forge-accent);
+  animation: forge-terminal-panel-pulse 1.2s ease-in-out infinite;
+}
+
+[data-activity='success'] > .forge-terminal-indicator {
+  color: var(--forge-success);
+}
+
+[data-activity='error'] > .forge-terminal-indicator,
+[data-activity='error'] > .forge-terminal-panel-tab-label {
+  color: var(--forge-error);
+}
+
+[data-activity='stopped'] > .forge-terminal-indicator {
+  opacity: 0.45;
+}
+
+[data-activity='stopped'] > .forge-terminal-panel-tab-label {
+  opacity: 0.6;
+}
+
+@keyframes forge-terminal-panel-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-activity='running'] > .forge-terminal-indicator {
+    animation: none;
+  }
+}
+
+body.forge-reduced-motion [data-activity='running'] > .forge-terminal-indicator,
+body.forge-reduced-motion .forge-terminal-panel {
+  animation: none;
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+.forge-terminal-header-button,
+.forge-terminal-button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--forge-space);
+  height: var(--forge-row-height);
+  margin: 0;
+  padding: 0 var(--forge-space);
+  border: none;
+  border-radius: var(--forge-radius);
+  background: transparent;
+  color: var(--forge-icon);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--forge-anim-hover), color var(--forge-anim-hover);
+}
+
+.forge-terminal-header-button:hover,
+.forge-terminal-button:hover {
+  background: var(--forge-bg-hover);
+  color: var(--forge-text);
+}
+
+.forge-terminal-header-button:focus-visible,
+.forge-terminal-button:focus-visible {
+  outline: var(--forge-focus-ring);
+  outline-offset: -2px;
+}
+
+.forge-terminal-header-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+  background: transparent;
+}
+
+.forge-terminal-header-button[hidden],
+.forge-terminal-button[hidden] {
+  display: none;
+}
+
+.forge-terminal-header-button .codicon {
+  font-size: var(--forge-icon-size);
+}
+
+.forge-terminal-panel-profile {
+  margin-left: calc(var(--forge-space) * -1);
+  padding: 0 2px;
+}
+
+.forge-terminal-panel-spacer {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.forge-terminal-panel-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.forge-terminal-restart-all {
+  color: var(--forge-accent);
+  padding: 0 calc(var(--forge-space) * 2);
+}
+
+/* ---------------------------------------------------------------- body and panes */
+
+.forge-terminal-panel-body {
+  background: var(--forge-bg);
+}
+
+.forge-terminal-panel-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--forge-text-muted);
+}
+
+.forge-terminal-panel-empty[hidden] {
+  display: none;
+}
+
+.forge-terminal-split > .lm-SplitPanel-handle {
+  background: var(--forge-border);
+}
+
+.forge-terminal-session,
+.forge-terminal-session-moved {
+  position: relative;
+  overflow: hidden;
+  background: var(--forge-bg);
+}
+
+.forge-terminal-session > .terminal-container,
+.forge-terminal-editor-host > .terminal-container {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+}
+
+.forge-terminal-split .forge-terminal-session.forge-terminal-session-active {
+  box-shadow: inset 0 2px 0 var(--forge-accent-muted);
+}
+
+.forge-terminal-session.forge-terminal-session-stopped > .terminal-container {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+.forge-terminal-session-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--forge-space) * 2);
+  color: var(--forge-text-muted);
+  background: transparent;
+  pointer-events: none;
+}
+
+.forge-terminal-session-overlay > * {
+  pointer-events: auto;
+}
+
+.forge-terminal-session-command {
+  max-width: 80%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--forge-font-code);
+  font-size: var(--forge-font-size);
+  color: var(--forge-text-muted);
+}
+
+.forge-terminal-session-overlay .forge-terminal-button {
+  padding: 0 calc(var(--forge-space) * 3);
+  background: var(--forge-bg-input);
+  border: 1px solid var(--forge-border);
+  color: var(--forge-text);
+}
+
+.forge-terminal-session-overlay .forge-terminal-restart {
+  color: var(--forge-accent);
+}
+
+.forge-terminal-editor-host {
+  position: relative;
+  overflow: hidden;
+  background: var(--forge-bg);
+  outline: none;
+}

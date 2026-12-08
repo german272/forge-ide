@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Hardened-runtime entitlements of Forge IDE (main app and, as entitlementsInherit, every helper and nested
+  executable: Electron helpers, the backend / plugin hosts (the app binary with ELECTRON_RUN_AS_NODE),
+  node-pty's spawn-helper, ripgrep).
+  - allow-jit, allow-unsigned-executable-memory: V8 (Electron renderers, backend and plugin hosts).
+  - disable-library-validation: native Node modules (node-pty, @parcel/watcher, keytar, drivelist,
+    native-keymap) are loaded by the app; with the ad-hoc signature they carry no Team ID, and VS Code plugins
+    may bring their own .node files.
+  - allow-dyld-environment-variables: plugins and language servers started from the plugin host may rely on
+    DYLD_* (e.g. debuggers); harmless otherwise.
+  No App Sandbox: an IDE needs the user's files, shells and toolchains.
+-->
+<plist version="1.0">
+<dict>
+    <key>com.apple.security.cs.allow-jit</key>
+    <true/>
+    <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+    <true/>
+    <key>com.apple.security.cs.disable-library-validation</key>
+    <true/>
+    <key>com.apple.security.cs.allow-dyld-environment-variables</key>
+    <true/>
+</dict>
+</plist>

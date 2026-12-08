@@ -1,0 +1,29 @@
+{
+  "private": true,
+  "name": "@forge/perf",
+  "version": "0.0.0",
+  "description": "Startup marks, the Show Startup Performance view and the benchmark harness",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "files": [
+    "lib",
+    "src"
+  ],
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/perf-frontend-module"
+    }
+  ],
+  "dependencies": {
+    "@forge/core": "0.0.0",
+    "@theia/core": "1.77.1",
+    "@theia/workspace": "1.77.1"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./lib/*": "./lib/*.js"
+  }
+}

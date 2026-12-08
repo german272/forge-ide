@@ -1,0 +1,222 @@
+/*
+ * Terminal strip left of the status bar (spec "Терминальная полоса").
+ * Colours and sizes come from the --forge-* tokens of packages/theme; animations use opacity only.
+ */
+
+#forge-terminal-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: max-content;
+  max-width: 45vw;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 var(--forge-space) 0 calc(var(--forge-space) * 2);
+  box-sizing: border-box;
+  font-family: var(--forge-font-ui);
+  font-size: var(--forge-font-size-small);
+  color: var(--forge-text-muted);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.forge-terminal-strip-list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.forge-terminal-strip-list::-webkit-scrollbar {
+  display: none;
+}
+
+.forge-terminal-strip-icon {
+  flex: none;
+  padding: 0 var(--forge-space);
+  font-family: var(--forge-font-code);
+  font-size: var(--forge-font-size-small);
+  color: var(--forge-icon);
+  cursor: pointer;
+}
+
+.forge-terminal-strip-icon:hover {
+  color: var(--forge-text);
+}
+
+#forge-terminal-strip button {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--forge-space);
+  height: calc(var(--forge-statusbar-height) - 6px);
+  margin: 0;
+  padding: 0 calc(var(--forge-space) * 1.5);
+  border: none;
+  border-radius: var(--forge-radius);
+  background: transparent;
+  color: var(--forge-text-muted);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--forge-anim-hover), color var(--forge-anim-hover);
+}
+
+#forge-terminal-strip button:hover {
+  background: var(--forge-bg-hover);
+  color: var(--forge-text);
+}
+
+#forge-terminal-strip button:focus-visible {
+  outline: var(--forge-focus-ring);
+  outline-offset: -2px;
+}
+
+#forge-terminal-strip button.forge-terminal-strip-item-active {
+  background: var(--forge-bg-active);
+  color: var(--forge-text-selected);
+}
+
+.forge-terminal-strip-name {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------------------------------------------------------------- indicators */
+
+.forge-terminal-strip-indicator {
+  display: inline-block;
+  width: 10px;
+  text-align: center;
+  font-size: 10px;
+}
+
+.forge-terminal-strip-indicator::before {
+  content: '●';
+  color: var(--forge-text-muted);
+}
+
+[data-activity='running'] > .forge-terminal-strip-indicator::before {
+  content: '◉';
+  color: var(--forge-accent);
+}
+
+[data-activity='running'] > .forge-terminal-strip-indicator {
+  animation: forge-terminal-strip-pulse 1.2s ease-in-out infinite;
+}
+
+[data-activity='success'] > .forge-terminal-strip-indicator::before {
+  content: '✓';
+  color: var(--forge-success);
+}
+
+[data-activity='error'] > .forge-terminal-strip-indicator::before {
+  content: '✕';
+  color: var(--forge-error);
+}
+
+[data-activity='error'] > .forge-terminal-strip-name {
+  color: var(--forge-error);
+}
+
+[data-activity='stopped'] > .forge-terminal-strip-indicator::before {
+  opacity: 0.45;
+}
+
+[data-activity='stopped'] > .forge-terminal-strip-name {
+  opacity: 0.6;
+}
+
+@keyframes forge-terminal-strip-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-activity='running'] > .forge-terminal-strip-indicator {
+    animation: none;
+  }
+}
+
+body.forge-reduced-motion [data-activity='running'] > .forge-terminal-strip-indicator {
+  animation: none;
+}
+
+/* ---------------------------------------------------------------- badge */
+
+.forge-terminal-strip-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--forge-accent);
+  pointer-events: none;
+}
+
+[data-activity='error'] > .forge-terminal-strip-badge {
+  background: var(--forge-error);
+}
+
+/* ---------------------------------------------------------------- add / profiles / more */
+
+#forge-terminal-strip .forge-terminal-strip-add {
+  padding: 0 var(--forge-space);
+  font-size: var(--forge-font-size);
+}
+
+#forge-terminal-strip .forge-terminal-strip-profiles {
+  padding: 0 2px;
+  margin-left: -2px;
+}
+
+.forge-terminal-strip-profiles::before {
+  content: '';
+  display: inline-block;
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+  border-top: 4px solid currentColor;
+}
+
+#forge-terminal-strip .forge-terminal-strip-more {
+  display: none;
+}
+
+#forge-terminal-strip.forge-terminal-strip-overflow .forge-terminal-strip-more {
+  display: inline-flex;
+}
+
+/* ---------------------------------------------------------------- compact mode: one ">_ N" button */
+
+#forge-terminal-strip .forge-terminal-strip-compact {
+  display: none;
+  font-family: var(--forge-font-code);
+}
+
+#forge-terminal-strip.forge-terminal-strip-compact-mode .forge-terminal-strip-compact {
+  display: inline-flex;
+}
+
+#forge-terminal-strip.forge-terminal-strip-compact-mode .forge-terminal-strip-icon,
+#forge-terminal-strip.forge-terminal-strip-compact-mode .forge-terminal-strip-list,
+#forge-terminal-strip.forge-terminal-strip-compact-mode .forge-terminal-strip-more,
+#forge-terminal-strip.forge-terminal-strip-compact-mode .forge-terminal-strip-add,
+#forge-terminal-strip.forge-terminal-strip-compact-mode .forge-terminal-strip-profiles {
+  display: none;
+}
+
+.forge-terminal-strip-compact[data-activity='running'] {
+  color: var(--forge-accent);
+}
+
+.forge-terminal-strip-compact[data-activity='error'] {
+  color: var(--forge-error);
+}

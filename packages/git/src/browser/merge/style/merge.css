@@ -1,0 +1,370 @@
+/*
+ * Conflicts dialog and three-pane merge editor (git, stage 6). Colours and sizes only through packages/theme
+ * tokens: conflicts red (error), modified blue (info), inserted green (success), deleted grey (text-muted).
+ */
+
+/* ---------------------------------------------------------------------------------------------------------
+ * Conflicts dialog */
+
+.forge-merge-conflicts-dialog .dialogContent {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--forge-space) * 2);
+    width: calc(var(--forge-row-height) * 30);
+    max-width: 100%;
+    font-family: var(--forge-font-ui);
+    font-size: var(--forge-font-size);
+    color: var(--forge-text);
+}
+
+.forge-merge-conflicts-description {
+    color: var(--forge-text-muted);
+}
+
+.forge-merge-conflicts-body {
+    display: flex;
+    gap: calc(var(--forge-space) * 3);
+    min-height: calc(var(--forge-row-height) * 8);
+}
+
+.forge-merge-conflicts-table {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--forge-border);
+    border-radius: var(--forge-radius);
+    background: var(--forge-bg-input);
+    overflow: hidden;
+}
+
+.forge-merge-conflicts-row {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(var(--forge-row-height) * 7) calc(var(--forge-row-height) * 7);
+    align-items: center;
+    gap: calc(var(--forge-space) * 2);
+    height: var(--forge-row-height);
+    padding: 0 calc(var(--forge-space) * 2);
+    white-space: nowrap;
+}
+
+.forge-merge-conflicts-header {
+    flex: none;
+    border-bottom: 1px solid var(--forge-border);
+    background: var(--forge-bg-panel);
+    color: var(--forge-text-muted);
+    font-size: var(--forge-font-size-small);
+}
+
+.forge-merge-conflicts-list {
+    flex: 1;
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-height: calc(var(--forge-row-height) * 14);
+    min-height: calc(var(--forge-row-height) * 6);
+    outline: none;
+}
+
+.forge-merge-conflicts-list .forge-git-vlist-spacer {
+    position: relative;
+}
+
+.forge-merge-conflicts-file {
+    cursor: default;
+}
+
+.forge-merge-conflicts-file:hover {
+    background: var(--forge-bg-row-hover);
+}
+
+.forge-merge-conflicts-file.selected {
+    background: var(--forge-bg-selected-inactive);
+}
+
+.forge-merge-conflicts-list:focus .forge-merge-conflicts-file.selected {
+    background: var(--forge-bg-selected);
+    color: var(--forge-text-selected);
+}
+
+.forge-merge-conflicts-name,
+.forge-merge-conflicts-side {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.forge-merge-conflicts-file-name {
+    color: var(--forge-error);
+}
+
+.forge-merge-conflicts-file-dir {
+    margin-left: calc(var(--forge-space) * 2);
+    color: var(--forge-text-muted);
+}
+
+.forge-merge-state-deleted {
+    color: var(--forge-text-muted);
+}
+
+.forge-merge-state-added {
+    color: var(--forge-success);
+}
+
+.forge-merge-conflicts-empty {
+    padding: calc(var(--forge-space) * 3);
+    color: var(--forge-text-muted);
+}
+
+.forge-merge-conflicts-actions {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--forge-space) * 2);
+}
+
+.forge-merge-conflicts-actions .theia-button {
+    margin: 0;
+    min-width: calc(var(--forge-row-height) * 5);
+}
+
+/* ---------------------------------------------------------------------------------------------------------
+ * Three-pane merge editor */
+
+.forge-merge {
+    --forge-merge-gutter-width: calc(var(--forge-row-height) * 2 + var(--forge-space) * 2);
+    --forge-merge-toolbar-height: calc(var(--forge-space) * 10);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--forge-bg);
+    color: var(--forge-text);
+    font-family: var(--forge-font-ui);
+    font-size: var(--forge-font-size);
+    outline: none;
+}
+
+.forge-merge-toolbar {
+    box-sizing: border-box;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--forge-space);
+    height: var(--forge-merge-toolbar-height);
+    padding: 0 calc(var(--forge-space) * 3);
+    border-bottom: 1px solid var(--forge-border);
+    background: var(--forge-bg-panel);
+    user-select: none;
+}
+
+.forge-merge-tool {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--forge-space);
+    height: var(--forge-row-height);
+    min-width: var(--forge-row-height);
+    justify-content: center;
+    padding: 0 var(--forge-space);
+    border: none;
+    border-radius: var(--forge-radius);
+    background: transparent;
+    color: var(--forge-icon);
+    font: inherit;
+    cursor: pointer;
+}
+
+.forge-merge-tool-text {
+    color: var(--forge-text);
+}
+
+.forge-merge-tool:hover:not(:disabled) {
+    background: var(--forge-bg-hover);
+}
+
+.forge-merge-tool:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.forge-merge-tool:focus-visible,
+.forge-merge-action:focus-visible {
+    outline: var(--forge-focus-ring);
+    outline-offset: -2px;
+}
+
+.forge-merge-separator {
+    width: 1px;
+    height: var(--forge-row-height);
+    margin: 0 var(--forge-space);
+    background: var(--forge-border);
+}
+
+.forge-merge-spacer {
+    flex: 1;
+}
+
+.forge-merge-counter {
+    margin-left: calc(var(--forge-space) * 2);
+    color: var(--forge-error);
+    white-space: nowrap;
+}
+
+.forge-merge-counter.forge-merge-counter-done {
+    color: var(--forge-success);
+}
+
+.forge-merge-toolbar .theia-button {
+    margin: 0;
+}
+
+.forge-merge-titles,
+.forge-merge-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--forge-merge-gutter-width) minmax(0, 1fr) var(--forge-merge-gutter-width) minmax(0, 1fr);
+}
+
+.forge-merge-titles {
+    flex: none;
+    height: var(--forge-row-height);
+    align-items: center;
+    border-bottom: 1px solid var(--forge-border);
+    background: var(--forge-bg-panel);
+    color: var(--forge-text-muted);
+    font-size: var(--forge-font-size-small);
+}
+
+.forge-merge-title {
+    padding: 0 calc(var(--forge-space) * 2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.forge-merge-title-result {
+    color: var(--forge-text);
+}
+
+.forge-merge-body {
+    flex: 1;
+    min-height: 0;
+}
+
+.forge-merge-pane {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.forge-merge-gutter {
+    position: relative;
+    overflow: hidden;
+    background: var(--forge-bg-panel);
+    border-left: 1px solid var(--forge-border);
+    border-right: 1px solid var(--forge-border);
+}
+
+.forge-merge-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+}
+
+.forge-merge-actions {
+    position: absolute;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+}
+
+.forge-merge-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--forge-row-height);
+    height: calc(var(--forge-row-height) - 4px);
+    padding: 0;
+    border: none;
+    border-radius: var(--forge-radius);
+    background: transparent;
+    color: var(--forge-icon);
+    cursor: pointer;
+}
+
+.forge-merge-action:hover {
+    background: var(--forge-bg-hover);
+    color: var(--forge-text);
+}
+
+.forge-merge-action-apply {
+    color: var(--forge-accent);
+}
+
+/* Chunk colours (Monaco whole-line decorations, gutter bands, line stripes). */
+
+.forge-merge .forge-merge-chunk-conflict,
+.forge-merge .forge-merge-band-conflict {
+    background: color-mix(in srgb, var(--forge-error) 22%, transparent);
+}
+
+.forge-merge .forge-merge-chunk-modify,
+.forge-merge .forge-merge-band-modify {
+    background: color-mix(in srgb, var(--forge-info) 22%, transparent);
+}
+
+.forge-merge .forge-merge-chunk-insert,
+.forge-merge .forge-merge-band-insert {
+    background: color-mix(in srgb, var(--forge-success) 22%, transparent);
+}
+
+.forge-merge .forge-merge-chunk-delete,
+.forge-merge .forge-merge-band-delete {
+    background: color-mix(in srgb, var(--forge-text-muted) 22%, transparent);
+}
+
+.forge-merge .forge-merge-chunk.forge-merge-resolved,
+.forge-merge .forge-merge-band.forge-merge-resolved {
+    opacity: 0.35;
+}
+
+.forge-merge .forge-merge-stripe {
+    width: var(--forge-stripe-width) !important;
+    margin-left: 2px;
+}
+
+.forge-merge .forge-merge-stripe-conflict {
+    background: var(--forge-error);
+}
+
+.forge-merge .forge-merge-stripe-modify {
+    background: var(--forge-info);
+}
+
+.forge-merge .forge-merge-stripe-insert {
+    background: var(--forge-success);
+}
+
+.forge-merge .forge-merge-stripe-delete {
+    background: var(--forge-text-muted);
+}
+
+.forge-merge .forge-merge-stripe.forge-merge-resolved {
+    opacity: 0.35;
+}
+
+/* An empty range: a 2px line between two lines. */
+.forge-merge .forge-merge-marker-before.forge-merge-marker-conflict { box-shadow: inset 0 2px 0 var(--forge-error); }
+.forge-merge .forge-merge-marker-before.forge-merge-marker-modify { box-shadow: inset 0 2px 0 var(--forge-info); }
+.forge-merge .forge-merge-marker-before.forge-merge-marker-insert { box-shadow: inset 0 2px 0 var(--forge-success); }
+.forge-merge .forge-merge-marker-before.forge-merge-marker-delete { box-shadow: inset 0 2px 0 var(--forge-text-muted); }
+.forge-merge .forge-merge-marker-after.forge-merge-marker-conflict { box-shadow: inset 0 -2px 0 var(--forge-error); }
+.forge-merge .forge-merge-marker-after.forge-merge-marker-modify { box-shadow: inset 0 -2px 0 var(--forge-info); }
+.forge-merge .forge-merge-marker-after.forge-merge-marker-insert { box-shadow: inset 0 -2px 0 var(--forge-success); }
+.forge-merge .forge-merge-marker-after.forge-merge-marker-delete { box-shadow: inset 0 -2px 0 var(--forge-text-muted); }
+
+.forge-merge .forge-merge-marker.forge-merge-resolved {
+    opacity: 0.35;
+}

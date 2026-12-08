@@ -1,0 +1,27 @@
+{
+  "private": true,
+  "name": "@forge/installer",
+  "version": "0.0.0",
+  "description": "Packaged app runtime (built-in plugins dir, paths in the .app bundle); the electron-builder config lives in applications/electron (stage 7)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "src"
+  ],
+  "theiaExtensions": [
+    {
+      "electronMain": "lib/electron-main/installer-electron-main-module"
+    }
+  ],
+  "dependencies": {
+    "@forge/core": "0.0.0",
+    "@theia/core": "1.77.1"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./lib/*": "./lib/*.js"
+  }
+}

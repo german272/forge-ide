@@ -1,0 +1,33 @@
+{
+  "private": true,
+  "name": "@forge/projects",
+  "version": "0.0.0",
+  "description": "Multi-project window: project tabs, per-project frontends and plugin hosts, hibernation, session restore (stage 4)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "lib/electron-browser/projects-frontend-module.js",
+  "files": [
+    "lib",
+    "src"
+  ],
+  "theiaExtensions": [
+    {
+      "frontendElectron": "lib/electron-browser/projects-frontend-module",
+      "backend": "lib/node/projects-backend-module",
+      "electronMain": "lib/electron-main/projects-electron-main-module"
+    }
+  ],
+  "dependencies": {
+    "@forge/core": "0.0.0",
+    "@forge/layout": "0.0.0",
+    "@forge/terminal": "0.0.0",
+    "@theia/core": "1.77.1",
+    "@theia/filesystem": "1.77.1",
+    "@theia/workspace": "1.77.1"
+  },
+  "exports": {
+    ".": "./lib/electron-browser/projects-frontend-module.js",
+    "./package.json": "./package.json",
+    "./lib/*": "./lib/*.js"
+  }
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Forge IDE — попап веток и Recent Projects</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141518}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hv:hover{background:#2C2E33}
+a{color:#6F9EF5}a:hover{color:#9DBCF8}
+</style>
+</helmet>
+<div style="width:100%;overflow-x:auto;background:#141518">
+<div style="min-width:1180px;height:900px;position:relative;font-family:Inter,system-ui,sans-serif;font-size:13px;color:#DFE1E5;background:#141518;overflow:hidden">
+
+<header style="height:40px;display:flex;align-items:center;gap:6px;padding:0 8px 0 14px;background:#1C1D20;border-bottom:1px solid #2C2E33">
+  <div style="display:flex;gap:8px;margin-right:12px" aria-hidden="true"><span style="width:12px;height:12px;border-radius:50%;background:#FF5F57"></span><span style="width:12px;height:12px;border-radius:50%;background:#FEBC2E"></span><span style="width:12px;height:12px;border-radius:50%;background:#28C840"></span></div>
+  <span style="width:28px"></span>
+  <span style="height:30px;padding:0 10px;border-radius:6px;display:flex;align-items:center;gap:8px;background:#141518;box-shadow:inset 0 0 0 1px #36383D"><span style="width:8px;height:8px;border-radius:50%;background:#3574F0"></span><b style="font-weight:500;color:#fff">shop-api</b></span>
+  <span style="height:30px;padding:0 10px;display:flex;align-items:center;gap:8px;color:#C9CCD1"><span style="width:8px;height:8px;border-radius:50%;background:#5FAD65"></span>admin-web</span>
+  <span style="height:30px;padding:0 10px;display:flex;align-items:center;gap:8px;color:#C9CCD1"><span style="width:8px;height:8px;border-radius:50%;background:#E0B252;opacity:.4"></span>infra</span>
+  <span style="width:28px;height:28px;border-radius:6px;display:grid;place-items:center;background:#2C2E33;color:#fff"><svg class="ic" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></span>
+  <span style="width:1px;height:18px;background:#2C2E33;margin:0 6px"></span>
+  <button class="hv" title="Ветки (Ctrl+Shift+`)" style="height:28px;padding:0 8px;border-radius:6px;display:flex;align-items:center;gap:6px;color:#DFE1E5;background:#141518;box-shadow:inset 0 0 0 1px #3574F0;"><svg class="ic" viewBox="0 0 16 16" style="width:14px;height:14px"><path d="M5 2v8.5M5 13.5a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7c0 2.5-6 1.5-6 3.5"></path></svg>main<span style="color:#9DA0A8"> ↑1 ↓2</span><svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#DFE1E5"><path d="m4.5 9.5 3.5-3.5 3.5 3.5"></path></svg></button>
+</header>
+<div aria-hidden="true" style="position:absolute;top:41px;left:0;right:0;bottom:0;background:#141518;opacity:.6"></div>
+
+<div role="dialog" aria-label="Ветки shop-api" style="position:absolute;top:46px;left:444px;width:360px;background:#1C1D20;border:1px solid #36383D;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.5);padding:8px 6px">
+  <div style="display:flex;gap:6px;margin:0 2px 6px">
+<label style="height:30px;display:flex;align-items:center;gap:8px;padding:0 10px;flex:1;min-width:0;border-radius:6px;background:#141518;box-shadow:inset 0 0 0 1px #3574F0;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16" style="width:14px;height:14px"><path d="M7 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8M10 10l3.5 3.5"></path></svg><input aria-label="Поиск ветки" placeholder="Поиск ветки" style="all:unset;flex:1;color:#DFE1E5"></label>
+    <button class="hv" title="git fetch --all --prune · последний: 2 мин назад" style="height:30px;padding:0 10px;border-radius:6px;display:flex;align-items:center;gap:6px;background:rgba(53,116,240,.16);box-shadow:inset 0 0 0 1px rgba(53,116,240,.5);color:#DFE1E5;font-weight:500"><svg class="ic" viewBox="0 0 16 16" style="width:14px;height:14px;color:#6F9EF5"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 3v3h-3"></path></svg>Fetch</button>
+  </div>
+  <sc-for list="{{actions}}" as="a" hint-placeholder-count="2">
+    <div style="height:26px;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:5px;color:#DFE1E5"><svg class="ic" viewBox="0 0 16 16" style="width:14px;height:14px;color:#9DA0A8"><path d="{{a.d}}"></path></svg>{{a.n}}<span style="margin-left:auto;font-size:12px;color:#9DA0A8">{{a.k}}</span></div>
+  </sc-for>
+  <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+    <div style="height:1px;background:#2C2E33;margin:6px 4px"></div>
+    <div style="height:22px;display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:500;color:#9DA0A8">{{g.n}}</div>
+    <sc-for list="{{g.items}}" as="b" hint-placeholder-count="3">
+      <div style="height:26px;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:5px;background:{{b.bg}};color:{{b.c}}">
+        <svg class="ic" viewBox="0 0 16 16" style="width:14px;height:14px;color:{{b.ic}}"><path d="{{b.d}}"></path></svg>
+        <span style="font-weight:{{b.w}}">{{b.n}}</span>
+        <span style="margin-left:auto;font-size:12px;color:{{b.abc}}">{{b.ab}}</span>
+        <svg class="ic" viewBox="0 0 16 16" style="width:11px;height:11px;color:{{b.abc}}"><path d="m6.5 4.5 3.5 3.5-3.5 3.5"></path></svg>
+      </div>
+    </sc-for>
+  </sc-for>
+  <div style="height:1px;background:#2C2E33;margin:6px 4px"></div>
+  <div style="height:28px;display:flex;align-items:center;gap:8px;padding:0 4px 0 10px;font-size:12px;color:#9DA0A8"><span>Fetch 2 мин назад · авто раз в 10 мин</span><button class="hv" title="Update Project (Ctrl+T)" style="margin-left:auto;height:24px;padding:0 8px;border-radius:5px;display:flex;align-items:center;gap:5px;color:#DFE1E5"><svg class="ic" viewBox="0 0 16 16" style="width:13px;height:13px"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"></path></svg>Pull ↓2</button></div>
+</div>
+
+<div role="menu" aria-label="Действия с веткой feat/x" style="position:absolute;top:290px;left:808px;width:270px;background:#1C1D20;border:1px solid #36383D;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.5);padding:6px">
+  <sc-for list="{{menu}}" as="m" hint-placeholder-count="10">
+    <sc-if value="{{m.sep}}" hint-placeholder-val="{{ false }}"><div style="height:1px;background:#2C2E33;margin:5px 4px"></div></sc-if>
+    <div role="menuitem" style="height:26px;display:flex;align-items:center;padding:0 10px;border-radius:5px;background:{{m.bg}};color:{{m.c}}">{{m.n}}</div>
+  </sc-for>
+</div>
+
+<div role="dialog" aria-label="Recent Projects" style="position:absolute;top:46px;left:40px;width:390px;background:#1C1D20;border:1px solid #36383D;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.5);display:flex;flex-direction:column">
+  <div style="padding:14px 14px 10px;display:flex;flex-direction:column;gap:10px">
+    <span style="font-weight:600;font-size:14px">Открыть проект</span>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="hv" style="flex:1;height:28px;padding:0 10px;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:inset 0 0 0 1px #43464C"><svg class="ic" viewBox="0 0 16 16" style="width:14px;height:14px"><path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h2.6l1.4 1.5h5A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z"></path></svg>Open folder</button>
+      <button class="hv" style="flex:1;height:28px;padding:0 10px;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:inset 0 0 0 1px #43464C"><svg class="ic" viewBox="0 0 16 16" style="width:14px;height:14px"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"></path></svg>Clone repository</button>
+    </div>
+    <label style="height:30px;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:6px;background:#141518;box-shadow:inset 0 0 0 1px #2C2E33;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16" style="width:14px;height:14px"><path d="M7 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8M10 10l3.5 3.5"></path></svg><input aria-label="Поиск проектов" placeholder="Поиск по имени или пути" style="all:unset;flex:1;color:#DFE1E5"></label>
+  </div>
+  <div style="padding:0 6px 8px">
+    <sc-for list="{{recent}}" as="p" hint-placeholder-count="6">
+      <div style="height:48px;display:flex;align-items:center;gap:12px;padding:0 10px;border-radius:6px;background:{{p.bg}}">
+        <span style="width:32px;height:32px;flex:none;border-radius:8px;display:grid;place-items:center;font-weight:600;font-size:12px;color:#fff;background:{{p.color}}">{{p.abbr}}</span>
+        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+          <span style="display:flex;align-items:center;gap:8px"><b style="font-weight:500">{{p.name}}</b><span style="font-size:11px;padding:1px 6px;border-radius:4px;color:{{p.tagc}};background:{{p.tagbg}}">{{p.tag}}</span></span>
+          <span style="font-size:12px;color:#9DA0A8;font-family:'JetBrains Mono',monospace">{{p.path}}</span>
+        </span>
+        <span style="width:84px;text-align:right;font-size:12px;color:#9DA0A8">{{p.when}}</span>
+      </div>
+    </sc-for>
+  </div>
+  <div style="height:34px;display:flex;align-items:center;gap:16px;padding:0 14px;border-top:1px solid #2C2E33;font-size:12px;color:#9DA0A8">
+    <span>↵ открыть во вкладке</span><span style="margin-left:auto;font-family:'JetBrains Mono',monospace">forge ~/dev/app</span>
+  </div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var BR = 'M5 2v8.5M5 13.5a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7c0 2.5-6 1.5-6 3.5';
+    var TAG = 'M2.5 2.5h5l6 6-5 5-6-6zM5.5 5.5v.1';
+    var B = function (n, o) { o = o || {}; return { n:n, d: o.d || BR, ic: o.ic || '#9DA0A8', bg: o.hover ? '#2E436E' : 'transparent', c: o.hover ? '#FFFFFF' : '#DFE1E5', w: o.cur ? '600' : '400', ab: o.ab || '', abc: o.hover ? '#C9CCD1' : '#9DA0A8' }; };
+    var M = function (n, o) { o = o || {}; return { n:n, sep: !!o.sep, bg: o.on ? '#2E436E' : 'transparent', c: o.danger ? '#F0A3A9' : (o.on ? '#FFFFFF' : '#DFE1E5') }; };
+    var P = function (abbr, name, path, branch, when, color, tag, on) { return { abbr:abbr, name:name, path:path, branch:branch, when:when, color:color, tag: tag || '', tagc: tag === 'открыт' ? '#9DBCF8' : '#B4B8BF', tagbg: tag ? (tag === 'открыт' ? 'rgba(53,116,240,.18)' : '#2C2E33') : 'transparent', bg: on ? '#2E436E' : 'transparent' }; };
+    return {
+      actions: [{ n:'New Branch…', k:'⌥⇧N', d:'M8 3v10M3 8h10' }, { n:'Checkout Tag or Revision…', k:'', d:TAG }],
+      groups: [
+        { n:'Recent', items:[B('main', { cur:1, ic:'#3574F0', ab:'↑1 ↓2' }), B('feat/x', { ic:'#5FAD65', ab:'↑3 ↓1' })] },
+        { n:'Local', items:[B('main', { cur:1, ic:'#3574F0', ab:'↑1 ↓2' }), B('feat/x', { ic:'#5FAD65', ab:'↑3 ↓1', hover:1 }), B('fix/login-timeout', { ic:'#E0B252' })] },
+        { n:'Remote', items:[B('origin/main'), B('origin/feat/x'), B('origin/release/1.4')] }
+      ],
+      menu: [M('Checkout', { on:1 }), M("New Branch from 'feat/x'…"), M('Compare with current', { sep:1 }), M('Show diff with working tree'), M("Rebase 'main' onto 'feat/x'", { sep:1 }), M("Merge 'feat/x' into 'main'"), M('Pull', { sep:1 }), M('Push…'), M('Rename…', { sep:1 }), M('Delete', { danger:1 })],
+      recent: [
+        P('SA', 'shop-api', '~/dev/shop-api', 'main', 'сейчас', '#3574F0', 'открыт'),
+        P('AW', 'admin-web', '~/dev/admin-web', 'feat/x', 'сейчас', '#3F8F5A', 'открыт'),
+        P('IN', 'infra', '~/dev/infra', 'main', 'спит', '#A87F28', 'открыт'),
+        P('DS', 'design-system', '~/dev/design-system', 'main', 'вчера', '#7A5CC9', '', true),
+        P('MB', 'mobile-bff', '~/work/mobile-bff', 'develop', '3 дня назад', '#B4545E'),
+        P('FI', 'forge-ide', '~/petProjects/ide', 'main', 'неделю назад', '#2F8A8F')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

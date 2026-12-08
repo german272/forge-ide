@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Forge IDE — главное окно, вариант B</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141518}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hv:hover{background:#2C2E33}
+a{color:#6F9EF5}a:hover{color:#9DBCF8}
+</style>
+</helmet>
+<div style="width:100%;overflow-x:auto;background:#141518">
+<div style="min-width:1180px;height:900px;display:flex;font-family:Inter,system-ui,sans-serif;font-size:13px;color:#DFE1E5;background:#141518;overflow:hidden">
+
+<nav aria-label="Открытые проекты" style="width:56px;flex:none;background:#0E0F11;border-right:1px solid #2C2E33;display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:10px">
+  <div style="display:flex;gap:5px;margin-bottom:14px" aria-hidden="true">
+    <span style="width:10px;height:10px;border-radius:50%;background:#FF5F57"></span>
+    <span style="width:10px;height:10px;border-radius:50%;background:#FEBC2E"></span>
+    <span style="width:10px;height:10px;border-radius:50%;background:#28C840"></span>
+  </div>
+  <sc-for list="{{rail}}" as="p" hint-placeholder-count="4">
+    <div style="position:relative;display:flex;align-items:center;justify-content:center;width:56px">
+      <span style="position:absolute;left:0;width:3px;height:{{p.bar}};border-radius:0 3px 3px 0;background:#FFFFFF"></span>
+      <button aria-label="{{p.label}}" title="{{p.label}}" style="width:36px;height:36px;border-radius:{{p.radius}};display:grid;place-items:center;font-weight:600;font-size:13px;color:#FFFFFF;background:{{p.color}};opacity:{{p.op}}">{{p.abbr}}</button>
+      <sc-if value="{{p.dot}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;right:8px;bottom:-2px;width:10px;height:10px;border-radius:50%;background:{{p.dotColor}};border:2px solid #0E0F11"></span></sc-if>
+    </div>
+  </sc-for>
+  <button class="hv" aria-label="Открыть проект" style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#9DA0A8;border:1px dashed #3A3D42"><svg class="ic" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg></button>
+  <div style="flex:1"></div>
+  <button class="hv" aria-label="Настройки" style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#B4B8BF"><svg class="ic" viewBox="0 0 16 16"><path d="M8 10a2 2 0 1 0 0-4a2 2 0 1 0 0 4M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6 5 5M11 11l1.4 1.4M3.6 12.4 5 11M11 5l1.4-1.4"></path></svg></button>
+</nav>
+
+<div style="flex:1;display:flex;flex-direction:column;min-width:0">
+  <header style="height:40px;flex:none;display:flex;align-items:center;gap:6px;padding:0 8px 0 12px;background:#1C1D20;border-bottom:1px solid #2C2E33">
+    <button class="hv" style="height:28px;padding:0 8px;border-radius:6px;display:flex;align-items:center;gap:8px"><span style="font-weight:600;font-size:14px">shop-api</span><svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#9DA0A8"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"></path></svg></button>
+    <button class="hv" style="height:28px;padding:0 8px;border-radius:6px;display:flex;align-items:center;gap:5px;color:#C9CCD1"><svg class="ic" viewBox="0 0 16 16" style="width:14px;height:14px"><path d="M5 2v8.5M5 13.5a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7c0 2.5-6 1.5-6 3.5"></path></svg>main<span style="color:#9DA0A8">↑1</span><svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#9DA0A8"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"></path></svg></button>
+    <div style="flex:1;display:flex;justify-content:center">
+      <button style="width:360px;height:28px;border-radius:6px;background:#141518;border:1px solid #2C2E33;display:flex;align-items:center;gap:8px;padding:0 10px;color:#9DA0A8"><svg class="ic" viewBox="0 0 16 16" style="width:14px;height:14px"><path d="M7 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8M10 10l3.5 3.5"></path></svg>Поиск во всех проектах<span style="margin-left:auto;font-size:11px;padding:1px 6px;border-radius:4px;background:#1C1D20">⇧⇧</span></button>
+    </div>
+    <button class="hv" style="height:28px;padding:0 8px;border-radius:6px;display:flex;align-items:center;gap:6px"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#E06C75;font-weight:500">npm</span>dev<svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#9DA0A8"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"></path></svg></button>
+    <button class="hv" aria-label="Run" style="width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#5FAD65"><svg class="ic" viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z" fill="currentColor"></path></svg></button>
+    <button class="hv" aria-label="Debug" style="width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#C9CCD1"><svg class="ic" viewBox="0 0 16 16"><path d="M8 5a3 3 0 0 1 3 3v2a3 3 0 0 1-6 0V8a3 3 0 0 1 3-3zM6 5.5a2 2 0 0 1 4 0M2.5 9H5M11 9h2.5M3 5.5 5 7M13 5.5 11 7M3 13l2-1.5M13 13l-2-1.5"></path></svg></button>
+    <button class="hv" aria-label="Stop" style="width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#E06C75"><svg class="ic" viewBox="0 0 16 16"><path d="M5 4h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="currentColor" stroke="none"></path></svg></button>
+  </header>
+
+  <div style="flex:1;display:flex;min-height:0">
+    <aside aria-label="Окна инструментов" style="width:40px;flex:none;background:#1C1D20;border-right:1px solid #2C2E33;display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:4px">
+      <sc-for list="{{stripe}}" as="b" hint-placeholder-count="5">
+        <button class="hv" aria-label="{{b.label}}" title="{{b.label}}" style="width:30px;height:30px;border-radius:6px;display:grid;place-items:center;color:{{b.color}};background:{{b.bg}};margin-top:{{b.gap}}"><svg class="ic" viewBox="0 0 16 16"><path d="{{b.d}}"></path></svg></button>
+      </sc-for>
+    </aside>
+    <section aria-label="Project" style="width:272px;flex:none;background:#1C1D20;border-right:1px solid #2C2E33">
+      <div style="height:36px;display:flex;align-items:center;padding:0 12px;font-weight:600">Project</div>
+      <sc-for list="{{tree}}" as="r" hint-placeholder-count="14">
+        <div style="height:24px;display:flex;align-items:center;gap:5px;padding-left:{{r.pad}};margin:0 6px;border-radius:5px;background:{{r.bg}}">
+          <svg class="ic" viewBox="0 0 16 16" style="width:12px;height:12px;color:#9DA0A8;opacity:{{r.chevOpacity}}"><path d="{{r.chev}}"></path></svg>
+          <svg class="ic" viewBox="0 0 16 16" style="color:{{r.iconColor}}"><path d="{{r.icon}}"></path></svg>
+          <span style="color:{{r.color}}">{{r.name}}</span>
+        </div>
+      </sc-for>
+    </section>
+    <main style="flex:1;display:flex;flex-direction:column;min-width:0">
+      <div style="height:36px;flex:none;display:flex;align-items:stretch;border-bottom:1px solid #2C2E33;padding-left:4px">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;gap:6px;padding:0 10px;box-shadow:{{t.line}}">
+            <svg class="ic" viewBox="0 0 16 16" style="color:#4C8DF6"><path d="M4 2h5l3 3v9H4zM9 2v3h3"></path></svg><span style="color:{{t.color}}">{{t.name}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="flex:1;overflow:hidden;padding-top:8px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px">
+        <sc-for list="{{code}}" as="l" hint-placeholder-count="22">
+          <div style="display:flex;height:22px;align-items:center;background:{{l.bg}}">
+            <span style="width:46px;flex:none;text-align:right;padding-right:10px;color:#858990">{{l.n}}</span>
+            <span style="width:3px;height:22px;flex:none;margin-right:16px;background:{{l.mark}}"></span>
+            <span style="white-space:pre"><sc-for list="{{l.toks}}" as="k" hint-placeholder-count="4"><span style="color:{{k.c}};font-style:{{k.fs}}">{{k.t}}</span></sc-for></span>
+          </div>
+        </sc-for>
+      </div>
+    </main>
+  </div>
+
+  <footer style="height:24px;flex:none;display:flex;align-items:center;background:#1C1D20;border-top:1px solid #2C2E33;font-size:12px;color:#B4B8BF;padding-right:12px">
+    <button class="hv" title="3 терминала: dev работает, test упал" style="height:20px;margin-left:6px;padding:0 8px;border-radius:4px;display:flex;align-items:center;gap:6px;position:relative;color:#DFE1E5">
+      <svg class="ic" viewBox="0 0 16 16" style="width:14px;height:14px"><path d="M4 3h8a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 12 13H4a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 4 3zM5 6.5l2 2-2 2M8.5 10.5H11"></path></svg>
+      <span style="font-weight:500">3</span>
+      <span style="width:7px;height:7px;border-radius:50%;background:#3574F0"></span>
+      <span style="width:7px;height:7px;border-radius:50%;background:#E06C75"></span>
+    </button>
+    <span style="width:1px;height:14px;background:#3A3D42;margin:0 8px"></span>
+    <span>shop-api › src › modules › user › user.service.ts</span>
+    <div style="flex:1"></div>
+    <div style="display:flex;gap:14px"><span>42:18</span><span>UTF-8</span><span>LF</span><span>TypeScript</span></div>
+  </footer>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  tok(line) {
+    var KW = { 'import':1,'from':1,'export':1,'class':1,'constructor':1,'private':1,'readonly':1,'async':1,'await':1,'return':1,'const':1,'if':1,'throw':1,'new':1,'type':1 };
+    var re = /(\/\/.*$)|('[^']*'|`[^`]*`)|(@\w+)|(\b\d+\b)|([A-Za-z_$][\w$]*)|(\s+)|(.)/g, m, out = [];
+    while ((m = re.exec(line))) {
+      var c = '#DFE1E5';
+      if (m[1]) c = '#858990'; else if (m[2]) c = '#8CC57F'; else if (m[3]) c = '#D7BA7D'; else if (m[4]) c = '#C4A5F5';
+      else if (m[5]) { if (KW[m[5]]) c = '#E3A15F'; else if (/^[A-Z]/.test(m[5])) c = '#4FC1C9'; else if (line.charAt(re.lastIndex) === '(') c = '#6CB6FF'; }
+      out.push({ t: m[0], c: c, fs: m[1] ? 'italic' : 'normal' });
+    }
+    return out;
+  }
+  renderVals() {
+    var self = this;
+    var FOLDER = 'M2 4.5A1.5 1.5 0 0 1 3.5 3h2.6l1.4 1.5h5A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z';
+    var G = { mod:'#6F9EF5', add:'#5FAD65', ign:'#858990', '':'#DFE1E5' };
+    var FT = { ts:'#4C8DF6', json:'#E0B252', md:'#9DA0A8', env:'#858990' };
+    var tree = [['src',0,'f',1,'mod'],['modules/user',1,'f',1,'mod'],['user.controller.ts',2,'ts',0,'mod'],['user.repository.ts',2,'ts',0,''],['user.service.ts',2,'ts',0,'mod',1],['user.types.ts',2,'ts',0,'add'],['common',1,'f',0,''],['index.ts',1,'ts',0,''],['test',0,'f',0,''],['node_modules',0,'f',0,'ign'],['.env',0,'env',0,'ign'],['package.json',0,'json',0,'mod'],['tsconfig.json',0,'json',0,''],['README.md',0,'md',0,'']].map(function (r) {
+      var f = r[2] === 'f';
+      return { name:r[0], pad:(6 + r[1] * 16) + 'px', chev: r[3] ? 'm4.5 6.5 3.5 3.5 3.5-3.5' : 'm6.5 4.5 3.5 3.5-3.5 3.5', chevOpacity: f ? '1' : '0', icon: f ? FOLDER : 'M4 2h5l3 3v9H4zM9 2v3h3', iconColor: f ? '#9DA0A8' : FT[r[2]], color: G[r[4]], bg: r[5] ? '#2E436E' : 'transparent' };
+    });
+    var src = ["import { Injectable } from '@forge/di';","import { ConflictError } from '../common/errors';","import { UserRepository } from './user.repository';","import type { User, CreateUserDto } from './user.types';","","@Injectable()","export class UserService {","  constructor(private readonly repo: UserRepository) {}","","  async findById(id: string): Promise<User | null> {","    return this.repo.findOne({ where: { id } });","  }","","  async create(dto: CreateUserDto): Promise<User> {","    const exists = await this.repo.exists({ email: dto.email });","    if (exists) {","      throw new ConflictError(`User ${dto.email} already exists`);","    }","    return this.repo.save({ ...dto, createdAt: new Date() });","  }","}"];
+    var marks = { 41:'#6F9EF5', 42:'#6F9EF5', 43:'#6F9EF5', 44:'#5FAD65' };
+    var code = src.map(function (s, i) { var n = 28 + i; return { n:n, toks:self.tok(s), bg: n === 42 ? '#1D1F24' : 'transparent', mark: marks[n] || 'transparent' }; });
+    var R = function (abbr, label, color, on, op, dotColor) { return { abbr:abbr, label:label, color:color, bar: on ? '28px' : '0px', radius: on ? '10px' : '18px', op:op, dot: !!dotColor, dotColor:dotColor }; };
+    var S = function (d, label, on, gap) { return { d:d, label:label, color: on ? '#FFFFFF' : '#B4B8BF', bg: on ? '#36383D' : 'transparent', gap: gap || '0px' }; };
+    return {
+      rail: [R('SA', 'shop-api — активный', '#3574F0', true, '1', '#6F9EF5'), R('AW', 'admin-web — в фоне упал test', '#3F8F5A', false, '1', '#E06C75'), R('IN', 'infra — спит', '#A87F28', false, '0.45', ''), R('DS', 'design-system', '#7A5CC9', false, '1', '')],
+      stripe: [S(FOLDER, 'Project (Alt+1)', true), S('M8 10.5a2.5 2.5 0 1 0 0-5a2.5 2.5 0 1 0 0 5M1.5 8h4M10.5 8h4', 'Commit (Alt+0)'), S('M3 3h4v4H3zM9 9h4v4H9zM5 7v4h4', 'Structure (Alt+7)'), S('M5 2v8.5M5 13.5a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7a1.5 1.5 0 1 0 0-3a1.5 1.5 0 1 0 0 3M11 7c0 2.5-6 1.5-6 3.5', 'Git (Alt+9)', false, '16px'), S('M8 2.5 14 13H2zM8 6.5v3M8 11.2v.1', 'Problems (Alt+6)')],
+      tree: tree, code: code,
+      tabs: [{ name:'index.ts', color:'#B4B8BF', line:'none' }, { name:'user.service.ts', color:'#6F9EF5', line:'inset 0 -2px 0 #3574F0' }, { name:'user.types.ts', color:'#5FAD65', line:'none' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

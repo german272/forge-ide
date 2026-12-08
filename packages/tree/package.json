@@ -1,0 +1,32 @@
+{
+  "private": true,
+  "name": "@forge/tree",
+  "version": "0.0.0",
+  "description": "Fast virtualized project tree (stage 2)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "lib/browser/tree-frontend-module.js",
+  "files": [
+    "lib",
+    "src"
+  ],
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/tree-frontend-module",
+      "backend": "lib/node/tree-backend-module"
+    }
+  ],
+  "dependencies": {
+    "@forge/core": "0.0.0",
+    "@forge/layout": "0.0.0",
+    "@theia/core": "1.77.1",
+    "@theia/filesystem": "1.77.1",
+    "@theia/navigator": "1.77.1",
+    "@theia/workspace": "1.77.1"
+  },
+  "exports": {
+    ".": "./lib/browser/tree-frontend-module.js",
+    "./package.json": "./package.json",
+    "./lib/*": "./lib/*.js"
+  }
+}

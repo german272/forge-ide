@@ -1,0 +1,38 @@
+#!/bin/sh
+# Forge IDE command line launcher (Contents/Resources/bin/forge of the packaged app).
+#   forge [folder|file ...]
+# Opens the paths as project tabs in the running Forge IDE (Theia's single-instance lock hands them over and
+# the second process exits at once), or starts Forge IDE with them. Returns immediately.
+# To have it on PATH:
+#   ln -s "/Applications/Forge IDE.app/Contents/Resources/bin/forge" /usr/local/bin/forge
+
+# Resolve symlinks to find the bundle (no `realpath` on older macOS).
+script="$0"
+while [ -L "$script" ]; do
+    target="$(readlink "$script")"
+    case "$target" in
+        /*) script="$target" ;;
+        *) script="$(dirname "$script")/$target" ;;
+    esac
+done
+contents="$(cd "$(dirname "$script")/../.." && pwd)"
+executable="$contents/MacOS/Forge IDE"
+if [ ! -x "$executable" ]; then
+    echo "forge: $executable not found" >&2
+    exit 1
+fi
+
+# Absolute paths: the running instance resolves relative ones against its own working directory.
+for arg in "$@"; do
+    case "$arg" in
+        -*|/*) ;;
+        *) arg="$(pwd)/$arg" ;;
+    esac
+    set -- "$@" "$arg"
+    shift
+done
+
+# A terminal inside Forge exports variables meant for its own child processes.
+unset ELECTRON_RUN_AS_NODE
+
+nohup "$executable" "$@" >/dev/null 2>&1 &

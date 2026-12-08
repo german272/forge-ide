@@ -1,0 +1,18 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-07T12:00:00Z"},"title":"Forge IDE — дизайн интерфейса","launch":{"view":"canvas"},"pages":[],
+"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":1440,"h":900,"title":"A · Вкладки проектов + терминальная полоса (по ТЗ)","expand":"fill","is_interactive":true},
+"MainRail.dc.html":{"x":1520,"y":0,"w":1440,"h":900,"title":"B · Рейл проектов слева + кнопка >_","expand":"fill"},
+"Terminal.dc.html":{"x":0,"y":1300,"w":1440,"h":900,"title":"Панель терминала","expand":"fill"},
+"Commit.dc.html":{"x":1520,"y":1300,"w":1440,"h":900,"title":"Commit: changelists и частичный коммит","expand":"fill"},
+"GitLog.dc.html":{"x":0,"y":2600,"w":1440,"h":900,"title":"Git Log","expand":"fill","is_interactive":true},
+"Merge.dc.html":{"x":1520,"y":2600,"w":1440,"h":900,"title":"Трёхпанельный merge","expand":"fill"},
+"Popups.dc.html":{"x":0,"y":3900,"w":1440,"h":900,"title":"Попап веток и Recent Projects","expand":"fill"}
+},
+"order":["Main.dc.html","MainRail.dc.html","Terminal.dc.html","Commit.dc.html","GitLog.dc.html","Merge.dc.html","Popups.dc.html"],
+"notes":{
+"t1":{"x":0,"y":-300,"text":"Главное окно — два варианта","kind":"title1","maxW":2960},
+"t2":{"x":0,"y":1040,"text":"Терминалы и Commit","kind":"title1","maxW":2960},
+"t3":{"x":0,"y":2340,"text":"Git Log и Merge","kind":"title1","maxW":2960},
+"t4":{"x":0,"y":3640,"text":"Попапы","kind":"title1","maxW":1440}
+},
+"designSystems":[]}

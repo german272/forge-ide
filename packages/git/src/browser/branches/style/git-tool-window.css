@@ -1,0 +1,214 @@
+/*
+ * Git tool window (bottom, Alt+9) and its Console tab (packages/git, stage 5).
+ * Colours and sizes only through the @forge/theme tokens.
+ */
+
+.forge-git-vlist {
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.forge-git-vlist-spacer {
+  position: relative;
+}
+
+.forge-git-tool-window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--forge-bg-panel);
+  color: var(--forge-text);
+  font-family: var(--forge-font-ui);
+  font-size: var(--forge-font-size);
+}
+
+.forge-git-tool-window:focus {
+  outline: none;
+}
+
+.forge-git-tabs {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--forge-space);
+  height: calc(var(--forge-space) * 8);
+  padding: 0 calc(var(--forge-space) * 2);
+  border-bottom: 1px solid var(--forge-border);
+}
+
+.forge-git-tab {
+  height: calc(var(--forge-space) * 6.5);
+  padding: 0 calc(var(--forge-space) * 2.5);
+  border: none;
+  border-radius: var(--forge-radius);
+  background: none;
+  color: var(--forge-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.forge-git-tab:hover {
+  background: var(--forge-bg-hover);
+}
+
+.forge-git-tab-active {
+  background: var(--forge-bg-active);
+  color: var(--forge-text);
+}
+
+.forge-git-tab:focus-visible,
+.forge-git-console-tool:focus-visible {
+  outline: var(--forge-focus-ring);
+  outline-offset: -2px;
+}
+
+.forge-git-tab-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.forge-git-tab-content {
+  flex: 1;
+  min-height: 0;
+}
+
+.forge-git-tab-content[hidden] {
+  display: none !important;
+}
+
+/* Console */
+
+.forge-git-console {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+}
+
+.forge-git-console:focus {
+  outline: none;
+}
+
+.forge-git-console-toolbar {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--forge-space);
+  padding: var(--forge-space);
+  border-right: 1px solid var(--forge-border);
+}
+
+.forge-git-console-tool {
+  width: calc(var(--forge-space) * 6.5);
+  height: calc(var(--forge-space) * 6.5);
+  padding: 0;
+  border: none;
+  border-radius: var(--forge-radius);
+  background: none;
+  color: var(--forge-icon);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.forge-git-console-tool:hover {
+  background: var(--forge-bg-hover);
+}
+
+.forge-git-console-tool-on {
+  background: var(--forge-bg-active);
+}
+
+.forge-git-console-list {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: var(--forge-bg);
+  font-family: var(--forge-font-code);
+  font-size: var(--forge-font-size-small);
+  user-select: text;
+}
+
+.forge-git-console-list:focus {
+  outline: none;
+}
+
+.forge-git-console-empty .forge-git-console-list::after {
+  content: 'No Git commands yet';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--forge-text-muted);
+  font-family: var(--forge-font-ui);
+}
+
+.forge-git-console-entry,
+.forge-git-console-line {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--forge-space) * 2);
+  padding: 0 calc(var(--forge-space) * 3);
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: pre;
+}
+
+.forge-git-console-time {
+  flex: none;
+  color: var(--forge-text-muted);
+}
+
+.forge-git-console-repo {
+  flex: none;
+  color: var(--forge-link);
+}
+
+.forge-git-console-command {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+
+.forge-git-console-status {
+  flex: none;
+  color: var(--forge-text-muted);
+}
+
+.forge-git-console-entry.forge-git-console-failed .forge-git-console-status {
+  color: var(--forge-error);
+}
+
+.forge-git-console-entry.forge-git-console-running .forge-git-console-status {
+  color: var(--forge-info);
+}
+
+/* Background commands (status, auto fetch): dimmed. */
+.forge-git-console-entry.forge-git-console-background {
+  color: var(--forge-text-muted);
+}
+
+.forge-git-console-entry.forge-git-console-background .forge-git-console-command {
+  font-weight: normal;
+}
+
+/* Output lines, indented under the command (past the time column). */
+.forge-git-console-line {
+  display: block;
+  padding-left: calc(var(--forge-space) * 19);
+  line-height: var(--forge-row-height-compact);
+  text-overflow: ellipsis;
+}
+
+.forge-git-console-stderr.forge-git-console-failed {
+  color: var(--forge-error);
+}
+
+.forge-git-console-more {
+  color: var(--forge-text-muted);
+  font-style: italic;
+}

@@ -1,0 +1,670 @@
+/* Find in Files popup and Find tool window. Colors and sizes only through packages/theme tokens. */
+
+/* ------------------------------------------------------------------ popup */
+
+.forge-find-popup {
+    position: fixed;
+    z-index: 1000;
+    box-sizing: border-box;
+    background: var(--forge-bg-popup);
+    color: var(--forge-text);
+    border: 1px solid var(--forge-border);
+    border-radius: var(--forge-radius-popup);
+    box-shadow: 0 calc(var(--forge-space) * 2) calc(var(--forge-space) * 8) var(--forge-shadow);
+    font-family: var(--forge-font-ui);
+    font-size: var(--forge-font-size);
+    overflow: hidden;
+}
+
+.forge-find-popup-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.forge-find-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--forge-space) * 2);
+    min-height: calc(var(--forge-space) * 9);
+    padding: 0 calc(var(--forge-space) * 2) 0 calc(var(--forge-space) * 3);
+    cursor: move;
+    user-select: none;
+}
+
+.forge-find-title {
+    font-weight: 600;
+}
+
+.forge-find-counter {
+    color: var(--forge-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.forge-find-counter-error {
+    color: var(--forge-error);
+}
+
+.forge-find-spacer {
+    flex: 1;
+}
+
+.forge-find-scopes {
+    display: flex;
+    gap: 2px;
+}
+
+.forge-find-scope,
+.forge-find-button,
+.forge-find-icon-button,
+.forge-find-toggle,
+.forge-find-history-button,
+.forge-find-window-tool {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: var(--forge-radius);
+    background: transparent;
+    color: var(--forge-text);
+    font: inherit;
+    cursor: pointer;
+    transition: background-color var(--forge-anim-hover);
+}
+
+.forge-find-scope {
+    height: calc(var(--forge-space) * 6);
+    padding: 0 calc(var(--forge-space) * 2);
+    color: var(--forge-text-muted);
+}
+
+.forge-find-scope:hover,
+.forge-find-icon-button:hover,
+.forge-find-toggle:hover,
+.forge-find-history-button:hover,
+.forge-find-window-tool:hover {
+    background: var(--forge-bg-hover);
+}
+
+.forge-find-scope-active {
+    background: var(--forge-bg-active);
+    color: var(--forge-text);
+}
+
+.forge-find-icon-button,
+.forge-find-window-tool {
+    width: calc(var(--forge-space) * 6);
+    height: calc(var(--forge-space) * 6);
+    color: var(--forge-icon);
+}
+
+.forge-find-toggle-on,
+.forge-find-toggle-on:hover {
+    background: var(--forge-accent-muted);
+    color: var(--forge-text);
+}
+
+.forge-find-scope:focus-visible,
+.forge-find-button:focus-visible,
+.forge-find-icon-button:focus-visible,
+.forge-find-toggle:focus-visible,
+.forge-find-window-tool:focus-visible {
+    outline: var(--forge-focus-ring);
+    outline-offset: -2px;
+}
+
+.forge-find-scope-row,
+.forge-find-mask-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--forge-space) * 2);
+    padding: var(--forge-space) calc(var(--forge-space) * 3);
+}
+
+.forge-find-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin: var(--forge-space) calc(var(--forge-space) * 3);
+    padding: 0 var(--forge-space);
+    height: calc(var(--forge-space) * 8);
+    background: var(--forge-bg-input);
+    border: 1px solid var(--forge-border);
+    border-radius: var(--forge-radius);
+}
+
+.forge-find-field:focus-within {
+    border-color: var(--forge-accent);
+    box-shadow: 0 0 0 1px var(--forge-accent);
+}
+
+.forge-find-field-label {
+    color: var(--forge-text-muted);
+    padding: 0 var(--forge-space);
+    white-space: nowrap;
+}
+
+.forge-find-input,
+.forge-find-replace-input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--forge-text);
+    font-family: var(--forge-font-code);
+    font-size: var(--forge-font-size);
+}
+
+/* The field around the input shows focus. Beats the theme's global ring (polish.css, specificity 0,5,0). */
+:root:root .forge-find-popup .forge-find-field :is(.forge-find-input, .forge-find-replace-input):is(:focus, :focus-visible) {
+    outline: none;
+    box-shadow: none;
+}
+
+.forge-find-history-button {
+    height: calc(var(--forge-space) * 6);
+    padding: 0 2px;
+    color: var(--forge-icon);
+}
+
+.forge-find-history-chevron {
+    width: 10px;
+    height: 10px;
+}
+
+.forge-find-toggle {
+    min-width: calc(var(--forge-space) * 6);
+    height: calc(var(--forge-space) * 6);
+    padding: 0 var(--forge-space);
+    color: var(--forge-text-muted);
+    font-family: var(--forge-font-code);
+    font-size: var(--forge-font-size-small);
+}
+
+.forge-find-directory,
+.forge-find-mask,
+.forge-find-named-scope,
+.forge-find-window-replace-input {
+    height: calc(var(--forge-space) * 6);
+    padding: 0 calc(var(--forge-space) * 2);
+    border: 1px solid var(--forge-border);
+    border-radius: var(--forge-radius);
+    background: var(--forge-bg-input);
+    color: var(--forge-text);
+    font: inherit;
+    outline: none;
+}
+
+.forge-find-directory {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--forge-font-code);
+}
+
+.forge-find-mask {
+    width: calc(var(--forge-space) * 40);
+    font-family: var(--forge-font-code);
+}
+
+.forge-find-mask:disabled {
+    color: var(--forge-text-muted);
+}
+
+.forge-find-directory:focus,
+.forge-find-mask:focus,
+.forge-find-named-scope:focus,
+.forge-find-window-replace-input:focus {
+    border-color: var(--forge-accent);
+}
+
+.forge-find-check {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--forge-space);
+    color: var(--forge-text);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.forge-find-dropdown {
+    position: absolute;
+    z-index: 10;
+    top: 100%;
+    min-width: calc(var(--forge-space) * 50);
+    max-height: calc(var(--forge-row-height) * 12);
+    overflow-y: auto;
+    padding: var(--forge-space) 0;
+    background: var(--forge-bg-popup);
+    border: 1px solid var(--forge-border);
+    border-radius: var(--forge-radius);
+    box-shadow: 0 calc(var(--forge-space) * 2) calc(var(--forge-space) * 4) var(--forge-shadow);
+    cursor: default;
+}
+
+.forge-find-history {
+    left: 0;
+    right: 0;
+}
+
+.forge-find-masks {
+    left: calc(var(--forge-space) * 25);
+}
+
+.forge-find-menu {
+    right: calc(var(--forge-space) * 2);
+}
+
+.forge-find-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--forge-space) * 2);
+    height: var(--forge-row-height);
+    padding: 0 calc(var(--forge-space) * 3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: var(--forge-font-code);
+    cursor: pointer;
+}
+
+.forge-find-menu .forge-find-dropdown-item {
+    font-family: var(--forge-font-ui);
+}
+
+.forge-find-dropdown-item:hover,
+.forge-find-dropdown-item-active {
+    background: var(--forge-bg-selected);
+    color: var(--forge-text-selected);
+}
+
+.forge-find-dropdown-empty {
+    padding: var(--forge-space) calc(var(--forge-space) * 3);
+    color: var(--forge-text-muted);
+}
+
+.forge-find-content {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--forge-border);
+}
+
+.forge-find-results {
+    flex-grow: 0;
+    flex-shrink: 0;
+    min-height: var(--forge-row-height);
+    display: flex;
+    flex-direction: column;
+}
+
+.forge-find-splitter {
+    flex: 0 0 calc(var(--forge-space) + 1px);
+    cursor: row-resize;
+    border-bottom: 1px solid var(--forge-border);
+}
+
+.forge-find-preview,
+.forge-find-window-preview {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--forge-bg);
+}
+
+.forge-find-preview-editor {
+    position: absolute;
+    inset: 0;
+}
+
+.forge-find-empty,
+.forge-find-window-empty {
+    padding: calc(var(--forge-space) * 3);
+    color: var(--forge-text-muted);
+}
+
+.forge-virtual-list {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    outline: none;
+}
+
+.forge-virtual-spacer {
+    position: relative;
+}
+
+.forge-virtual-row {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+
+.forge-find-row {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--forge-space) * 3);
+    height: 100%;
+    padding: 0 calc(var(--forge-space) * 3);
+    cursor: default;
+    white-space: nowrap;
+}
+
+.forge-find-row:hover {
+    background: var(--forge-bg-row-hover);
+}
+
+.forge-find-row-selected,
+.forge-find-row-selected:hover {
+    background: var(--forge-bg-selected);
+    color: var(--forge-text-selected);
+}
+
+.forge-find-line-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: var(--forge-font-code);
+}
+
+.forge-find-highlight {
+    background: var(--forge-accent-muted);
+    color: inherit;
+    border-radius: 2px;
+}
+
+.forge-find-row-location {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--forge-space);
+    flex-shrink: 0;
+    max-width: 45%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--forge-text-muted);
+}
+
+.forge-find-row-selected .forge-find-row-location {
+    color: var(--forge-text-selected);
+}
+
+.forge-find-row-icon {
+    display: inline-block;
+    width: var(--forge-icon-size);
+    min-width: var(--forge-icon-size);
+    text-align: center;
+}
+
+.forge-find-row-line {
+    color: inherit;
+    opacity: 0.8;
+}
+
+.forge-find-preview-match {
+    background: var(--forge-accent-muted);
+    border-radius: 2px;
+}
+
+.forge-find-preview-match-current {
+    outline: 1px solid var(--forge-accent);
+}
+
+.forge-find-footer {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--forge-space) * 2);
+    min-height: calc(var(--forge-space) * 10);
+    padding: 0 calc(var(--forge-space) * 3);
+    border-top: 1px solid var(--forge-border);
+}
+
+.forge-find-hint {
+    color: var(--forge-text-muted);
+    font-size: var(--forge-font-size-small);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.forge-find-button {
+    height: calc(var(--forge-space) * 7);
+    padding: 0 calc(var(--forge-space) * 3);
+    border: 1px solid var(--forge-border);
+    white-space: nowrap;
+}
+
+.forge-find-button:hover:not(:disabled) {
+    background: var(--forge-bg-hover);
+}
+
+.forge-find-button:disabled {
+    color: var(--forge-text-muted);
+    cursor: default;
+}
+
+.forge-find-button-primary:not(:disabled) {
+    background: var(--forge-accent);
+    border-color: var(--forge-accent);
+    color: var(--forge-accent-foreground);
+}
+
+.forge-find-button-primary:hover:not(:disabled) {
+    background: var(--forge-accent-hover);
+}
+
+.forge-find-resize {
+    position: absolute;
+    z-index: 5;
+}
+
+.forge-find-resize-e {
+    top: 0;
+    right: 0;
+    bottom: calc(var(--forge-space) * 2);
+    width: var(--forge-space);
+    cursor: ew-resize;
+}
+
+.forge-find-resize-s {
+    left: 0;
+    right: calc(var(--forge-space) * 2);
+    bottom: 0;
+    height: var(--forge-space);
+    cursor: ns-resize;
+}
+
+.forge-find-resize-se {
+    right: 0;
+    bottom: 0;
+    width: calc(var(--forge-space) * 3);
+    height: calc(var(--forge-space) * 3);
+    cursor: nwse-resize;
+}
+
+/* ------------------------------------------------------------------ Find tool window */
+
+.forge-find-window {
+    background: var(--forge-bg-panel);
+    color: var(--forge-text);
+    font-family: var(--forge-font-ui);
+    font-size: var(--forge-font-size);
+    outline: none;
+}
+
+.forge-find-window-root {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.forge-find-window-tabs {
+    display: flex;
+    flex-shrink: 0;
+    gap: 2px;
+    padding: 0 var(--forge-space);
+    overflow-x: auto;
+    border-bottom: 1px solid var(--forge-border);
+}
+
+.forge-find-window-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--forge-space);
+    height: calc(var(--forge-space) * 7);
+    max-width: calc(var(--forge-space) * 80);
+    padding: 0 calc(var(--forge-space) * 2);
+    color: var(--forge-text-muted);
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.forge-find-window-tab:hover {
+    color: var(--forge-text);
+}
+
+.forge-find-window-tab-active {
+    color: var(--forge-text);
+    border-bottom-color: var(--forge-accent);
+}
+
+.forge-find-window-tab-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.forge-find-window-tab-count,
+.forge-find-window-count,
+.forge-find-window-detail {
+    color: var(--forge-text-muted);
+    font-size: var(--forge-font-size-small);
+}
+
+.forge-find-window-tab-close {
+    border-radius: var(--forge-radius);
+    visibility: hidden;
+}
+
+.forge-find-window-tab:hover .forge-find-window-tab-close,
+.forge-find-window-tab-active .forge-find-window-tab-close {
+    visibility: visible;
+}
+
+.forge-find-window-tab-close:hover {
+    background: var(--forge-bg-hover);
+}
+
+.forge-find-window-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+}
+
+.forge-find-window-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--forge-space);
+    border-right: 1px solid var(--forge-border);
+}
+
+.forge-find-window-results {
+    flex: 1 1 50%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--forge-border);
+}
+
+.forge-find-window-replace {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--forge-space) * 2);
+    padding: var(--forge-space) calc(var(--forge-space) * 2);
+    border-bottom: 1px solid var(--forge-border);
+}
+
+.forge-find-window-replace-input {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--forge-font-code);
+}
+
+.forge-find-window-summary {
+    padding: var(--forge-space) calc(var(--forge-space) * 3);
+    color: var(--forge-text-muted);
+    font-size: var(--forge-font-size-small);
+}
+
+.forge-find-window-tree {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.forge-find-window-tree .forge-virtual-list:focus-visible {
+    outline: var(--forge-focus-ring);
+    outline-offset: -2px;
+}
+
+.forge-find-window-row {
+    display: flex;
+    align-items: center;
+    gap: var(--forge-space);
+    height: 100%;
+    padding-right: calc(var(--forge-space) * 2);
+    white-space: nowrap;
+    cursor: default;
+}
+
+.forge-find-window-row:hover {
+    background: var(--forge-bg-row-hover);
+}
+
+.forge-find-window-row-selected,
+.forge-find-window-row-selected:hover {
+    background: var(--forge-bg-selected-inactive);
+}
+
+.forge-find-window-tree:focus-within .forge-find-window-row-selected {
+    background: var(--forge-bg-selected);
+    color: var(--forge-text-selected);
+}
+
+.forge-find-window-chevron {
+    display: inline-block;
+    width: var(--forge-icon-size);
+    min-width: var(--forge-icon-size);
+    height: var(--forge-icon-size);
+    color: var(--forge-icon);
+}
+
+.forge-find-window-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.forge-find-window-line-number {
+    min-width: calc(var(--forge-space) * 8);
+    color: var(--forge-text-muted);
+    font-family: var(--forge-font-code);
+    text-align: right;
+}
+
+.forge-find-window-preview {
+    flex: 1 1 50%;
+}

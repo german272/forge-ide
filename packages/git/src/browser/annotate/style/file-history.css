@@ -1,0 +1,114 @@
+/*
+ * «History» tab of the Git tool window (File History, packages/git stage 6).
+ * Colours and sizes only through the @forge/theme tokens.
+ */
+
+.forge-file-history {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.forge-file-history-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--forge-space) * 2);
+  height: var(--forge-row-height);
+  padding: 0 calc(var(--forge-space) * 3);
+  border-bottom: 1px solid var(--forge-border);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.forge-file-history-title {
+  flex: none;
+  font-weight: 600;
+}
+
+.forge-file-history-path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--forge-text-muted);
+}
+
+.forge-file-history-status {
+  flex: none;
+  color: var(--forge-text-muted);
+}
+
+.forge-file-history-status.forge-file-history-error {
+  color: var(--forge-error);
+}
+
+.forge-file-history-list {
+  flex: 1;
+  min-height: 0;
+  background: var(--forge-bg);
+}
+
+.forge-file-history-list:focus {
+  outline: none;
+}
+
+.forge-file-history-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--forge-space) * 3);
+  padding: 0 calc(var(--forge-space) * 3);
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.forge-file-history-row:hover {
+  background: var(--forge-bg-row-hover);
+}
+
+.forge-file-history-row.forge-file-history-selected {
+  background: var(--forge-bg-selected-inactive);
+}
+
+.forge-file-history-list:focus .forge-file-history-row.forge-file-history-selected {
+  background: var(--forge-bg-selected);
+  color: var(--forge-text-selected);
+}
+
+.forge-file-history-subject {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.forge-file-history-old-path {
+  flex: none;
+  max-width: 30%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--forge-text-muted);
+}
+
+.forge-file-history-author {
+  flex: none;
+  width: calc(var(--forge-space) * 36);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--forge-text-muted);
+}
+
+.forge-file-history-date {
+  flex: none;
+  color: var(--forge-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.forge-file-history-hash {
+  flex: none;
+  font-family: var(--forge-font-code);
+  font-size: var(--forge-font-size-small);
+  color: var(--forge-text-muted);
+}

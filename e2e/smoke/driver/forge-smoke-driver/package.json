@@ -1,0 +1,21 @@
+{
+  "name": "forge-smoke-driver",
+  "displayName": "Forge Smoke Test Driver",
+  "description": "Test-only bridge for e2e/smoke: lets Playwright run commands with arguments and open files through the plugin host. Loaded only by the smoke test (THEIA_PLUGINS).",
+  "publisher": "forge-ide",
+  "version": "0.0.1",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./extension.cjs",
+  "activationEvents": [
+    "*"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  }
+}

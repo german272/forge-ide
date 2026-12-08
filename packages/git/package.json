@@ -1,0 +1,63 @@
+{
+  "private": true,
+  "name": "@forge/git",
+  "version": "0.0.0",
+  "description": "GitService (backend, system git CLI) and Git UI: Commit, Diff, gutter, branches, Push, Pull, Console (stage 5); Log + graph, rewrite, merge and conflicts, stash, shelf, annotate, file history, vscode.git facade (stage 6)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "lib/browser/git-frontend-module.js",
+  "files": [
+    "lib",
+    "src"
+  ],
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/git-frontend-module",
+      "backend": "lib/node/git-backend-module"
+    },
+    {
+      "frontend": "lib/browser/diff/diff-frontend-module"
+    },
+    {
+      "frontend": "lib/browser/branches/branches-frontend-module"
+    },
+    {
+      "frontend": "lib/browser/log/log-frontend-module"
+    },
+    {
+      "frontend": "lib/browser/rewrite/rewrite-frontend-module"
+    },
+    {
+      "frontend": "lib/browser/merge/merge-frontend-module"
+    },
+    {
+      "frontend": "lib/browser/stash/stash-frontend-module"
+    },
+    {
+      "frontend": "lib/browser/annotate/annotate-frontend-module"
+    },
+    {
+      "frontend": "lib/browser/facade/facade-frontend-module"
+    },
+    {
+      "frontendElectron": "lib/electron-browser/git-electron-frontend-module"
+    }
+  ],
+  "dependencies": {
+    "@forge/core": "0.0.0",
+    "@forge/layout": "0.0.0",
+    "@forge/projects": "0.0.0",
+    "@forge/tree": "0.0.0",
+    "@theia/core": "1.77.1",
+    "@theia/editor": "1.77.1",
+    "@theia/filesystem": "1.77.1",
+    "@theia/monaco": "1.77.1",
+    "@theia/monaco-editor-core": "1.108.201",
+    "@theia/workspace": "1.77.1"
+  },
+  "exports": {
+    ".": "./lib/browser/git-frontend-module.js",
+    "./package.json": "./package.json",
+    "./lib/*": "./lib/*.js"
+  }
+}
