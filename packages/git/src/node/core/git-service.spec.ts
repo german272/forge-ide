@@ -249,6 +249,48 @@ describe('GitService (integration with real git)', function (): void {
             assert.ok(skipped.ok, skipped.error);
         });
 
+        it('cancelCommit stops a slow hook with its child processes; nothing is committed', async () => {
+            const root = initRepo();
+            writeFile(root, 'a.txt', 'a\n');
+            commitAll(root, 'init');
+            const pidFile = path.join(tempDir('forge-hook-pid-'), 'pid');
+            const hook = path.join(root, '.git', 'hooks', 'pre-commit');
+            // A hook that starts a long child (like lint-staged → eslint) and waits for it.
+            fs.writeFileSync(hook, `#!/bin/sh\nsleep 30 &\necho $! > '${pidFile}'\nwait\n`, { mode: 0o755 });
+            await service.openProject(root);
+            writeFile(root, 'a.txt', 'b\n');
+            const started = Date.now();
+            const pending = service.commit({ repo: root, message: 'x', amend: false, runHooks: true, files: [{ path: 'a.txt' }] });
+            await waitFor(() => fs.existsSync(pidFile) && fs.readFileSync(pidFile, 'utf8').trim().length > 0);
+            const childPid = Number(fs.readFileSync(pidFile, 'utf8').trim());
+            service.cancelCommit(root);
+            const result = await pending;
+            assert.strictEqual(result.ok, false);
+            assert.strictEqual(result.cancelled, true);
+            assert.ok(Date.now() - started < 10_000, 'did not wait for the hook');
+            assert.strictEqual(git(root, 'rev-list', '--count', 'HEAD').trim(), '1');
+            assert.deepStrictEqual(await changes(root), ['.M a.txt'], 'nothing was committed or staged');
+            await waitFor(() => {
+                try {
+                    process.kill(childPid, 0);
+                    return false;
+                } catch {
+                    return true;
+                }
+            });
+        });
+
+        it('cancelCommit without a running commit does nothing', async () => {
+            const root = initRepo();
+            writeFile(root, 'a.txt', 'a\n');
+            commitAll(root, 'init');
+            await service.openProject(root);
+            service.cancelCommit(root);
+            writeFile(root, 'a.txt', 'b\n');
+            const result = await service.commit({ repo: root, message: 'after', amend: false, runHooks: true, files: [{ path: 'a.txt' }] });
+            assert.ok(result.ok, result.error);
+        });
+
         it('finds TODOs in the added lines that would be committed', async () => {
             const root = initRepo();
             writeFile(root, 'a.ts', 'const a = 1;\n// TODO old\n');

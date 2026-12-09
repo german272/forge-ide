@@ -153,7 +153,7 @@ describe('project registry', () => {
             assert.deepStrictEqual(registry.configure({ warmLimit: 1, hibernateAfterMs: 1000 }), effects({ destroy: [ids.a, ids.b] }));
             assert.deepStrictEqual(registry.settings, { warmLimit: 1, hibernateAfterMs: 1000 });
             assert.deepStrictEqual(registry.configure({ warmLimit: -5, hibernateAfterMs: Number.NaN }).destroy, [ids.c]);
-            assert.deepStrictEqual(registry.settings, { warmLimit: 0, hibernateAfterMs: 600_000 });
+            assert.deepStrictEqual(registry.settings, { warmLimit: 0, hibernateAfterMs: 0 });
         });
     });
 

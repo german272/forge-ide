@@ -373,6 +373,10 @@ export class GitService {
         return this.entry(request.repo).commits.commit(request);
     }
 
+    cancelCommit(repo: string): void {
+        this.repos.get(repo)?.commits.cancel();
+    }
+
     async getHeadMessage(repo: string): Promise<string | undefined> {
         return this.entry(repo).commits.headMessage();
     }

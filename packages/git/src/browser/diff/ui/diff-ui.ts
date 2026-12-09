@@ -9,6 +9,7 @@ import {
 } from '../../../common/git-preferences.js';
 import { CommitSelection, GitOpenDiffArgs, GitRepositories } from '../../git-frontend-api.js';
 import type { DiffUi, DiffUiHooks } from '../diff-api.js';
+import { DiffLook } from './diff-look.js';
 import { DiffSession, DiffSessionServices, DiffViewState } from './diff-session.js';
 
 const PREFERENCE_OF: Record<keyof DiffViewState, string> = {
@@ -27,6 +28,7 @@ export function createDiffUi(container: interfaces.Container, hooks: DiffUiHooks
 class DiffUiImpl implements DiffUi {
 
     protected readonly sessions = new Map<EditorWidget, DiffSession>();
+    protected readonly looks = new Map<EditorWidget, DiffLook>();
     protected readonly preferences: PreferenceService;
     protected readonly services: DiffSessionServices;
     protected viewState: DiffViewState;
@@ -67,6 +69,22 @@ class DiffUiImpl implements DiffUi {
 
     isAttached(widget: EditorWidget): boolean {
         return this.sessions.has(widget);
+    }
+
+    attachLook(widget: EditorWidget): void {
+        const editor = widget.editor;
+        if (this.sessions.has(widget) || this.looks.has(widget) || !(editor instanceof MonacoDiffEditor) || widget.isDisposed) {
+            return;
+        }
+        const look = new DiffLook(widget.node, editor.diffEditor);
+        // Theia re-applies the diffEditor.* preferences when the language changes.
+        const languageListener = editor.onLanguageChanged(() => look.applyOptions());
+        this.looks.set(widget, look);
+        widget.disposed.connect(() => {
+            this.looks.delete(widget);
+            languageListener.dispose();
+            look.dispose();
+        });
     }
 
     navigate(widget: EditorWidget, direction: 1 | -1): void {

@@ -12,6 +12,7 @@ import { layoutHunkAnchors } from '../logic/hunk-anchors.js';
 import {
     DEFAULT_LEFT_REF, DiffSides, joinRepoPath, resolveDiffSides, revisionLabel, shortOid, WORKING_COPY
 } from '../logic/revision-query.js';
+import { DiffLook } from './diff-look.js';
 import { button, element } from './dom.js';
 
 /** The remembered toolbar toggles (DIFF_* preferences), shared by all diff editors. */
@@ -56,6 +57,7 @@ export class DiffSession implements Disposable {
     protected readonly leftLabel: HTMLElement;
     protected readonly rightLabel: HTMLElement;
     protected progress: HTMLElement | undefined;
+    protected readonly look: DiffLook;
 
     protected readonly large: boolean;
     protected diffComputed = false;
@@ -121,6 +123,8 @@ export class DiffSession implements Disposable {
             this.header.remove();
             node.classList.remove('forge-diff-editor');
         }));
+        this.look = new DiffLook(node, this.diff);
+        this.toDispose.push(this.look);
         this.installResizeHook();
         this.trackFocus();
 
@@ -204,6 +208,7 @@ export class DiffSession implements Disposable {
             maxComputationTime: this.large ? 0 : undefined
         };
         this.diff.updateOptions(options);
+        this.look.applyOptions();
         setPressed(this.sideBySideButton, state.sideBySide, 'aria-checked');
         setPressed(this.unifiedButton, !state.sideBySide, 'aria-checked');
         setPressed(this.whitespaceButton, state.ignoreWhitespace, 'aria-pressed');
@@ -442,7 +447,7 @@ class HunkCheckbox implements monaco.editor.IGlyphMarginWidget {
         protected readonly selection: CommitSelection,
         protected readonly file: string
     ) {
-        this.node = element('div', 'forge-diff-hunk-checkbox', element('span', 'codicon codicon-check'));
+        this.node = element('div', 'forge-diff-hunk-checkbox', element('div', 'forge-diff-hunk-box', element('span', 'codicon codicon-check')));
         this.node.setAttribute('role', 'checkbox');
         this.node.dataset.hunkId = hunk.id;
         this.node.tabIndex = 0;

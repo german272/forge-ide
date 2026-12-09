@@ -123,5 +123,9 @@
 | Stop | `Ctrl+F2` | `⌘F2` | `forge.run.stop` |  | 3 |  |
 | Rename (symbol in editor) | `Shift+F6` | `⇧F6` | `editor.action.rename` | `editorHasRenameProvider && editorTextFocus && !editorReadonly` | 1 |  |
 | Rename (file in the project tree) | `Shift+F6` | `⇧F6` | `file.rename` | `filesExplorerFocus` | 1 |  |
+| Duplicate line or selection | `Ctrl+D` | `⌘D` | `editor.action.duplicateSelection` | `editorTextFocus && !editorReadonly` | 1 | Replaces VS Code's Cmd+D (next occurrence), which moves to Ctrl+G / Alt+J as in WebStorm. |
+| Show Diff (Commit tool window) | `Ctrl+D` | `⌘D` | `forge.git.commitView.showDiff` | `forgeCommitTreeFocus` | 5 |  |
+| Add selection for next occurrence | `Alt+J` | `⌃G` | `editor.action.addSelectionToNextFindMatch` | `editorFocus` | 1 |  |
+| Go to line | `Ctrl+G` | `⌘L` | `editor.action.gotoLine` | `editorFocus` | 1 |  |
 | Settings | `Ctrl+Alt+S` | `⌘,` | `preferences:open` |  | 1 |  |
 <!-- keymap-table:end -->

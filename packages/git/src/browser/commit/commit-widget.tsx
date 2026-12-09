@@ -11,6 +11,8 @@ import {
     COMMIT_CHECK_TODO_PREFERENCE, COMMIT_OPTIMIZE_IMPORTS_PREFERENCE, COMMIT_REFORMAT_PREFERENCE, COMMIT_RUN_HOOKS_PREFERENCE
 } from '../../common/git-preferences.js';
 import { CommitActions } from './commit-actions.js';
+import { CommitProgress, formatElapsed, shouldNotifyCommitEnd } from './commit-progress.js';
+import { CommitProgressStrip } from './commit-progress-strip.js';
 import type { CommitServices } from './commit-services.js';
 import { buildCommitRows, CommitRow, CommitTreeFile, CommitTreeList, summaryText, UNVERSIONED_LIST_ID } from './commit-tree.js';
 import { COMMIT_VIEW_CONTEXT_MENU, COMMIT_VIEW_ID, CommitView, CommitViewContextKeys } from './commit-view-api.js';
@@ -66,6 +68,8 @@ export class CommitWidget extends ReactWidget implements CommitView {
     /** The HEAD message Amend put into the empty field (cleared again when Amend is unticked). */
     protected amendFilled: string | undefined;
     protected busy = false;
+    /** The running commit (strip above the message); undefined when idle. */
+    protected progress: CommitProgress | undefined;
     protected optionsOpen = false;
     protected dropTargetId: string | undefined;
     protected revealIndex: number | undefined;
@@ -160,19 +164,54 @@ export class CommitWidget extends ReactWidget implements CommitView {
             return;
         }
         this.busy = true;
+        const progress = new CommitProgress();
+        this.progress = progress;
+        const stopListening = progress.onChange(() => {
+            if (progress.finished) {
+                stopListening();
+                this.notifyCommitEnd(progress);
+            }
+        });
         this.update();
         try {
-            const ok = await this.actions.commit({ message: this.messageElement?.value ?? '', amend: this.amend, push });
+            const ok = await this.actions.commit({ message: this.messageElement?.value ?? '', amend: this.amend, push }, progress);
             if (ok) {
-                if (this.messageElement) {
-                    this.messageElement.value = '';
+                // The message stays in the field as a starting point for the next commit; selected while
+                // the field has the focus, so typing replaces it at once.
+                const field = this.messageElement;
+                if (field && document.activeElement === field) {
+                    field.select();
                 }
                 this.amend = false;
                 this.amendFilled = undefined;
             }
         } finally {
+            stopListening();
+            this.progress = undefined;
             this.busy = false;
             this.update();
+        }
+    }
+
+    /** Long checks while the user is elsewhere: an OS notification when the commit is done or failed. */
+    protected notifyCommitEnd(progress: CommitProgress): void {
+        if (typeof Notification === 'undefined' || !shouldNotifyCommitEnd(progress.outcome, progress.elapsedMs, document.hasFocus())) {
+            return;
+        }
+        const committed = progress.outcome === 'committed';
+        try {
+            const notification = new Notification(committed ? 'Commit finished' : 'Commit failed', {
+                body: committed
+                    ? `Checks and commit took ${formatElapsed(progress.elapsedMs)}.`
+                    : 'A check or git hook rejected the commit. Open Forge to see the output.',
+                tag: 'forge-commit'
+            });
+            notification.onclick = () => {
+                window.focus();
+                notification.close();
+            };
+        } catch (error) {
+            console.warn('Forge git: could not show an OS notification', error);
         }
     }
 
@@ -843,6 +882,7 @@ export class CommitWidget extends ReactWidget implements CommitView {
         const ctrl = isMac() ? '⌘' : 'Ctrl+';
         return (
             <div className='forge-commit-panel'>
+                {this.progress ? <CommitProgressStrip progress={this.progress} /> : undefined}
                 <div className='forge-commit-panel-row'>
                     <label className='forge-commit-amend'>
                         <input type='checkbox' checked={this.amend} onChange={this.onAmendChange} disabled={this.busy} />

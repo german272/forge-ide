@@ -173,7 +173,9 @@ export class ForgeTitleBar extends ReactWidget {
                 event.preventDefault();
                 this.dropTab(tab.id, this.isLeftHalf(event));
             }}>
-            <span className='forge-project-dot' style={{ backgroundColor: `var(${tab.colorToken})` }} aria-hidden='true' />
+            <span className='forge-project-avatar' style={{ backgroundColor: `var(${tab.colorToken})` }} aria-hidden='true'>
+                {tab.avatar ?? (Array.from(tab.name)[0] ?? '?').toUpperCase()}
+            </span>
             <span className='forge-project-name'>{tab.name}</span>
             {tab.dirty && <span className='forge-project-indicator forge-project-dirty' title='Uncommitted changes' />}
             {tab.failed && <span className='forge-project-indicator forge-project-failed' title='A background command failed' />}

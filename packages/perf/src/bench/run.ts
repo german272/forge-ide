@@ -55,6 +55,22 @@ function parseArgs(argv: readonly string[]): BenchArgs {
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
+/** Wall time of the phases of one run, printed after it: where a slow benchmark spends its time. */
+class PhaseTimer {
+    protected last = Date.now();
+    protected readonly phases: string[] = [];
+
+    done(name: string): void {
+        const now = Date.now();
+        this.phases.push(`${name} ${((now - this.last) / 1000).toFixed(1)} s`);
+        this.last = now;
+    }
+
+    summary(): string {
+        return this.phases.join(', ');
+    }
+}
+
 /** Opens `file` through Quick Open, types into it and returns input→next-frame latencies. */
 async function measureTyping(launched: LaunchedApp, file: string, keystrokes: number): Promise<number[]> {
     const { window } = launched;
@@ -90,6 +106,7 @@ async function runOnce(args: BenchArgs, scenario: Scenario): Promise<Metrics> {
     const mtimeBefore = fs.existsSync(targetFile) ? fs.statSync(targetFile).mtimeMs : undefined;
     // Own profile folder: the stage 4 cold start relaunches with the same session.
     const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-bench-'));
+    const phases = new PhaseTimer();
     const launched = await launchForge({ workspace: args.workspace, plugins: scenario === 'plugins', profileDir });
     let projectsOpened = false;
     try {
@@ -99,9 +116,11 @@ async function runOnce(args: BenchArgs, scenario: Scenario): Promise<Metrics> {
             coldStartMs: interactiveAt - launched.launchStartedAt,
             rendererBootMs: interactiveAt - firstMark
         };
+        phases.done('start');
         await sleep(args.settleMs);
         await waitForMemorySettled(launched.app, launched.window);
         const memory = await sampleMemory(launched.app);
+        phases.done('memory');
         metrics.memoryTreeRssMb = memory.processTreeRssMb;
         metrics.memoryElectronMb = memory.electronWorkingSetMb;
         if (memory.footprintMb !== undefined) {
@@ -113,6 +132,7 @@ async function runOnce(args: BenchArgs, scenario: Scenario): Promise<Metrics> {
                 metrics.inputLatencyP50Ms = percentile(latencies, 50);
                 metrics.inputLatencyP95Ms = percentile(latencies, 95);
             }
+            phases.done('typing');
         }
         if (args.interactive) {
             try {
@@ -120,6 +140,7 @@ async function runOnce(args: BenchArgs, scenario: Scenario): Promise<Metrics> {
             } catch (error) {
                 console.warn(`  search benchmark skipped: ${(error as Error).message}`);
             }
+            phases.done('search');
             try {
                 const terminal = await benchTerminal(launched.window);
                 for (const [key, value] of Object.entries(terminal)) {
@@ -130,6 +151,7 @@ async function runOnce(args: BenchArgs, scenario: Scenario): Promise<Metrics> {
             } catch (error) {
                 console.warn(`  terminal benchmark skipped: ${(error as Error).message}`);
             }
+            phases.done('terminal');
             if (args.projects) {
                 try {
                     const projects = await benchProjects(launched, metrics.memoryFootprintMb, args.settleMs);
@@ -144,16 +166,20 @@ async function runOnce(args: BenchArgs, scenario: Scenario): Promise<Metrics> {
                 } catch (error) {
                     console.warn(`  projects benchmark skipped: ${(error as Error).message}`);
                 }
+                phases.done('projects');
             }
         }
         await killForge(launched);
+        phases.done('quit');
         if (projectsOpened) {
             try {
                 metrics.coldStart5ProjectsMs = await coldStartWithSession(args, scenario, profileDir);
             } catch (error) {
                 console.warn(`  5-project cold start skipped: ${(error as Error).message}`);
             }
+            phases.done('5-project start');
         }
+        console.log(`  phases: ${phases.summary()}`);
         return metrics;
     } finally {
         await killForge(launched);

@@ -67,6 +67,8 @@ export class ProjectManager {
     protected hostOptions: ProjectHostOptions | undefined;
     protected changeScheduled = false;
     protected hibernationTimer: ReturnType<typeof setInterval> | undefined;
+    /** Set by the test hook (benchmarks): wins over the settings the views send from preferences. */
+    protected testSettings: ProjectsSettings | undefined;
     protected recovering = false;
     protected windowClosing = false;
     protected windowCloseConfirmed = false;
@@ -217,7 +219,7 @@ export class ProjectManager {
     }
 
     configure(settings: ProjectsSettings): void {
-        this.apply(this.registry.configure(settings));
+        this.apply(this.registry.configure(this.testSettings ?? settings));
     }
 
     openInProject(projectId: string, request: OpenUriRequest, startedAt: number = Date.now()): void {
@@ -432,7 +434,10 @@ export class ProjectManager {
             activate: async id => this.activate(id),
             hibernate: id => this.hibernate(id),
             close: id => this.close(id),
-            configure: settings => this.configure(settings),
+            configure: settings => {
+                this.testSettings = settings;
+                this.configure(settings);
+            },
             forgeHome: () => this.home.baseDir
         };
     }

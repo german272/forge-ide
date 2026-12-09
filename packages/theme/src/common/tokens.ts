@@ -42,7 +42,12 @@ export const COLOR_TOKEN_NAMES = [
     'project-3',
     'project-4',
     'project-5',
-    'project-6'
+    'project-6',
+    'diff-modified',
+    'diff-modified-word',
+    'diff-added',
+    'diff-added-word',
+    'diff-deleted'
 ] as const;
 
 export type ColorTokenName = typeof COLOR_TOKEN_NAMES[number];
@@ -82,12 +87,17 @@ export const COLOR_TOKENS: Readonly<Record<ColorTokenName, ColorTokenSpec>> = {
     'error': { description: 'Error, failed', defaults: 'editorError.foreground' },
     'info': { description: 'Information', defaults: 'editorInfo.foreground' },
     'shadow': { description: 'Popup shadow colour', defaults: 'widget.shadow' },
-    'project-1': { description: 'Project tab dot and Recent Projects avatar, colour 1 of 6 (white text on it)', defaults: 'terminal.ansiBlue' },
-    'project-2': { description: 'Project tab dot and Recent Projects avatar, colour 2 of 6 (white text on it)', defaults: 'terminal.ansiGreen' },
-    'project-3': { description: 'Project tab dot and Recent Projects avatar, colour 3 of 6 (white text on it)', defaults: 'terminal.ansiYellow' },
-    'project-4': { description: 'Project tab dot and Recent Projects avatar, colour 4 of 6 (white text on it)', defaults: 'terminal.ansiMagenta' },
-    'project-5': { description: 'Project tab dot and Recent Projects avatar, colour 5 of 6 (white text on it)', defaults: 'terminal.ansiRed' },
-    'project-6': { description: 'Project tab dot and Recent Projects avatar, colour 6 of 6 (white text on it)', defaults: 'terminal.ansiCyan' }
+    'project-1': { description: 'Project tab and Recent Projects avatar, colour 1 of 6 (white text on it)', defaults: 'terminal.ansiBlue' },
+    'project-2': { description: 'Project tab and Recent Projects avatar, colour 2 of 6 (white text on it)', defaults: 'terminal.ansiGreen' },
+    'project-3': { description: 'Project tab and Recent Projects avatar, colour 3 of 6 (white text on it)', defaults: 'terminal.ansiYellow' },
+    'project-4': { description: 'Project tab and Recent Projects avatar, colour 4 of 6 (white text on it)', defaults: 'terminal.ansiMagenta' },
+    'project-5': { description: 'Project tab and Recent Projects avatar, colour 5 of 6 (white text on it)', defaults: 'terminal.ansiRed' },
+    'project-6': { description: 'Project tab and Recent Projects avatar, colour 6 of 6 (white text on it)', defaults: 'terminal.ansiCyan' },
+    'diff-modified': { description: 'Diff: changed lines on both sides and the ribbon between them (WebStorm blue)', defaults: transparent('editorGutter.modifiedBackground', 0.2) },
+    'diff-modified-word': { description: 'Diff: changed words inside changed lines', defaults: transparent('editorGutter.modifiedBackground', 0.45) },
+    'diff-added': { description: 'Diff: added lines and their ribbon', defaults: 'diffEditor.insertedLineBackground' },
+    'diff-added-word': { description: 'Diff: added text inside added lines', defaults: 'diffEditor.insertedTextBackground' },
+    'diff-deleted': { description: 'Diff: deleted lines and their ribbon (grey, never red)', defaults: transparent('descriptionForeground', 0.18) }
 };
 
 /** Size, typography and motion tokens (CSS only), with their values. */

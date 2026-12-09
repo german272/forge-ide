@@ -115,7 +115,12 @@ export const FORGE_DARK: ForgePalette = {
         'project-3': '#A87F28',
         'project-4': '#7A5CC9',
         'project-5': '#B4545E',
-        'project-6': '#2F8A8F'
+        'project-6': '#2F8A8F',
+        'diff-modified': '#3574F033',
+        'diff-modified-word': '#3574F070',
+        'diff-added': '#5FAD652E',
+        'diff-added-word': '#5FAD6566',
+        'diff-deleted': '#9DA0A82B'
     },
     editor: {
         lineHighlight: '#1D1F24',
@@ -214,7 +219,12 @@ export const FORGE_LIGHT: ForgePalette = {
         'project-3': '#A87F28',
         'project-4': '#7A5CC9',
         'project-5': '#B4545E',
-        'project-6': '#2F8A8F'
+        'project-6': '#2F8A8F',
+        'diff-modified': '#3574F024',
+        'diff-modified-word': '#3574F05C',
+        'diff-added': '#208A3C21',
+        'diff-added-word': '#208A3C4D',
+        'diff-deleted': '#6C707E24'
     },
     editor: {
         lineHighlight: '#F5F8FE',

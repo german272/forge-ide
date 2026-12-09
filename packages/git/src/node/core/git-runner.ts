@@ -18,7 +18,15 @@ export interface GitRunOptions {
     readonly timeoutMs?: number;
     /** Called with the Console entry id once the command started (askpass adds info lines to it). */
     readonly onConsoleEntry?: (entryId: number) => void;
+    /**
+     * Abort = stop git and everything it started (hooks: husky, lint-staged, test runners): git runs in its
+     * own process group, which gets SIGTERM, then SIGKILL after CANCEL_KILL_AFTER_MS.
+     */
+    readonly signal?: AbortSignal;
 }
+
+export const CANCEL_KILL_AFTER_MS = 2000;
+export const CANCELLED_TEXT = '\nCancelled\n';
 
 export interface GitRunResult {
     readonly code: number;
@@ -85,12 +93,39 @@ export function runGit(options: GitRunOptions): Promise<GitRunResult> {
             const buffer = Buffer.concat(stdout);
             resolve({ code, stdout: buffer.toString('utf8'), stdoutBuffer: buffer, stderr, durationMs });
         };
+        const signal = options.signal;
+        if (signal?.aborted) {
+            finish(-1, CANCELLED_TEXT);
+            return;
+        }
         let child: ReturnType<typeof spawn>;
         try {
-            child = spawn('git', args, { cwd: options.cwd, env: gitEnv(options.env), stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
+            child = spawn('git', args, {
+                cwd: options.cwd, env: gitEnv(options.env), stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true, detached: signal !== undefined
+            });
         } catch (error) {
             finish(-1, String(error));
             return;
+        }
+        if (signal) {
+            let killTimer: ReturnType<typeof setTimeout> | undefined;
+            const killGroup = (sig: NodeJS.Signals): void => {
+                try {
+                    process.kill(-child.pid!, sig);
+                } catch {
+                    child.kill(sig);
+                }
+            };
+            const onAbort = (): void => {
+                stderr += CANCELLED_TEXT;
+                killGroup('SIGTERM');
+                killTimer = setTimeout(() => killGroup('SIGKILL'), CANCEL_KILL_AFTER_MS);
+            };
+            signal.addEventListener('abort', onAbort, { once: true });
+            child.on('close', () => {
+                signal.removeEventListener('abort', onAbort);
+                clearTimeout(killTimer);
+            });
         }
         if (options.timeoutMs !== undefined) {
             timer = setTimeout(() => {

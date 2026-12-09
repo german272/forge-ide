@@ -153,7 +153,16 @@
 
 /* ------------------------------------------------------------------ hunk checkbox (glyph margin) */
 
+/* Monaco sizes the widget node itself (lane width × line height, inline styles): the node is a
+   transparent slot and the box is drawn inside it, centred on the line. */
 .monaco-editor .forge-diff-hunk-checkbox {
+    display: grid;
+    place-items: center;
+    background: transparent;
+    cursor: pointer;
+}
+
+.monaco-editor .forge-diff-hunk-box {
     box-sizing: border-box;
     width: calc(var(--forge-space) * 3.5);
     height: calc(var(--forge-space) * 3.5);
@@ -163,24 +172,29 @@
     box-shadow: inset 0 0 0 1px var(--forge-text-muted);
     background: var(--forge-bg);
     color: var(--forge-accent-foreground);
-    cursor: pointer;
 }
 
-.monaco-editor .forge-diff-hunk-checkbox .codicon {
+.monaco-editor .forge-diff-hunk-box .codicon {
     font-size: calc(var(--forge-space) * 2.75);
     visibility: hidden;
 }
 
-.monaco-editor .forge-diff-hunk-checkbox.forge-diff-hunk-included {
+.monaco-editor .forge-diff-hunk-included .forge-diff-hunk-box {
     background: var(--forge-accent);
     box-shadow: inset 0 0 0 1px var(--forge-accent);
 }
 
-.monaco-editor .forge-diff-hunk-checkbox.forge-diff-hunk-included .codicon {
+.monaco-editor .forge-diff-hunk-included .forge-diff-hunk-box .codicon {
     visibility: visible;
 }
 
-.monaco-editor .forge-diff-hunk-checkbox:focus-visible {
+/* The ring goes around the box, not the whole slot. Beats the theme's global ring for
+   [role="checkbox"] (polish.css, specificity 0,5,0). */
+:root:root .monaco-editor .forge-diff-hunk-checkbox[role="checkbox"]:is(:focus, :focus-visible) {
+    outline: none;
+}
+
+.monaco-editor .forge-diff-hunk-checkbox:focus-visible .forge-diff-hunk-box {
     outline: var(--forge-focus-ring);
     outline-offset: 1px;
 }
@@ -214,4 +228,95 @@
 @keyframes forge-diff-progress {
     from { transform: translateX(-100%); }
     to { transform: translateX(333%); }
+}
+
+/*
+ * WebStorm look of every Monaco diff editor (ui/diff-look.ts): changed blocks blue on both sides with
+ * brighter changed words, added green, deleted grey, never red; curved ribbons between the sides.
+ * Monaco's own colours, +/- signs and hatched filler are switched off here. Monaco declares its colour
+ * variables on .monaco-editor / .monaco-diff-editor themselves, so the overrides go there too.
+ */
+.forge-diff-look .monaco-diff-editor,
+.forge-diff-look .monaco-editor {
+    --vscode-diffEditor-insertedLineBackground: transparent;
+    --vscode-diffEditor-insertedTextBackground: transparent;
+    --vscode-diffEditor-removedLineBackground: transparent;
+    --vscode-diffEditor-removedTextBackground: transparent;
+    --vscode-diffEditorGutter-insertedLineBackground: transparent;
+    --vscode-diffEditorGutter-removedLineBackground: transparent;
+    --vscode-diffEditor-diagonalFill: transparent;
+}
+
+/* Unified mode: the old lines of a block are view zones Monaco paints itself; grey as deleted lines. */
+.forge-diff-look .monaco-diff-editor:not(.side-by-side),
+.forge-diff-look .monaco-diff-editor:not(.side-by-side) .monaco-editor {
+    --vscode-diffEditor-removedLineBackground: var(--forge-diff-deleted);
+    --vscode-diffEditorGutter-removedLineBackground: var(--forge-diff-deleted);
+}
+
+.forge-diff-look .monaco-editor .forge-diff-modified {
+    background: var(--forge-diff-modified);
+}
+
+.forge-diff-look .monaco-editor .forge-diff-added {
+    background: var(--forge-diff-added);
+}
+
+.forge-diff-look .monaco-editor .forge-diff-deleted {
+    background: var(--forge-diff-deleted);
+}
+
+.forge-diff-look .monaco-editor .forge-diff-word {
+    background: var(--forge-diff-modified-word);
+}
+
+/* A plain divider instead of Monaco's shadows. */
+.forge-diff-look .monaco-diff-editor.side-by-side .editor.original,
+.forge-diff-look .monaco-diff-editor.side-by-side .editor.modified {
+    box-shadow: none;
+}
+
+.forge-diff-ribbons {
+    position: absolute;
+    top: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.forge-diff-ribbon.forge-diff-modified {
+    fill: var(--forge-diff-modified);
+}
+
+.forge-diff-ribbon.forge-diff-added {
+    fill: var(--forge-diff-added);
+}
+
+.forge-diff-ribbon.forge-diff-deleted {
+    fill: var(--forge-diff-deleted);
+}
+
+/* Monaco's hunk gutter sits in the gap over the ribbons: always visible », no vertical rule. */
+.forge-diff-look .monaco-diff-editor > .gutter {
+    z-index: 1;
+    background: transparent;
+}
+
+.forge-diff-look .monaco-diff-editor .gutter .gutterItem {
+    opacity: 1;
+}
+
+.forge-diff-look .monaco-diff-editor .gutter .gutterItem .background {
+    display: none;
+}
+
+.forge-diff-look .monaco-diff-editor .gutter .gutterItem:has(.codicon-blank) {
+    display: none;
+}
+
+.forge-diff-look .monaco-diff-editor .gutter .codicon-arrow-right::before {
+    content: '»';
+    font-family: var(--forge-font-ui);
+    font-size: calc(var(--forge-font-size) + 3px);
+    font-weight: 600;
+    line-height: var(--forge-icon-size);
 }

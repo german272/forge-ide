@@ -63,6 +63,7 @@ export async function hibernateProject(app: ElectronApplication, id: string): Pr
     await app.evaluate(async (_electron, projectId) => (globalThis as HookGlobal).__forgeProjectsTest!.hibernate(projectId), id);
 }
 
+/** Pins the warm limit and hibernation for the run: the views' preference defaults no longer override them. */
 export async function configureProjects(app: ElectronApplication, settings: { warmLimit: number; hibernateAfterMs: number }): Promise<void> {
     await app.evaluate((_electron, value) => (globalThis as HookGlobal).__forgeProjectsTest!.configure(value), settings);
 }

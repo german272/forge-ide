@@ -19,6 +19,8 @@ export interface DiffUi {
      */
     attach(widget: EditorWidget, args: GitOpenDiffArgs): void;
     isAttached(widget: EditorWidget): boolean;
+    /** Only the WebStorm look (colours, ribbons) for other diff editors: Compare With, Local History, shelves. */
+    attachLook(widget: EditorWidget): void;
     /** F7 / Shift+F7. */
     navigate(widget: EditorWidget, direction: 1 | -1): void;
 }

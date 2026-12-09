@@ -95,8 +95,8 @@
   font: inherit;
 }
 
-.forge-branches-search:focus,
-.forge-branches-search:focus-visible {
+/* The box around the input already shows focus. Beats the theme's global ring (polish.css, specificity 0,5,0). */
+:root:root .forge-branches-popup .forge-branches-search-box .forge-branches-search:is(:focus, :focus-visible) {
   outline: none;
 }
 

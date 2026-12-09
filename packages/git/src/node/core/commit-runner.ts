@@ -21,6 +21,9 @@ const HOOKS = ['pre-commit', 'prepare-commit-msg', 'commit-msg'];
  */
 export class CommitRunner {
 
+    /** Commits started and not finished yet (queued or running); cancel() aborts them all. */
+    protected readonly running = new Set<AbortController>();
+
     constructor(protected readonly handle: GitRepositoryHandle, protected readonly content: GitContent) { }
 
     async commit(request: GitCommitRequest): Promise<GitCommitResult> {
@@ -30,15 +33,35 @@ export class CommitRunner {
         if (request.files.length === 0 && !request.amend) {
             return { ok: false, error: 'No files selected to commit' };
         }
-        return this.handle.write(() => this.doCommit(request), { refs: true });
+        const controller = new AbortController();
+        this.running.add(controller);
+        try {
+            const result = await this.handle.write(() => this.doCommit(request, controller.signal), { refs: true });
+            return controller.signal.aborted && !result.ok ? { ok: false, cancelled: true, error: 'Commit cancelled' } : result;
+        } finally {
+            this.running.delete(controller);
+        }
     }
 
-    protected async doCommit(request: GitCommitRequest): Promise<GitCommitResult> {
+    /**
+     * Stops the running commit: git and its hooks are killed, nothing is committed (the temporary index
+     * goes away, the real index is untouched). A commit that already finished stays.
+     */
+    cancel(): void {
+        for (const controller of this.running) {
+            controller.abort();
+        }
+    }
+
+    protected async doCommit(request: GitCommitRequest, signal: AbortSignal): Promise<GitCommitResult> {
+        if (signal.aborted) {
+            return { ok: false, cancelled: true, error: 'Commit cancelled' };
+        }
         const tempDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'forge-commit-'));
         try {
             const env = { GIT_INDEX_FILE: path.join(tempDir, 'index') };
             const run = (args: readonly string[], options: { input?: string; log?: 'full' | 'background' | 'none' } = {}): Promise<GitRunResult> =>
-                this.handle.run(args, { env, input: options.input, log: options.log ?? 'full' });
+                this.handle.run(args, { env, input: options.input, log: options.log ?? 'full', signal });
 
             const head = await this.content.headOid();
             const readTree = await run(head ? ['read-tree', 'HEAD'] : ['read-tree', '--empty']);
@@ -109,7 +132,13 @@ export class CommitRunner {
             if (!request.runHooks) {
                 commitArgs.push('--no-verify');
             }
+            if (signal.aborted) {
+                return { ok: false, cancelled: true, error: 'Commit cancelled' };
+            }
             const commit = await run(commitArgs);
+            if (signal.aborted && commit.code !== 0) {
+                return { ok: false, cancelled: true, error: 'Commit cancelled' };
+            }
             if (commit.code !== 0) {
                 const output = combinedOutput(commit);
                 const hookFailed = request.runHooks && !/nothing to commit|nothing added to commit|no changes added to commit/i.test(output)

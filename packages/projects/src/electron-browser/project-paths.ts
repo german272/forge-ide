@@ -64,15 +64,15 @@ export function projectIdFromSearch(search: string): string | undefined {
     return id ? id : undefined;
 }
 
-function positiveInteger(value: unknown, fallback: number): number {
-    return typeof value === 'number' && Number.isFinite(value) ? Math.max(1, Math.floor(value)) : fallback;
+function integerAtLeast(min: number, value: unknown, fallback: number): number {
+    return typeof value === 'number' && Number.isFinite(value) ? Math.max(min, Math.floor(value)) : fallback;
 }
 
-/** Preference values → settings for main (min 1, integers, defaults for garbage). */
+/** Preference values → settings for main (integers, warm limit min 1, hibernation 0 = never, defaults for garbage). */
 export function projectsSettings(warmLimit: unknown, hibernateAfterMinutes: unknown): ProjectsSettings {
     return {
-        warmLimit: positiveInteger(warmLimit, DEFAULT_PROJECTS_SETTINGS.warmLimit),
-        hibernateAfterMs: positiveInteger(hibernateAfterMinutes, DEFAULT_PROJECTS_SETTINGS.hibernateAfterMs / 60_000) * 60_000
+        warmLimit: integerAtLeast(1, warmLimit, DEFAULT_PROJECTS_SETTINGS.warmLimit),
+        hibernateAfterMs: integerAtLeast(0, hibernateAfterMinutes, DEFAULT_PROJECTS_SETTINGS.hibernateAfterMs / 60_000) * 60_000
     };
 }
 

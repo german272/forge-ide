@@ -62,6 +62,30 @@ const BENCH_SETTINGS = {
 
 let lastLaunchEnv: Record<string, string> = {};
 
+/** Our args start after this marker; the loader drops everything before it from argv. */
+const LOADER_MARK = '--forge-bench';
+
+/**
+ * With `executablePath`, Playwright does not inject its Electron loader, so the app became ready and opened
+ * its windows while Playwright was still connecting; about one launch in ten then attached to a page in the
+ * middle of a navigation and `electron.launch` hung until its timeout (and left the app running). This
+ * loader requires Playwright's own (it holds `ready` until Playwright says go) and then gives Theia the argv
+ * of a plain `electron <main> …args` start.
+ */
+function writeLaunchLoader(tempDir: string): string {
+    const playwrightLoader = path.join(path.dirname(requireFromHere.resolve('playwright-core/package.json')), 'lib', 'server', 'electron', 'loader.js');
+    const file = path.join(tempDir, 'forge-launch-loader.cjs');
+    fs.writeFileSync(file, [
+        `require(${JSON.stringify(playwrightLoader)});`,
+        `const mark = process.argv.indexOf(${JSON.stringify(LOADER_MARK)});`,
+        'if (mark > 0) {',
+        '    process.argv.splice(1, mark);',
+        '}',
+        ''
+    ].join('\n'));
+    return file;
+}
+
 /**
  * Starts a second app process with the same profile, like `forge <path>` from a terminal: Theia's
  * single-instance lock hands the path to the running app (stage 4: it opens as a tab) and the second
@@ -119,11 +143,10 @@ export async function launchForge(options: LaunchOptions): Promise<LaunchedApp> 
     const launchStartedAt = Date.now();
     const app = await _electron.launch({
         executablePath: electronPath,
-        // Playwright puts `--inspect=0 --remote-debugging-port=0` before our args, which shifts
-        // Theia's argv by one and makes it read electron-main.js as the workspace. `--forge-bench`
-        // is an option nobody reads: yargs takes the script path as its value, so the workspace
-        // lands in Theia's `[file]` positional again.
-        args: ['--forge-bench', main, `--electronUserData=${path.join(tempDir, 'user-data')}`, ...(options.workspace ? [options.workspace] : [])],
+        // The loader holds Electron's `ready` until Playwright has connected (see writeLaunchLoader) and
+        // leaves argv as `electron <main> …args`, so the workspace is Theia's `[file]` positional.
+        args: ['-r', writeLaunchLoader(tempDir), LOADER_MARK, main, `--electronUserData=${path.join(tempDir, 'user-data')}`,
+            ...(options.workspace ? [options.workspace] : [])],
         cwd: APP_DIR,
         env,
         timeout: 180_000

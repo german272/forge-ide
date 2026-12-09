@@ -6,15 +6,17 @@ import { projectColorToken, projectDisplayName } from '../common/project-tabs-mo
 export interface ProjectTab {
     readonly id: string;
     readonly name: string;
-    /** CSS variable of the colour dot, e.g. `--forge-accent`. */
+    /** CSS variable of the avatar colour, e.g. `--forge-accent`. */
     readonly colorToken: string;
+    /** Avatar letters (Recent Projects' abbreviation, e.g. SA); default: the first letter of the name. */
+    readonly avatar?: string;
     readonly active: boolean;
     /** Uncommitted changes (blue dot). */
     readonly dirty: boolean;
     /** A background command failed (red dot). */
     readonly failed: boolean;
     readonly tooltip: string;
-    /** Stage 4: a hibernated project's dot is translucent. Undefined = active/warm look. */
+    /** Stage 4: a hibernated project's avatar is translucent. Undefined = active/warm look. */
     readonly state?: 'active' | 'warm' | 'hibernated';
     /** Stage 4: a command runs in one of the project's terminals (closing asks for confirmation). */
     readonly busy?: boolean;

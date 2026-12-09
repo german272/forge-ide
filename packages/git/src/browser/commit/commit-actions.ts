@@ -11,6 +11,7 @@ import {
 import type { GitOpenDiffArgs, GitPushDialogArgs } from '../git-frontend-api.js';
 import { isListNameTaken, uniqueListName } from './changelist-ops.js';
 import { confirmRollback, confirmWithList, showGitOutput } from './commit-dialogs.js';
+import { CommitProgress, commitStepLabel } from './commit-progress.js';
 import { buildCommitRequests, supportsPartialCommit } from './commit-request.js';
 import type { HunkResolution } from './commit-selection-model.js';
 import type { CommitServices } from './commit-services.js';
@@ -44,9 +45,18 @@ export class CommitActions {
 
     /**
      * Commits the included changes, one commit per repository. Returns true when everything was committed.
-     * Failures (hook, stale hunks, git errors) are shown in a dialog with git's output.
+     * Failures (hook, stale hunks, git errors) are shown in a dialog with git's output. `progress` gets
+     * every step; its Cancel stops between steps and kills a running `git commit` with its hooks.
      */
-    async commit(options: CommitRunOptions): Promise<boolean> {
+    async commit(options: CommitRunOptions, progress: CommitProgress = new CommitProgress()): Promise<boolean> {
+        try {
+            return await this.doCommit(options, progress);
+        } finally {
+            progress.finish();
+        }
+    }
+
+    protected async doCommit(options: CommitRunOptions, progress: CommitProgress): Promise<boolean> {
         const { messages, repositories, selection, changelists } = this.services;
         let files = this.includedFiles();
         // Amend may only change the message of the last commit.
@@ -61,7 +71,10 @@ export class CommitActions {
             return false;
         }
 
-        await this.runBeforeCommitActions(files);
+        await this.runBeforeCommitActions(files, progress);
+        if (progress.cancelled) {
+            return this.cancelled(progress, 0);
+        }
         // Formatting may have changed what is included (e.g. a file became unchanged).
         files = this.includedFiles();
         if (files.length === 0 && !amendRepo) {
@@ -71,12 +84,17 @@ export class CommitActions {
 
         const server = repositories.server;
         const resolution = new Map<string, HunkResolution>();
-        await Promise.all(files.map(async file => {
-            if (selection.inclusion(file.path) === 'partial' && supportsPartialCommit(file.kind)) {
-                const diff = await server.getFileDiff(file.repo, file.relPath);
-                resolution.set(file.path, diff.binary ? 'all' : selection.resolveHunks(file.path, diff.hunks.map(hunk => hunk.id)));
-            }
+        const partial = files.filter(file => selection.inclusion(file.path) === 'partial' && supportsPartialCommit(file.kind));
+        if (partial.length > 0) {
+            progress.step('Preparing the selected changes…');
+        }
+        await Promise.all(partial.map(async file => {
+            const diff = await server.getFileDiff(file.repo, file.relPath);
+            resolution.set(file.path, diff.binary ? 'all' : selection.resolveHunks(file.path, diff.hunks.map(hunk => hunk.id)));
         }));
+        if (progress.cancelled) {
+            return this.cancelled(progress, 0);
+        }
         const commitOptions = { message, amend: options.amend, runHooks: this.preference(COMMIT_RUN_HOOKS_PREFERENCE, true) };
         const requests = buildCommitRequests(files, path => resolution.get(path) ?? 'all', commitOptions);
         if (requests.length === 0 && amendRepo) {
@@ -87,15 +105,28 @@ export class CommitActions {
             return false;
         }
 
-        if (this.preference(COMMIT_CHECK_TODO_PREFERENCE, false) && !(await this.confirmTodos(requests))) {
-            return false;
+        if (this.preference(COMMIT_CHECK_TODO_PREFERENCE, false)) {
+            progress.step('Checking TODO…');
+            if (!(await this.confirmTodos(requests)) || progress.cancelled) {
+                return progress.cancelled ? this.cancelled(progress, 0) : false;
+            }
         }
 
         let committedFiles = 0;
         for (const request of requests) {
-            const result = await server.commit(request);
             const repoName = repositories.repositories.find(repository => repository.root === request.repo)?.name ?? request.repo;
+            if (progress.cancelled) {
+                return this.cancelled(progress, committedFiles, message);
+            }
+            progress.step(commitStepLabel(request.runHooks, requests.length > 1 ? repoName : undefined), () => {
+                server.cancelCommit(request.repo).catch(error => console.warn('Forge git: could not cancel the commit', error));
+            });
+            const result = await server.commit(request);
             if (!result.ok) {
+                if (result.cancelled || progress.cancelled) {
+                    return this.cancelled(progress, committedFiles, message);
+                }
+                progress.finish('failed');
                 if (result.hookFailed) {
                     await showGitOutput('Commit Failed', `A git hook rejected the commit in ${repoName}.`, result.error);
                 } else if (result.staleHunks && result.staleHunks.length > 0) {
@@ -112,6 +143,7 @@ export class CommitActions {
             }
             committedFiles += request.files.length;
         }
+        progress.finish('committed');
 
         changelists.addMessage(message);
         const repo = requests[0].repo;
@@ -127,6 +159,19 @@ export class CommitActions {
         return true;
     }
 
+    /** Cancel: nothing more is committed; repositories committed before the cancel keep their commit. */
+    protected cancelled(progress: CommitProgress, committedFiles: number, message?: string): false {
+        progress.finish('cancelled');
+        if (committedFiles > 0 && message) {
+            this.services.changelists.addMessage(message);
+            this.services.repositories.refreshAll().catch(error => console.warn('Forge git: could not refresh after the commit', error));
+            this.services.messages.info('Commit cancelled: the remaining repositories were not committed.');
+        } else {
+            this.services.messages.info('Commit cancelled: nothing was committed.');
+        }
+        return false;
+    }
+
     protected async confirmTodos(requests: readonly GitCommitRequest[]): Promise<boolean> {
         const server = this.services.repositories.server;
         const found = (await Promise.all(requests.map(async request => {
@@ -140,14 +185,18 @@ export class CommitActions {
     }
 
     /** Reformat code / Optimize imports for the committed files open in editors, then save them. */
-    protected async runBeforeCommitActions(files: readonly CommitTreeFile[]): Promise<void> {
+    protected async runBeforeCommitActions(files: readonly CommitTreeFile[], progress: CommitProgress): Promise<void> {
         const reformat = this.preference(COMMIT_REFORMAT_PREFERENCE, false);
         const organize = this.preference(COMMIT_OPTIMIZE_IMPORTS_PREFERENCE, false);
         if (!reformat && !organize) {
             return;
         }
+        progress.step(reformat && organize ? 'Optimizing imports and reformatting code…' : reformat ? 'Reformatting code…' : 'Optimizing imports…');
         const paths = new Set(files.filter(file => file.kind !== 'deleted').map(file => file.path));
         for (const widget of this.services.editors.all) {
+            if (progress.cancelled) {
+                break;
+            }
             const uri = widget.getResourceUri();
             if (!uri || uri.scheme !== 'file' || !paths.has(uri.path.fsPath())) {
                 continue;

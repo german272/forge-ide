@@ -8,6 +8,7 @@ import {
 import type { AskpassSession } from './askpass.js';
 import { GitRunResult, combinedOutput, errorText } from './git-runner.js';
 import { resolveInRepo } from './content.js';
+import { sshKeychainEnv } from './ssh-keychain.js';
 import type { GitRepositoryHandle, RunOptions } from './repository.js';
 
 export const MAX_OUTGOING = 500;
@@ -179,8 +180,9 @@ export class GitOperations {
     }
 
     /** A network command under the write queue with an askpass session; `cancelled` when the user cancelled a prompt. */
-    protected network(args: string[], askpass: AskpassFactory, writeOptions: { refs: boolean; blocksStatus: boolean; refreshStatus?: boolean },
+    protected async network(args: string[], askpass: AskpassFactory, writeOptions: { refs: boolean; blocksStatus: boolean; refreshStatus?: boolean },
         conflicts = false, background = false, timeoutMs?: number): Promise<GitOperationResult> {
+        const sshEnv = await this.sshEnv();
         return this.handle.write(async () => {
             let entryId: number | undefined;
             const session = await askpass((prompt, answered) => {
@@ -189,7 +191,7 @@ export class GitOperations {
                 }
             });
             try {
-                const options: RunOptions = { env: session.env, log: background ? 'background' : 'full', timeoutMs, onConsoleEntry: id => { entryId = id; } };
+                const options: RunOptions = { env: { ...sshEnv, ...session.env }, log: background ? 'background' : 'full', timeoutMs, onConsoleEntry: id => { entryId = id; } };
                 const run = await this.handle.run(args, options);
                 const extra: Partial<GitOperationResult> = session.cancelled ? { cancelled: true } : {};
                 return conflicts ? this.withConflicts(run, extra) : result(run, extra);
@@ -197,6 +199,12 @@ export class GitOperations {
                 session.dispose();
             }
         }, writeOptions);
+    }
+
+    /** ssh remembers key passphrases (agent + macOS Keychain) unless the user configured their own ssh command. */
+    protected async sshEnv(): Promise<Record<string, string>> {
+        const configured = await this.handle.read(['config', '--get', 'core.sshCommand'], { log: 'none' });
+        return sshKeychainEnv(process.env, configured.code === 0 ? configured.stdout : '');
     }
 
     /**

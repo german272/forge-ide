@@ -67,10 +67,15 @@
 }
 
 .forge-title-button:focus-visible,
-.forge-project-tab:focus-visible,
 .forge-stripe-button:focus-visible {
   outline: var(--forge-focus-ring);
   outline-offset: -2px;
+}
+
+/* Project tabs show no focus ring: the active tab is already marked. Beats the theme's global
+   ring for [role="tab"] (polish.css, specificity 0,5,0). */
+:root:root .forge-project-tabs .forge-project-tablist .forge-project-tab:is(:focus, :focus-visible) {
+  outline: none;
 }
 
 .forge-title-drag-space {
@@ -126,11 +131,22 @@
   color: var(--forge-text);
 }
 
-.forge-project-dot {
-  width: calc(var(--forge-space) * 2);
-  height: calc(var(--forge-space) * 2);
-  border-radius: 50%;
+/* Project avatar: the Recent Projects letters on the project colour (the colour dot used to sit here and
+   looked like the blue "uncommitted changes" dot on the right). */
+.forge-project-avatar {
   flex: none;
+  display: grid;
+  place-items: center;
+  min-width: calc(var(--forge-space) * 4.5);
+  height: calc(var(--forge-space) * 4.5);
+  padding: 0 2px;
+  box-sizing: border-box;
+  border-radius: calc(var(--forge-radius) - 2px);
+  color: var(--forge-accent-foreground);
+  font-size: calc(var(--forge-font-size-small) - 2px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
 }
 
 .forge-project-name {
@@ -154,8 +170,8 @@
   background: var(--forge-error);
 }
 
-/* Stage 4: a sleeping (hibernated) project keeps its tab with a translucent dot. */
-.forge-project-tab.forge-hibernated .forge-project-dot {
+/* Stage 4: a sleeping (hibernated) project keeps its tab with a translucent avatar. */
+.forge-project-tab.forge-hibernated .forge-project-avatar {
   opacity: 0.4;
 }
 

@@ -37,6 +37,11 @@
     --forge-project-4: var(--theia-forge-project-4, #7A5CC9);
     --forge-project-5: var(--theia-forge-project-5, #B4545E);
     --forge-project-6: var(--theia-forge-project-6, #2F8A8F);
+    --forge-diff-modified: var(--theia-forge-diff-modified, #3574F033);
+    --forge-diff-modified-word: var(--theia-forge-diff-modified-word, #3574F070);
+    --forge-diff-added: var(--theia-forge-diff-added, #5FAD652E);
+    --forge-diff-added-word: var(--theia-forge-diff-added-word, #5FAD6566);
+    --forge-diff-deleted: var(--theia-forge-diff-deleted, #9DA0A82B);
 
     /* sizes, typography, motion */
     --forge-header-height: 40px;

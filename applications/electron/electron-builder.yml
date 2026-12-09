@@ -55,9 +55,9 @@ mac:
   darkModeSupport: true
   target:
     - target: dmg
-      arch: [arm64, x64]
+      arch: [arm64]
     - target: zip
-      arch: [arm64, x64]
+      arch: [arm64]
   artifactName: Forge-IDE-${version}-mac-${arch}.${ext}
   # Ad-hoc signature by default. scripts/package-mac.mjs replaces it with the Developer ID identity when
   # CSC_NAME (or CSC_LINK) is set and then electron-builder notarizes with APPLE_API_KEY / APPLE_API_KEY_ID /

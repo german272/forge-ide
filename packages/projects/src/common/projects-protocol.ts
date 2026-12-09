@@ -83,7 +83,11 @@ export interface ProjectsSettings {
     readonly hibernateAfterMs: number;
 }
 
-export const DEFAULT_PROJECTS_SETTINGS: ProjectsSettings = { warmLimit: 3, hibernateAfterMs: 10 * 60_000 };
+/**
+ * Open tabs stay warm: no sleep by timer (hibernateAfterMs 0 = never), and up to 5 background projects
+ * keep their views; only beyond that the least recently used one sleeps.
+ */
+export const DEFAULT_PROJECTS_SETTINGS: ProjectsSettings = { warmLimit: 5, hibernateAfterMs: 0 };
 
 export interface OpenProjectOptions {
     /** Default true. */

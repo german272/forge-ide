@@ -28,6 +28,8 @@ export interface RunOptions {
     readonly input?: string | Buffer;
     readonly timeoutMs?: number;
     readonly onConsoleEntry?: (entryId: number) => void;
+    /** Cancels the command (see GitRunOptions.signal). */
+    readonly signal?: AbortSignal;
 }
 
 export interface RepositoryWriteOptions extends Partial<WriteOptions> {
@@ -137,6 +139,7 @@ export class GitRepositoryHandle {
             readOnly: options.readOnly,
             timeoutMs: options.timeoutMs,
             onConsoleEntry: options.onConsoleEntry,
+            signal: options.signal,
             log: { console: this.host.console, repo: this.root, mode: options.log ?? 'full' }
         });
     }

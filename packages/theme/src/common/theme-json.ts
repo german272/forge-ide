@@ -273,6 +273,11 @@ export function buildWorkbenchColors(p: ForgePalette): Record<string, string> {
         'editorInlayHint.background': e.inlayHintBackground,
         'diffEditor.insertedTextBackground': e.diffInserted,
         'diffEditor.removedTextBackground': e.diffRemoved,
+        // The overview ruler of a diff (a canvas, so not reachable from diff.css): WebStorm green and grey.
+        'diffEditorOverview.insertedForeground': `${t.success}99`,
+        'diffEditorOverview.removedForeground': `${t['text-muted']}80`,
+        'editorOverviewRuler.addedForeground': `${t.success}99`,
+        'editorOverviewRuler.deletedForeground': `${t['text-muted']}80`,
         'minimap.background': t.bg,
 
         // terminal

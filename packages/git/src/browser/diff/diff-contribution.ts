@@ -116,6 +116,12 @@ export class ForgeDiffContribution implements CommandContribution, FrontendAppli
                 console.error('Forge: could not set up the diff editor', error));
             return;
         }
+        if (widget.editor instanceof MonacoDiffEditor) {
+            // Not a git diff (Compare With, Local History, a shelf): only the WebStorm look.
+            this.loadDiffUi().then(ui => ui.attachLook(widget)).catch(error =>
+                console.error('Forge: could not style the diff editor', error));
+            return;
+        }
         this.handleFileEditor(widget);
     }
 

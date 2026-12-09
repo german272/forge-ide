@@ -32,7 +32,7 @@
     background: var(--forge-link);
 }
 
-/* Deleted lines: a red triangle on the border below the line they followed (above line 1 at the top). */
+/* Deleted lines: a grey triangle (WebStorm, never red) on the border below the line they followed (above line 1 at the top). */
 .monaco-editor .margin-view-overlays .forge-gutter-deleted::before {
     top: auto;
     bottom: calc(var(--forge-space) * -1);
@@ -40,7 +40,7 @@
     height: 0;
     border-top: var(--forge-space) solid transparent;
     border-bottom: var(--forge-space) solid transparent;
-    border-left: calc(var(--forge-space) * 1.25) solid var(--forge-error);
+    border-left: calc(var(--forge-space) * 1.25) solid var(--forge-text-muted);
     transition: none;
 }
 

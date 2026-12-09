@@ -175,6 +175,8 @@ export interface GitCommitResult {
     readonly hookFailed?: boolean;
     /** Partial commit refused because the file changed after the hunks were picked. */
     readonly staleHunks?: readonly string[];
+    /** Stopped by cancelCommit: nothing was committed. */
+    readonly cancelled?: boolean;
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -409,6 +411,8 @@ export interface GitServer extends RpcServer<GitClient>, GitAdvancedServer {
     findTodos(repo: string, files: readonly GitCommitFile[]): Promise<readonly { readonly path: string; readonly line: number; readonly text: string }[]>;
 
     commit(request: GitCommitRequest): Promise<GitCommitResult>;
+    /** Stops the commit running in the repository (git and its hooks); its result comes back with `cancelled`. */
+    cancelCommit(repo: string): Promise<void>;
     /** Message of HEAD (Amend fills the empty message with it). */
     getHeadMessage(repo: string): Promise<string | undefined>;
     /**

@@ -6,8 +6,9 @@ import { element } from './dom.js';
 
 /**
  * Modal credentials prompt for git / ssh (username, password, passphrase). The value goes straight back
- * to the backend via GitServer.answerAskpass and is not stored anywhere by Forge (the system credential
- * helper may keep it, as with git in a terminal).
+ * to the backend via GitServer.answerAskpass and is not stored by Forge itself: an SSH key passphrase is
+ * kept by ssh in the agent and the macOS Keychain (node/core/ssh-keychain.ts), an HTTPS password by the
+ * system credential helper, as with git in a terminal.
  */
 export class AskpassDialog extends AbstractDialog<string> {
 

@@ -124,6 +124,10 @@ describe('WebStorm keymap on macOS', () => {
         'run.debug': 'ctrl+d',
         'run.stop': 'cmd+f2',
         'rename.symbol': 'shift+f6',
+        'editor.duplicate': 'cmd+d',
+        'commit.showDiff': 'cmd+d',
+        'editor.addNextOccurrence': 'ctrl+g',
+        'editor.goToLine': 'cmd+l',
         settings: 'cmd+,'
     };
 
@@ -134,8 +138,9 @@ describe('WebStorm keymap on macOS', () => {
     }
 
     it('keeps Control only where JetBrains or macOS itself requires it', () => {
-        // ⌃Tab (Switcher), ⌃` / ⌃⇧` (⌘` cycles windows), ⌃R / ⌃D (Run / Debug).
-        const allowed = new Set(['project.next', 'project.previous', 'toolWindow.terminal.backquote', 'git.branches', 'run.run', 'run.debug']);
+        // ⌃Tab (Switcher), ⌃` / ⌃⇧` (⌘` cycles windows), ⌃R / ⌃D (Run / Debug), ⌃G (next occurrence).
+        const allowed = new Set(['project.next', 'project.previous', 'toolWindow.terminal.backquote', 'git.branches', 'run.run', 'run.debug',
+            'editor.addNextOccurrence']);
         for (const entry of WEBSTORM_KEYMAP) {
             const usesControl = parseChord(entry.keys.mac, 'mac').some(stroke => stroke.modifiers.includes('ctrl'));
             assert.strictEqual(usesControl, allowed.has(entry.id), `${entry.id}: ${entry.keys.mac}`);

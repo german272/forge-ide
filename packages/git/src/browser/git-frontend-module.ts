@@ -4,6 +4,7 @@ import { KeybindingContribution } from '@theia/core/lib/browser/keybinding';
 import { RemoteConnectionProvider, ServiceConnectionProvider } from '@theia/core/lib/browser/messaging/service-connection-provider';
 import { WidgetFactory } from '@theia/core/lib/browser/widget-manager';
 import { CommandContribution } from '@theia/core/lib/common/command';
+import { MenuContribution } from '@theia/core/lib/common/menu';
 import { GitStatusSource } from '@forge/tree/lib/browser/git-status-source';
 import { ToolWindowContribution } from '@forge/layout/lib/browser/tool-window-registry';
 import { bindGitPreferences } from '../common/git-preferences.js';
@@ -16,6 +17,7 @@ import { GitClientEventsImpl, GitClientImpl } from './core/git-client.js';
 import { GitCoreContribution } from './core/git-core-contribution.js';
 import { GitRepositoriesImpl, GitServerProvider } from './core/git-repositories.js';
 import { GitTreeStatusSource } from './core/git-tree-status-source.js';
+import { TreeRollbackContribution } from './core/tree-rollback-contribution.js';
 import { CommitSelection, GitClientEvents, GitRepositories } from './git-frontend-api.js';
 
 /**
@@ -40,6 +42,9 @@ export default new ContainerModule((bind, _unbind, isBound, rebind) => {
     bind(GitRepositories).toService(GitRepositoriesImpl);
     bind(GitCoreContribution).toSelf().inSingletonScope();
     bind(FrontendApplicationContribution).toService(GitCoreContribution);
+    bind(TreeRollbackContribution).toSelf().inSingletonScope();
+    bind(CommandContribution).toService(TreeRollbackContribution);
+    bind(MenuContribution).toService(TreeRollbackContribution);
 
     // Tree colours now come from GitService (the tree's own `git status` runner stays bound but unused).
     bind(GitTreeStatusSource).toSelf().inSingletonScope();

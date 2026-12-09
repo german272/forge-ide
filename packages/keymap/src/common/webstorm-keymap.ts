@@ -23,6 +23,12 @@ export namespace TheiaCommandIds {
     export const RENAME_FILE = 'file.rename';
     /** @theia/core CommonCommands.OPEN_PREFERENCES. */
     export const OPEN_PREFERENCES = 'preferences:open';
+    /** Monaco: duplicate the line (empty selection) or the selection, as WebStorm's Duplicate Line or Selection. */
+    export const DUPLICATE_SELECTION = 'editor.action.duplicateSelection';
+    /** Monaco: add a cursor at the next occurrence (WebStorm: Add Selection for Next Occurrence). */
+    export const ADD_NEXT_OCCURRENCE = 'editor.action.addSelectionToNextFindMatch';
+    /** @theia/editor EditorCommands.GOTO_LINE_COLUMN. */
+    export const GO_TO_LINE = 'editor.action.gotoLine';
 }
 
 /**
@@ -46,12 +52,16 @@ export namespace KeymapFutureCommands {
     export const DIFF_NEXT_CHANGE = 'forge.diff.nextChange';
     export const DIFF_PREVIOUS_CHANGE = 'forge.diff.previousChange';
     export const DEBUG = 'forge.run.debug';
+    /** packages/git CommitViewCommands.SHOW_DIFF: Cmd+D in the Commit tool window's tree. */
+    export const COMMIT_VIEW_SHOW_DIFF = 'forge.git.commitView.showDiff';
 }
 
 /** Context keys of later stages used in `when` clauses. */
 export namespace KeymapFutureContextKeys {
     /** Set by the git package while a diff viewer has focus. */
     export const DIFF_FOCUS = 'forgeDiffFocus';
+    /** packages/git CommitViewContextKeys.TREE_FOCUS: the Commit tool window's file tree has focus. */
+    export const COMMIT_TREE_FOCUS = 'forgeCommitTreeFocus';
 }
 
 /** The Find tool window arrives in stage 2; core's ToolWindowId does not list it yet. */
@@ -418,6 +428,39 @@ export const WEBSTORM_KEYMAP: readonly KeymapEntry[] = [
         command: TheiaCommandIds.RENAME_FILE,
         keys: { default: 'shift+f6', mac: 'shift+f6' },
         when: 'filesExplorerFocus',
+        stage: 1
+    },
+    {
+        id: 'editor.duplicate',
+        action: 'Duplicate line or selection',
+        command: TheiaCommandIds.DUPLICATE_SELECTION,
+        keys: { default: 'ctrl+d', mac: 'cmd+d' },
+        when: 'editorTextFocus && !editorReadonly',
+        stage: 1,
+        note: 'Replaces VS Code\'s Cmd+D (next occurrence), which moves to Ctrl+G / Alt+J as in WebStorm.'
+    },
+    {
+        id: 'commit.showDiff',
+        action: 'Show Diff (Commit tool window)',
+        command: KeymapFutureCommands.COMMIT_VIEW_SHOW_DIFF,
+        keys: { default: 'ctrl+d', mac: 'cmd+d' },
+        when: KeymapFutureContextKeys.COMMIT_TREE_FOCUS,
+        stage: 5
+    },
+    {
+        id: 'editor.addNextOccurrence',
+        action: 'Add selection for next occurrence',
+        command: TheiaCommandIds.ADD_NEXT_OCCURRENCE,
+        keys: { default: 'alt+j', mac: 'ctrl+g' },
+        when: 'editorFocus',
+        stage: 1
+    },
+    {
+        id: 'editor.goToLine',
+        action: 'Go to line',
+        command: TheiaCommandIds.GO_TO_LINE,
+        keys: { default: 'ctrl+g', mac: 'cmd+l' },
+        when: 'editorFocus',
         stage: 1
     },
     {

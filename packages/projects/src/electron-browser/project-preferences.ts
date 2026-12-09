@@ -18,10 +18,10 @@ export const projectsPreferenceSchema: PreferenceSchema = {
         },
         [HIBERNATE_AFTER_PREFERENCE]: {
             type: 'number',
-            minimum: 1,
+            minimum: 0,
             default: DEFAULT_PROJECTS_SETTINGS.hibernateAfterMs / 60_000,
-            description: 'A background project goes to sleep after this many minutes without activation '
-                + '(never while a terminal command runs or editors are unsaved).',
+            description: 'A background project goes to sleep after this many minutes without activation; '
+                + '0 = never (it sleeps only beyond the warm limit). Never while a terminal command runs or editors are unsaved.',
             scope: PreferenceScope.User
         }
     }

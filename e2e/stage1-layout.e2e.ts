@@ -21,6 +21,8 @@ test('stage 1 layout: stripes, title bar, Project tool window toggle', async () 
         const tab = window.locator('#forge-title-bar .forge-project-tab');
         await expect(tab).toHaveCount(1);
         await expect(tab.locator('.forge-project-name')).toHaveText(path.basename(REPO_ROOT));
+        // A letter avatar on the project colour, not a dot that looks like the "uncommitted changes" one.
+        await expect(tab.locator('.forge-project-avatar')).toHaveText(/^[A-Z0-9]{1,2}$/);
 
         // A fresh profile opens Project; the stripe button hides and shows it again.
         const project = window.locator('#forge-stripe-button-project');

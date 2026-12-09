@@ -63,15 +63,16 @@ describe('project-paths', () => {
     });
 
     describe('projectsSettings', () => {
-        it('converts minutes and clamps to 1', () => {
+        it('converts minutes, clamps the warm limit to 1 and hibernation to 0 (never)', () => {
             assert.deepStrictEqual(projectsSettings(3, 10), { warmLimit: 3, hibernateAfterMs: 600_000 });
-            assert.deepStrictEqual(projectsSettings(0, 0.5), { warmLimit: 1, hibernateAfterMs: 60_000 });
+            assert.deepStrictEqual(projectsSettings(0, 0.5), { warmLimit: 1, hibernateAfterMs: 0 });
             assert.deepStrictEqual(projectsSettings(2.7, 5), { warmLimit: 2, hibernateAfterMs: 300_000 });
+            assert.deepStrictEqual(projectsSettings(4, -3), { warmLimit: 4, hibernateAfterMs: 0 });
         });
 
-        it('falls back to defaults for garbage', () => {
-            assert.deepStrictEqual(projectsSettings('x', undefined), { warmLimit: 3, hibernateAfterMs: 600_000 });
-            assert.deepStrictEqual(projectsSettings(Number.NaN, Infinity), { warmLimit: 3, hibernateAfterMs: 600_000 });
+        it('falls back to defaults for garbage: 5 warm, never by timer', () => {
+            assert.deepStrictEqual(projectsSettings('x', undefined), { warmLimit: 5, hibernateAfterMs: 0 });
+            assert.deepStrictEqual(projectsSettings(Number.NaN, Infinity), { warmLimit: 5, hibernateAfterMs: 0 });
         });
     });
 

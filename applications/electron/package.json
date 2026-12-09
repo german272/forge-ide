@@ -2,7 +2,7 @@
   "private": true,
   "name": "@forge/electron-app",
   "productName": "Forge IDE",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "main": "lib/backend/electron-main.js",
   "license": "UNLICENSED",
   "theia": {
@@ -43,7 +43,8 @@
     "vscode.yaml": "https://open-vsx.org/api/vscode/yaml/1.95.3/file/vscode.yaml-1.95.3.vsix",
     "vscode.npm": "https://open-vsx.org/api/vscode/npm/1.95.3/file/vscode.npm-1.95.3.vsix",
     "vscode.theme-defaults": "https://open-vsx.org/api/vscode/theme-defaults/1.95.3/file/vscode.theme-defaults-1.95.3.vsix",
-    "eamodio.gitlens": "https://open-vsx.org/api/eamodio/gitlens/2026.12.50408/file/eamodio.gitlens-2026.12.50408.vsix"
+    "eamodio.gitlens": "https://open-vsx.org/api/eamodio/gitlens/2026.12.50408/file/eamodio.gitlens-2026.12.50408.vsix",
+    "anthropic.claude-code": "https://open-vsx.org/api/Anthropic/claude-code/darwin-arm64/2.1.340/file/Anthropic.claude-code-2.1.340@darwin-arm64.vsix"
   },
   "dependencies": {
     "@forge/first-run": "0.0.0",

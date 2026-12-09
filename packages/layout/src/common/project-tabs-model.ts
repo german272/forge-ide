@@ -1,6 +1,6 @@
 /** Pure helpers for the project tabs in the title bar. */
 
-/** Theme tokens of the project colour dot (packages/theme `project-1…6`). */
+/** Theme tokens of the project avatar colour (packages/theme `project-1…6`). */
 export const PROJECT_COLOR_TOKENS: readonly string[] = [1, 2, 3, 4, 5, 6].map(n => `--forge-project-${n}`);
 
 /** Stable colour token for a project, derived from its location (FNV-1a hash). */

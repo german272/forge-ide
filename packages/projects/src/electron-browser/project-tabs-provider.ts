@@ -3,6 +3,7 @@ import { ConfirmDialog } from '@theia/core/lib/browser/dialogs';
 import { Emitter, Event } from '@theia/core/lib/common/event';
 import { ProjectTab, ProjectTabsProvider } from '@forge/layout/lib/browser/project-tabs-provider';
 import { ProjectInfo, ProjectState } from '../common/projects-protocol.js';
+import { projectAbbreviation } from '../common/recent-format.js';
 import { epochNow, ProjectService } from './project-service.js';
 import { ProjectTerminals } from './project-terminal.js';
 
@@ -99,6 +100,7 @@ export class ForgeProjectTabsProvider implements ProjectTabsProvider {
             id: project.id,
             name: project.name,
             colorToken: project.color,
+            avatar: projectAbbreviation(project.name),
             active: project.id === snapshot.activeId,
             dirty: project.dirtyGit,
             failed: project.failed,

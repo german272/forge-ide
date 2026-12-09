@@ -184,6 +184,11 @@ export class GitServerImpl implements GitServer {
         return this.service.commit(request);
     }
 
+    async cancelCommit(repo: string): Promise<void> {
+        this.check(repo);
+        this.service.cancelCommit(repo);
+    }
+
     async getHeadMessage(repo: string): Promise<string | undefined> {
         this.check(repo);
         return this.service.getHeadMessage(repo);
