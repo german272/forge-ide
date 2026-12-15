@@ -19,7 +19,7 @@
 
 .forge-branches-popup {
   position: fixed;
-  z-index: 1000;
+  z-index: var(--forge-z-popup);
   box-sizing: border-box;
   width: calc(var(--forge-space) * 92);
   max-width: calc(100vw - var(--forge-space) * 4);
@@ -289,7 +289,7 @@
 
 .forge-branch-submenu {
   position: fixed;
-  z-index: 1001;
+  z-index: calc(var(--forge-z-popup) + 1);
   box-sizing: border-box;
   min-width: calc(var(--forge-space) * 60);
   padding: calc(var(--forge-space) * 1.5);

@@ -117,7 +117,10 @@ export const SIZE_TOKENS = {
     'font-size-small': '12px',
     'anim-panel': '120ms',
     'anim-hover': '80ms',
-    'focus-ring': '2px solid var(--forge-accent)'
+    'focus-ring': '2px solid var(--forge-accent)',
+    // Layer of Forge popups (branches, Find in Files, run configurations): above Theia's tab bar toolbars
+    // (1001), below its dialogs (5000) and menus (10000).
+    'z-popup': '2000'
 } as const;
 
 export type SizeTokenName = keyof typeof SIZE_TOKENS;

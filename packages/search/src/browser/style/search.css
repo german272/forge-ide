@@ -4,7 +4,7 @@
 
 .forge-find-popup {
     position: fixed;
-    z-index: 1000;
+    z-index: var(--forge-z-popup);
     box-sizing: border-box;
     background: var(--forge-bg-popup);
     color: var(--forge-text);

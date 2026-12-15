@@ -60,6 +60,8 @@
     --forge-anim-panel: 120ms;
     --forge-anim-hover: 80ms;
     --forge-focus-ring: 2px solid var(--forge-accent);
+    /* popups: above Theia's tab bar toolbars (1001), below its dialogs (5000) and menus (10000) */
+    --forge-z-popup: 2000;
 }
 
 /* System "reduce motion" or the forge.reduceMotion preference: no panel or hover animations. */

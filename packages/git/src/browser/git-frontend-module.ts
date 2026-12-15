@@ -11,6 +11,8 @@ import { bindGitPreferences } from '../common/git-preferences.js';
 import { FORGE_GIT_PATH, GitServer } from '../common/git-protocol.js';
 import { ChangelistService } from './commit/changelist-service.js';
 import { CommitContribution } from './commit/commit-contribution.js';
+import { ScmContribution } from '@theia/scm/lib/browser/scm-contribution';
+import { ForgeStockScmContribution } from './commit/stock-scm-override.js';
 import { CommitSelectionImpl } from './commit/commit-selection.js';
 import { CommitContainer } from './commit/commit-view-api.js';
 import { GitClientEventsImpl, GitClientImpl } from './core/git-client.js';
@@ -59,6 +61,7 @@ export default new ContainerModule((bind, _unbind, isBound, rebind) => {
     bind(CommitSelectionImpl).toSelf().inSingletonScope();
     bind(CommitSelection).toService(CommitSelectionImpl);
     bind(CommitContainer).toDynamicValue(ctx => ctx.container).inSingletonScope();
+    rebind(ScmContribution).to(ForgeStockScmContribution).inSingletonScope();
     bind(CommitContribution).toSelf().inSingletonScope();
     for (const identifier of [ToolWindowContribution, CommandContribution, KeybindingContribution, WidgetFactory]) {
         bind(identifier).toService(CommitContribution);

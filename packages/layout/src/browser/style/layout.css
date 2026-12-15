@@ -292,7 +292,7 @@
 
 .forge-run-menu {
   position: fixed;
-  z-index: 1000;
+  z-index: var(--forge-z-popup);
   box-sizing: border-box;
   max-width: min(480px, calc(100vw - var(--forge-space) * 4));
   max-height: 60vh;

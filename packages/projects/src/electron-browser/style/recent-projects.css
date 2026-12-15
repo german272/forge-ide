@@ -2,7 +2,7 @@
 
 .forge-recent-projects {
     position: fixed;
-    z-index: 1000;
+    z-index: var(--forge-z-popup);
     box-sizing: border-box;
     display: flex;
     flex-direction: column;

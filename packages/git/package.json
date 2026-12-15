@@ -53,6 +53,7 @@
     "@theia/filesystem": "1.77.1",
     "@theia/monaco": "1.77.1",
     "@theia/monaco-editor-core": "1.108.201",
+    "@theia/scm": "1.77.1",
     "@theia/workspace": "1.77.1"
   },
   "exports": {
